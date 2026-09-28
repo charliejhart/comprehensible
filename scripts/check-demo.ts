@@ -26,6 +26,7 @@ type Fixture = {
 	knownUpToRank: number;
 	passages: Array<{
 		targets: string[];
+		title: string;
 		text: string;
 		words: WrittenWord[];
 		contextCheck: {
@@ -93,6 +94,10 @@ for (const [i, passage] of fixture.passages.entries()) {
 		failures.push(
 			`Passage ${i + 1} is ${Math.round(share * 100)}% known: ${unknownIn(passage.text, passage.targets, passage.words).join(", ")}`,
 		);
+	}
+	const title = unknownIn(passage.title, passage.targets);
+	if (title.length > 0) {
+		failures.push(`Passage ${i + 1}'s title: ${title.join(", ")}`);
 	}
 }
 

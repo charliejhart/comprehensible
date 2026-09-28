@@ -55,8 +55,11 @@ let passagesWritten = 0;
 function reply(name: string, input: string): unknown {
 	switch (name) {
 		case "passage": {
-			const { title, text, words } =
+			// A revision carries the previous answer: reply with the same passage.
+			const passage =
+				fixture.passages.find((p) => input.includes(JSON.stringify(p.text))) ??
 				fixture.passages[passagesWritten++ % fixture.passages.length];
+			const { title, text, words } = passage;
 			return { title, text, words };
 		}
 		case "word_checks": {
