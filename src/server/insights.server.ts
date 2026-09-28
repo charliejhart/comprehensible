@@ -1,0 +1,57 @@
+import type { Queryable } from "#/db/client.server";
+import { cards, reviews } from "#/db/schema";
+import {
+	DESIRED_RETENTION,
+	reviveCard,
+	State,
+	stateName,
+} from "#/domain/scheduling";
+
+const ratio = (part: number, whole: number) =>
+	whole === 0 ? null : part / whole;
+
+/**
+ * The two questions the experiment asks:
+ * - do lookups agree with the context check on the same word?
+ * - on words already in review, does "read without a lookup" track FSRS's
+ *   retention target?
+ */
+export function insights(db: Queryable) {
+	const all = db.select().from(reviews).all();
+
+	const checked = all.filter((r) => r.source === "check" && r.readingGrade);
+	const agreeing = checked.filter(
+		(r) => (r.readingGrade === "again") === (r.grade === "again"),
+	);
+
+	const inReview = all.filter((r) => r.stateBefore === State.Review);
+	const readThrough = inReview.filter((r) =>
+		r.source === "check" ? r.readingGrade === "good" : r.source === "no-tap",
+	);
+	const recalled = inReview.filter((r) => r.grade !== "again");
+
+	const byState = new Map<string, number>();
+	for (const row of db.select({ fsrs: cards.fsrs }).from(cards).all()) {
+		const state = stateName(reviveCard(row.fsrs).state);
+		byState.set(state, (byState.get(state) ?? 0) + 1);
+	}
+
+	return {
+		desiredRetention: DESIRED_RETENTION,
+		agreement: {
+			rate: ratio(agreeing.length, checked.length),
+			checks: checked.length,
+		},
+		readWithoutLookup: {
+			rate: ratio(readThrough.length, inReview.length),
+			reviews: inReview.length,
+		},
+		recalled: { rate: ratio(recalled.length, inReview.length) },
+		reviewsBySource: {
+			"no-tap": all.filter((r) => r.source === "no-tap").length,
+			tap: all.filter((r) => r.source === "tap").length,
+			check: all.filter((r) => r.source === "check").length,
+		},
+		cardsByState: Object.fromEntries(byState),
+	};
+}
