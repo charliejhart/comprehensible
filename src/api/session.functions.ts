@@ -12,6 +12,8 @@ export const getSessionById = createServerFn()
 		return session;
 	});
 
+export type SessionView = Awaited<ReturnType<typeof getSessionById>>;
+
 export const passageOutcome = z.object({
 	passageId: z.string(),
 	taps: z.array(

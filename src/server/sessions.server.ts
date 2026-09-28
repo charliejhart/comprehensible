@@ -216,6 +216,7 @@ export function getSession(db: Db, id: string) {
 			id: p.id,
 			position: p.position,
 			content: p.content,
+			outcome: p.outcome,
 			completed: p.completedAt !== null,
 		})),
 	};

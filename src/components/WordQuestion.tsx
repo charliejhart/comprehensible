@@ -37,16 +37,15 @@ export function WordQuestion(props: {
 					</button>
 				);
 			})}
-			<button
-				type="button"
-				disabled={answered}
-				onClick={() => props.onChoose(null)}
-				className={`self-center px-4 py-2 text-sm font-medium text-muted underline-offset-4 ${
-					answered ? "invisible" : "hover:underline"
-				}`}
-			>
-				{props.escapeLabel}
-			</button>
+			{!answered && (
+				<button
+					type="button"
+					onClick={() => props.onChoose(null)}
+					className="self-center px-4 py-2 text-sm font-medium text-muted underline-offset-4 hover:underline"
+				>
+					{props.escapeLabel}
+				</button>
+			)}
 		</div>
 	);
 }

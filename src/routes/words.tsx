@@ -23,13 +23,15 @@ function Words() {
 			) : (
 				<ul className="divide-y divide-line rounded-2xl border border-line bg-card">
 					{words.map((w) => (
-						<li key={w.lemma} className="flex items-baseline gap-3 px-4 py-3">
-							<span className="font-reading text-lg">{w.lemma}</span>
-							<span className="text-xs text-muted">
-								{w.state} · {w.reviews} seen
-								{w.lapses > 0 && ` · ${w.lapses} forgotten`}
-							</span>
-							<span className="ml-auto text-sm text-muted">
+						<li key={w.lemma} className="flex items-center gap-3 px-4 py-3">
+							<div>
+								<p className="font-reading text-lg">{w.lemma}</p>
+								<p className="text-xs text-muted">
+									{w.state} · seen {w.reviews}×
+									{w.lapses > 0 && ` · forgotten ${w.lapses}×`}
+								</p>
+							</div>
+							<span className="ml-auto shrink-0 text-sm text-muted">
 								<RelativeTime date={w.due} />
 							</span>
 						</li>

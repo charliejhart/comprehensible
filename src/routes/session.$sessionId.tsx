@@ -6,6 +6,7 @@ import {
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { homeQuery, sessionQuery } from "#/api/queries";
+import type { SessionView } from "#/api/session.functions";
 import { PrimaryButton, primaryAction } from "#/components/Page";
 import { ContextCheckView } from "#/components/reader/ContextCheckView";
 import { PassageText } from "#/components/reader/PassageText";
@@ -14,6 +15,7 @@ import { outcomeOf } from "#/components/WordQuestion";
 import {
 	type GradedWord,
 	gradePassage,
+	type PassageOutcome,
 	type TapOutcome,
 } from "#/domain/grading";
 import type { WordToken } from "#/domain/passage";
@@ -28,53 +30,65 @@ export const Route = createFileRoute("/session/$sessionId")({
 	component: Reading,
 });
 
-type Answer = { lemma: string; chosen: number | null; outcome: TapOutcome };
+type Answer = { chosen: number | null; outcome: TapOutcome };
 
+/**
+ * The session in the query cache is the reader's only progress state: a
+ * finished passage is marked complete there straight away, so a reload or a
+ * remount carries on from the right place.
+ */
 function Reading() {
 	const { sessionId } = Route.useParams();
+	const { queryKey } = sessionQuery(sessionId);
 	const { data: session } = useSuspenseQuery(sessionQuery(sessionId));
+	const queryClient = useQueryClient();
 	const record = useMutation<unknown, Error, RecordPassageVariables>({
 		mutationKey: RECORD_PASSAGE,
 	});
 
-	const firstUnread = session.passages.findIndex((p) => !p.completed);
-	const [index, setIndex] = useState(
-		firstUnread === -1 ? session.passages.length : firstUnread,
-	);
+	const index = session.passages.findIndex((p) => !p.completed);
+	const passage = index === -1 ? undefined : session.passages[index];
 	const [phase, setPhase] = useState<"reading" | "check">("reading");
 	const [answers, setAnswers] = useState<Map<string, Answer>>(new Map());
 	const [open, setOpen] = useState<WordToken | null>(null);
-	const [graded, setGraded] = useState<GradedWord[]>([]);
 
-	const passage = session.passages[index];
 	// biome-ignore lint/correctness/useExhaustiveDependencies: scroll on each new passage or phase
-	useEffect(() => window.scrollTo({ top: 0 }), [index, phase]);
+	useEffect(() => {
+		window.scrollTo({ top: 0 });
+	}, [index, phase]);
 
-	if (!passage) return <Summary graded={graded} />;
+	if (!passage) return <Summary session={session} />;
 	const { content } = passage;
 	const check = content.contextCheck;
 
-	const finish = (contextCheck: { lemma: string; correct: boolean } | null) => {
-		const taps = [...answers.values()].map(({ lemma, outcome }) => ({
-			lemma,
-			outcome,
-		}));
+	const finish = (contextCheck: PassageOutcome["contextCheck"]) => {
+		const outcome: PassageOutcome = {
+			taps: [...answers].map(([lemma, a]) => ({ lemma, outcome: a.outcome })),
+			contextCheck,
+		};
 		// Sent in the background: it waits for a connection if there is none.
-		record.mutate({ passageId: passage.id, taps, contextCheck });
-		setGraded((all) => [
-			...all,
-			...gradePassage(
-				content.targets.map((t) => t.lemma),
-				{ taps, contextCheck },
-			),
-		]);
+		record.mutate({ passageId: passage.id, ...outcome });
+		queryClient.setQueryData<SessionView>(queryKey, (cached) =>
+			cached
+				? {
+						...cached,
+						passages: cached.passages.map((p) =>
+							p.id === passage.id ? { ...p, completed: true, outcome } : p,
+						),
+					}
+				: cached,
+		);
 		setAnswers(new Map());
 		setPhase("reading");
-		setIndex((i) => i + 1);
 	};
 
-	const openCheck = open ? content.wordChecks[open.lemma] : undefined;
-	const openAnswer = open ? answers.get(open.lemma) : undefined;
+	const answer = (lemma: string, chosen: number | null) => {
+		const wordCheck = content.wordChecks[lemma];
+		const outcome = wordCheck ? outcomeOf(chosen, wordCheck.answer) : "told";
+		setAnswers((all) => new Map(all).set(lemma, { chosen, outcome }));
+	};
+
+	const isLast = index + 1 === session.passages.length;
 
 	return (
 		<div className="mx-auto flex min-h-dvh max-w-xl flex-col px-5 pt-[max(env(safe-area-inset-top),1rem)] pb-[max(env(safe-area-inset-bottom),1.5rem)]">
@@ -107,9 +121,7 @@ function Reading() {
 						className="mt-6"
 						onClick={() => (check ? setPhase("check") : finish(null))}
 					>
-						{index + 1 === session.passages.length && !check
-							? "Finish"
-							: "Next"}
+						{isLast && !check ? "Finish" : "Next"}
 					</PrimaryButton>
 				</>
 			)}
@@ -119,30 +131,13 @@ function Reading() {
 					key={open.lemma}
 					form={open.text}
 					sentence={content.sentences[open.sentence]}
-					check={openCheck}
-					chosen={openAnswer?.chosen}
-					onChoose={(chosen) => {
-						const outcome = openCheck
-							? outcomeOf(chosen, openCheck.answer)
-							: "told";
-						setAnswers((all) =>
-							new Map(all).set(open.lemma, {
-								lemma: open.lemma,
-								chosen,
-								outcome,
-							}),
-						);
-					}}
+					check={content.wordChecks[open.lemma]}
+					chosen={answers.get(open.lemma)?.chosen}
+					onChoose={(chosen) => answer(open.lemma, chosen)}
 					onClose={() => {
 						// Opening a word with no check still counts as a lookup.
-						if (!openCheck && !answers.has(open.lemma)) {
-							setAnswers((all) =>
-								new Map(all).set(open.lemma, {
-									lemma: open.lemma,
-									chosen: null,
-									outcome: "told",
-								}),
-							);
+						if (!answers.has(open.lemma) && !content.wordChecks[open.lemma]) {
+							answer(open.lemma, null);
 						}
 						setOpen(null);
 					}}
@@ -162,18 +157,32 @@ function describe(g: GradedWord): string {
 	return "Read";
 }
 
-function Summary(props: { graded: GradedWord[] }) {
+/** Worse grades first; on a tie, the more telling source. */
+const WEIGHT = {
+	grade: { good: 0, hard: 10, again: 20 },
+	source: { "no-tap": 0, tap: 1, check: 2 },
+};
+const weight = (g: GradedWord) =>
+	WEIGHT.grade[g.grade] + WEIGHT.source[g.source];
+
+function Summary(props: { session: SessionView }) {
 	const queryClient = useQueryClient();
 	useEffect(() => {
 		queryClient.invalidateQueries({ queryKey: homeQuery.queryKey });
 	}, [queryClient]);
 
-	// One line per word, keeping its worst moment in the session.
+	// One line per word, showing its most telling moment in the session.
 	const byWord = new Map<string, GradedWord>();
-	const rank = { good: 0, hard: 1, again: 2 };
-	for (const g of props.graded) {
-		const seen = byWord.get(g.lemma);
-		if (!seen || rank[g.grade] > rank[seen.grade]) byWord.set(g.lemma, g);
+	for (const passage of props.session.passages) {
+		if (!passage.outcome) continue;
+		const graded = gradePassage(
+			passage.content.targets.map((t) => t.lemma),
+			passage.outcome,
+		);
+		for (const g of graded) {
+			const seen = byWord.get(g.lemma);
+			if (!seen || weight(g) > weight(seen)) byWord.set(g.lemma, g);
+		}
 	}
 
 	return (

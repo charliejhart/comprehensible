@@ -1,0 +1,2830 @@
+{
+  "knownUpToRank": 1000,
+  "passages": [
+    {
+      "targets": [
+        "diferencia",
+        "observar",
+        "arte",
+        "entrenador",
+        "acaso"
+      ],
+      "title": "Aprender a cocinar",
+      "text": "Ana quiere aprender a cocinar comida buena. Su entrenador es José, un hombre muy bueno con mucha experiencia. Ella observa cómo él hace la comida con cuidado y amor. Hay una pequeña diferencia entre lo que ella quiere hacer y lo que puede hacer ahora.\n\nJosé observa a Ana mientras trabaja en la cocina. 'Acaso no sepas los secretos de hacer comida bien', dice José. 'Pero hay un arte en cocinar. La diferencia entre hacer comida bien y hacer comida mal es pequeña pero importante. Acaso pienses que es muy difícil para ti, pero con tiempo y trabajo será fácil. El arte de mi trabajo es enseñar a otros. Mi entrenador me enseñó hace años, cuando era joven como tú.'",
+      "words": [
+        {
+          "form": "Ana",
+          "lemma": "Ana",
+          "isName": true
+        },
+        {
+          "form": "quiere",
+          "lemma": "querer",
+          "isName": false
+        },
+        {
+          "form": "aprender",
+          "lemma": "aprender",
+          "isName": false
+        },
+        {
+          "form": "a",
+          "lemma": "a",
+          "isName": false
+        },
+        {
+          "form": "cocinar",
+          "lemma": "cocinar",
+          "isName": false
+        },
+        {
+          "form": "comida",
+          "lemma": "comida",
+          "isName": false
+        },
+        {
+          "form": "buena",
+          "lemma": "bueno",
+          "isName": false
+        },
+        {
+          "form": "Su",
+          "lemma": "su",
+          "isName": false
+        },
+        {
+          "form": "entrenador",
+          "lemma": "entrenador",
+          "isName": false
+        },
+        {
+          "form": "es",
+          "lemma": "ser",
+          "isName": false
+        },
+        {
+          "form": "José",
+          "lemma": "José",
+          "isName": true
+        },
+        {
+          "form": "un",
+          "lemma": "uno",
+          "isName": false
+        },
+        {
+          "form": "hombre",
+          "lemma": "hombre",
+          "isName": false
+        },
+        {
+          "form": "muy",
+          "lemma": "muy",
+          "isName": false
+        },
+        {
+          "form": "bueno",
+          "lemma": "bueno",
+          "isName": false
+        },
+        {
+          "form": "con",
+          "lemma": "con",
+          "isName": false
+        },
+        {
+          "form": "mucha",
+          "lemma": "mucho",
+          "isName": false
+        },
+        {
+          "form": "experiencia",
+          "lemma": "experiencia",
+          "isName": false
+        },
+        {
+          "form": "Ella",
+          "lemma": "ella",
+          "isName": false
+        },
+        {
+          "form": "observa",
+          "lemma": "observar",
+          "isName": false
+        },
+        {
+          "form": "cómo",
+          "lemma": "cómo",
+          "isName": false
+        },
+        {
+          "form": "él",
+          "lemma": "él",
+          "isName": false
+        },
+        {
+          "form": "hace",
+          "lemma": "hacer",
+          "isName": false
+        },
+        {
+          "form": "la",
+          "lemma": "el",
+          "isName": false
+        },
+        {
+          "form": "comida",
+          "lemma": "comida",
+          "isName": false
+        },
+        {
+          "form": "con",
+          "lemma": "con",
+          "isName": false
+        },
+        {
+          "form": "cuidado",
+          "lemma": "cuidado",
+          "isName": false
+        },
+        {
+          "form": "y",
+          "lemma": "y",
+          "isName": false
+        },
+        {
+          "form": "amor",
+          "lemma": "amor",
+          "isName": false
+        },
+        {
+          "form": "Hay",
+          "lemma": "haber",
+          "isName": false
+        },
+        {
+          "form": "una",
+          "lemma": "uno",
+          "isName": false
+        },
+        {
+          "form": "pequeña",
+          "lemma": "pequeño",
+          "isName": false
+        },
+        {
+          "form": "diferencia",
+          "lemma": "diferencia",
+          "isName": false
+        },
+        {
+          "form": "entre",
+          "lemma": "entre",
+          "isName": false
+        },
+        {
+          "form": "lo",
+          "lemma": "lo",
+          "isName": false
+        },
+        {
+          "form": "que",
+          "lemma": "que",
+          "isName": false
+        },
+        {
+          "form": "ella",
+          "lemma": "ella",
+          "isName": false
+        },
+        {
+          "form": "quiere",
+          "lemma": "querer",
+          "isName": false
+        },
+        {
+          "form": "hacer",
+          "lemma": "hacer",
+          "isName": false
+        },
+        {
+          "form": "y",
+          "lemma": "y",
+          "isName": false
+        },
+        {
+          "form": "lo",
+          "lemma": "lo",
+          "isName": false
+        },
+        {
+          "form": "que",
+          "lemma": "que",
+          "isName": false
+        },
+        {
+          "form": "puede",
+          "lemma": "poder",
+          "isName": false
+        },
+        {
+          "form": "hacer",
+          "lemma": "hacer",
+          "isName": false
+        },
+        {
+          "form": "ahora",
+          "lemma": "ahora",
+          "isName": false
+        },
+        {
+          "form": "José",
+          "lemma": "José",
+          "isName": true
+        },
+        {
+          "form": "observa",
+          "lemma": "observar",
+          "isName": false
+        },
+        {
+          "form": "a",
+          "lemma": "a",
+          "isName": false
+        },
+        {
+          "form": "Ana",
+          "lemma": "Ana",
+          "isName": true
+        },
+        {
+          "form": "mientras",
+          "lemma": "mientras",
+          "isName": false
+        },
+        {
+          "form": "trabaja",
+          "lemma": "trabajar",
+          "isName": false
+        },
+        {
+          "form": "en",
+          "lemma": "en",
+          "isName": false
+        },
+        {
+          "form": "la",
+          "lemma": "el",
+          "isName": false
+        },
+        {
+          "form": "cocina",
+          "lemma": "cocina",
+          "isName": false
+        },
+        {
+          "form": "Acaso",
+          "lemma": "acaso",
+          "isName": false
+        },
+        {
+          "form": "no",
+          "lemma": "no",
+          "isName": false
+        },
+        {
+          "form": "sepas",
+          "lemma": "saber",
+          "isName": false
+        },
+        {
+          "form": "los",
+          "lemma": "el",
+          "isName": false
+        },
+        {
+          "form": "secretos",
+          "lemma": "secreto",
+          "isName": false
+        },
+        {
+          "form": "de",
+          "lemma": "de",
+          "isName": false
+        },
+        {
+          "form": "hacer",
+          "lemma": "hacer",
+          "isName": false
+        },
+        {
+          "form": "comida",
+          "lemma": "comida",
+          "isName": false
+        },
+        {
+          "form": "bien",
+          "lemma": "bien",
+          "isName": false
+        },
+        {
+          "form": "dice",
+          "lemma": "decir",
+          "isName": false
+        },
+        {
+          "form": "José",
+          "lemma": "José",
+          "isName": true
+        },
+        {
+          "form": "Pero",
+          "lemma": "pero",
+          "isName": false
+        },
+        {
+          "form": "hay",
+          "lemma": "haber",
+          "isName": false
+        },
+        {
+          "form": "un",
+          "lemma": "uno",
+          "isName": false
+        },
+        {
+          "form": "arte",
+          "lemma": "arte",
+          "isName": false
+        },
+        {
+          "form": "en",
+          "lemma": "en",
+          "isName": false
+        },
+        {
+          "form": "cocinar",
+          "lemma": "cocinar",
+          "isName": false
+        },
+        {
+          "form": "La",
+          "lemma": "el",
+          "isName": false
+        },
+        {
+          "form": "diferencia",
+          "lemma": "diferencia",
+          "isName": false
+        },
+        {
+          "form": "entre",
+          "lemma": "entre",
+          "isName": false
+        },
+        {
+          "form": "hacer",
+          "lemma": "hacer",
+          "isName": false
+        },
+        {
+          "form": "comida",
+          "lemma": "comida",
+          "isName": false
+        },
+        {
+          "form": "bien",
+          "lemma": "bien",
+          "isName": false
+        },
+        {
+          "form": "y",
+          "lemma": "y",
+          "isName": false
+        },
+        {
+          "form": "hacer",
+          "lemma": "hacer",
+          "isName": false
+        },
+        {
+          "form": "comida",
+          "lemma": "comida",
+          "isName": false
+        },
+        {
+          "form": "mal",
+          "lemma": "malo",
+          "isName": false
+        },
+        {
+          "form": "es",
+          "lemma": "ser",
+          "isName": false
+        },
+        {
+          "form": "pequeña",
+          "lemma": "pequeño",
+          "isName": false
+        },
+        {
+          "form": "pero",
+          "lemma": "pero",
+          "isName": false
+        },
+        {
+          "form": "importante",
+          "lemma": "importante",
+          "isName": false
+        },
+        {
+          "form": "Acaso",
+          "lemma": "acaso",
+          "isName": false
+        },
+        {
+          "form": "pienses",
+          "lemma": "pensar",
+          "isName": false
+        },
+        {
+          "form": "que",
+          "lemma": "que",
+          "isName": false
+        },
+        {
+          "form": "es",
+          "lemma": "ser",
+          "isName": false
+        },
+        {
+          "form": "muy",
+          "lemma": "muy",
+          "isName": false
+        },
+        {
+          "form": "difícil",
+          "lemma": "difícil",
+          "isName": false
+        },
+        {
+          "form": "para",
+          "lemma": "para",
+          "isName": false
+        },
+        {
+          "form": "ti",
+          "lemma": "ti",
+          "isName": false
+        },
+        {
+          "form": "pero",
+          "lemma": "pero",
+          "isName": false
+        },
+        {
+          "form": "con",
+          "lemma": "con",
+          "isName": false
+        },
+        {
+          "form": "tiempo",
+          "lemma": "tiempo",
+          "isName": false
+        },
+        {
+          "form": "y",
+          "lemma": "y",
+          "isName": false
+        },
+        {
+          "form": "trabajo",
+          "lemma": "trabajo",
+          "isName": false
+        },
+        {
+          "form": "será",
+          "lemma": "ser",
+          "isName": false
+        },
+        {
+          "form": "fácil",
+          "lemma": "fácil",
+          "isName": false
+        },
+        {
+          "form": "El",
+          "lemma": "el",
+          "isName": false
+        },
+        {
+          "form": "arte",
+          "lemma": "arte",
+          "isName": false
+        },
+        {
+          "form": "de",
+          "lemma": "de",
+          "isName": false
+        },
+        {
+          "form": "mi",
+          "lemma": "mi",
+          "isName": false
+        },
+        {
+          "form": "trabajo",
+          "lemma": "trabajo",
+          "isName": false
+        },
+        {
+          "form": "es",
+          "lemma": "ser",
+          "isName": false
+        },
+        {
+          "form": "enseñar",
+          "lemma": "enseñar",
+          "isName": false
+        },
+        {
+          "form": "a",
+          "lemma": "a",
+          "isName": false
+        },
+        {
+          "form": "otros",
+          "lemma": "otro",
+          "isName": false
+        },
+        {
+          "form": "Mi",
+          "lemma": "mi",
+          "isName": false
+        },
+        {
+          "form": "entrenador",
+          "lemma": "entrenador",
+          "isName": false
+        },
+        {
+          "form": "me",
+          "lemma": "me",
+          "isName": false
+        },
+        {
+          "form": "enseñó",
+          "lemma": "enseñar",
+          "isName": false
+        },
+        {
+          "form": "hace",
+          "lemma": "hace",
+          "isName": false
+        },
+        {
+          "form": "años",
+          "lemma": "año",
+          "isName": false
+        },
+        {
+          "form": "cuando",
+          "lemma": "cuando",
+          "isName": false
+        },
+        {
+          "form": "era",
+          "lemma": "ser",
+          "isName": false
+        },
+        {
+          "form": "joven",
+          "lemma": "joven",
+          "isName": false
+        },
+        {
+          "form": "como",
+          "lemma": "como",
+          "isName": false
+        },
+        {
+          "form": "tú",
+          "lemma": "tú",
+          "isName": false
+        }
+      ],
+      "contextCheck": null
+    },
+    {
+      "targets": [
+        "diferencia",
+        "observar",
+        "arte",
+        "entrenador",
+        "acaso"
+      ],
+      "title": "Aprender a cantar",
+      "text": "Pedro quiere aprender a cantar bien. Su entrenador es María, una mujer muy buena de Madrid que canta. Él observa cómo ella canta con mucho cuidado y atención. Hay una gran diferencia entre cantar para sí mismo y cantar para otros con mucho trabajo.\n\nMaría observa a Pedro mientras canta. 'Acaso no comprendas que el arte de cantar es especial. La diferencia entre un buen canto y un mal canto está en el corazón y en el trabajo. Acaso pienses que no puedes hacerlo, pero acaso solo necesites un entrenador que crea en ti. Mi entrenador me enseñó hace años. El arte es un viaje largo.'",
+      "words": [
+        {
+          "form": "Pedro",
+          "lemma": "Pedro",
+          "isName": true
+        },
+        {
+          "form": "quiere",
+          "lemma": "querer",
+          "isName": false
+        },
+        {
+          "form": "aprender",
+          "lemma": "aprender",
+          "isName": false
+        },
+        {
+          "form": "a",
+          "lemma": "a",
+          "isName": false
+        },
+        {
+          "form": "cantar",
+          "lemma": "cantar",
+          "isName": false
+        },
+        {
+          "form": "bien",
+          "lemma": "bien",
+          "isName": false
+        },
+        {
+          "form": "Su",
+          "lemma": "su",
+          "isName": false
+        },
+        {
+          "form": "entrenador",
+          "lemma": "entrenador",
+          "isName": false
+        },
+        {
+          "form": "es",
+          "lemma": "ser",
+          "isName": false
+        },
+        {
+          "form": "María",
+          "lemma": "María",
+          "isName": true
+        },
+        {
+          "form": "una",
+          "lemma": "uno",
+          "isName": false
+        },
+        {
+          "form": "mujer",
+          "lemma": "mujer",
+          "isName": false
+        },
+        {
+          "form": "muy",
+          "lemma": "muy",
+          "isName": false
+        },
+        {
+          "form": "buena",
+          "lemma": "bueno",
+          "isName": false
+        },
+        {
+          "form": "de",
+          "lemma": "de",
+          "isName": false
+        },
+        {
+          "form": "Madrid",
+          "lemma": "Madrid",
+          "isName": true
+        },
+        {
+          "form": "que",
+          "lemma": "que",
+          "isName": false
+        },
+        {
+          "form": "canta",
+          "lemma": "cantar",
+          "isName": false
+        },
+        {
+          "form": "Él",
+          "lemma": "él",
+          "isName": false
+        },
+        {
+          "form": "observa",
+          "lemma": "observar",
+          "isName": false
+        },
+        {
+          "form": "cómo",
+          "lemma": "cómo",
+          "isName": false
+        },
+        {
+          "form": "ella",
+          "lemma": "ella",
+          "isName": false
+        },
+        {
+          "form": "canta",
+          "lemma": "cantar",
+          "isName": false
+        },
+        {
+          "form": "con",
+          "lemma": "con",
+          "isName": false
+        },
+        {
+          "form": "mucho",
+          "lemma": "mucho",
+          "isName": false
+        },
+        {
+          "form": "cuidado",
+          "lemma": "cuidado",
+          "isName": false
+        },
+        {
+          "form": "y",
+          "lemma": "y",
+          "isName": false
+        },
+        {
+          "form": "atención",
+          "lemma": "atención",
+          "isName": false
+        },
+        {
+          "form": "Hay",
+          "lemma": "haber",
+          "isName": false
+        },
+        {
+          "form": "una",
+          "lemma": "uno",
+          "isName": false
+        },
+        {
+          "form": "gran",
+          "lemma": "grande",
+          "isName": false
+        },
+        {
+          "form": "diferencia",
+          "lemma": "diferencia",
+          "isName": false
+        },
+        {
+          "form": "entre",
+          "lemma": "entre",
+          "isName": false
+        },
+        {
+          "form": "cantar",
+          "lemma": "cantar",
+          "isName": false
+        },
+        {
+          "form": "para",
+          "lemma": "para",
+          "isName": false
+        },
+        {
+          "form": "sí",
+          "lemma": "sí",
+          "isName": false
+        },
+        {
+          "form": "mismo",
+          "lemma": "mismo",
+          "isName": false
+        },
+        {
+          "form": "y",
+          "lemma": "y",
+          "isName": false
+        },
+        {
+          "form": "cantar",
+          "lemma": "cantar",
+          "isName": false
+        },
+        {
+          "form": "para",
+          "lemma": "para",
+          "isName": false
+        },
+        {
+          "form": "otros",
+          "lemma": "otro",
+          "isName": false
+        },
+        {
+          "form": "con",
+          "lemma": "con",
+          "isName": false
+        },
+        {
+          "form": "mucho",
+          "lemma": "mucho",
+          "isName": false
+        },
+        {
+          "form": "trabajo",
+          "lemma": "trabajo",
+          "isName": false
+        },
+        {
+          "form": "María",
+          "lemma": "María",
+          "isName": true
+        },
+        {
+          "form": "observa",
+          "lemma": "observar",
+          "isName": false
+        },
+        {
+          "form": "a",
+          "lemma": "a",
+          "isName": false
+        },
+        {
+          "form": "Pedro",
+          "lemma": "Pedro",
+          "isName": true
+        },
+        {
+          "form": "mientras",
+          "lemma": "mientras",
+          "isName": false
+        },
+        {
+          "form": "canta",
+          "lemma": "cantar",
+          "isName": false
+        },
+        {
+          "form": "Acaso",
+          "lemma": "acaso",
+          "isName": false
+        },
+        {
+          "form": "no",
+          "lemma": "no",
+          "isName": false
+        },
+        {
+          "form": "comprendas",
+          "lemma": "comprender",
+          "isName": false
+        },
+        {
+          "form": "que",
+          "lemma": "que",
+          "isName": false
+        },
+        {
+          "form": "el",
+          "lemma": "el",
+          "isName": false
+        },
+        {
+          "form": "arte",
+          "lemma": "arte",
+          "isName": false
+        },
+        {
+          "form": "de",
+          "lemma": "de",
+          "isName": false
+        },
+        {
+          "form": "cantar",
+          "lemma": "cantar",
+          "isName": false
+        },
+        {
+          "form": "es",
+          "lemma": "ser",
+          "isName": false
+        },
+        {
+          "form": "especial",
+          "lemma": "especial",
+          "isName": false
+        },
+        {
+          "form": "La",
+          "lemma": "el",
+          "isName": false
+        },
+        {
+          "form": "diferencia",
+          "lemma": "diferencia",
+          "isName": false
+        },
+        {
+          "form": "entre",
+          "lemma": "entre",
+          "isName": false
+        },
+        {
+          "form": "un",
+          "lemma": "uno",
+          "isName": false
+        },
+        {
+          "form": "buen",
+          "lemma": "bueno",
+          "isName": false
+        },
+        {
+          "form": "canto",
+          "lemma": "canto",
+          "isName": false
+        },
+        {
+          "form": "y",
+          "lemma": "y",
+          "isName": false
+        },
+        {
+          "form": "un",
+          "lemma": "uno",
+          "isName": false
+        },
+        {
+          "form": "mal",
+          "lemma": "malo",
+          "isName": false
+        },
+        {
+          "form": "canto",
+          "lemma": "canto",
+          "isName": false
+        },
+        {
+          "form": "está",
+          "lemma": "estar",
+          "isName": false
+        },
+        {
+          "form": "en",
+          "lemma": "en",
+          "isName": false
+        },
+        {
+          "form": "el",
+          "lemma": "el",
+          "isName": false
+        },
+        {
+          "form": "corazón",
+          "lemma": "corazón",
+          "isName": false
+        },
+        {
+          "form": "y",
+          "lemma": "y",
+          "isName": false
+        },
+        {
+          "form": "en",
+          "lemma": "en",
+          "isName": false
+        },
+        {
+          "form": "el",
+          "lemma": "el",
+          "isName": false
+        },
+        {
+          "form": "trabajo",
+          "lemma": "trabajo",
+          "isName": false
+        },
+        {
+          "form": "Acaso",
+          "lemma": "acaso",
+          "isName": false
+        },
+        {
+          "form": "pienses",
+          "lemma": "pensar",
+          "isName": false
+        },
+        {
+          "form": "que",
+          "lemma": "que",
+          "isName": false
+        },
+        {
+          "form": "no",
+          "lemma": "no",
+          "isName": false
+        },
+        {
+          "form": "puedes",
+          "lemma": "poder",
+          "isName": false
+        },
+        {
+          "form": "hacerlo",
+          "lemma": "hacer",
+          "isName": false
+        },
+        {
+          "form": "pero",
+          "lemma": "pero",
+          "isName": false
+        },
+        {
+          "form": "acaso",
+          "lemma": "acaso",
+          "isName": false
+        },
+        {
+          "form": "solo",
+          "lemma": "solo",
+          "isName": false
+        },
+        {
+          "form": "necesites",
+          "lemma": "necesitar",
+          "isName": false
+        },
+        {
+          "form": "un",
+          "lemma": "uno",
+          "isName": false
+        },
+        {
+          "form": "entrenador",
+          "lemma": "entrenador",
+          "isName": false
+        },
+        {
+          "form": "que",
+          "lemma": "que",
+          "isName": false
+        },
+        {
+          "form": "crea",
+          "lemma": "creer",
+          "isName": false
+        },
+        {
+          "form": "en",
+          "lemma": "en",
+          "isName": false
+        },
+        {
+          "form": "ti",
+          "lemma": "ti",
+          "isName": false
+        },
+        {
+          "form": "Mi",
+          "lemma": "mi",
+          "isName": false
+        },
+        {
+          "form": "entrenador",
+          "lemma": "entrenador",
+          "isName": false
+        },
+        {
+          "form": "me",
+          "lemma": "me",
+          "isName": false
+        },
+        {
+          "form": "enseñó",
+          "lemma": "enseñar",
+          "isName": false
+        },
+        {
+          "form": "hace",
+          "lemma": "hace",
+          "isName": false
+        },
+        {
+          "form": "años",
+          "lemma": "año",
+          "isName": false
+        },
+        {
+          "form": "El",
+          "lemma": "el",
+          "isName": false
+        },
+        {
+          "form": "arte",
+          "lemma": "arte",
+          "isName": false
+        },
+        {
+          "form": "es",
+          "lemma": "ser",
+          "isName": false
+        },
+        {
+          "form": "un",
+          "lemma": "uno",
+          "isName": false
+        },
+        {
+          "form": "viaje",
+          "lemma": "viaje",
+          "isName": false
+        },
+        {
+          "form": "largo",
+          "lemma": "largo",
+          "isName": false
+        }
+      ],
+      "contextCheck": null
+    },
+    {
+      "targets": [
+        "diferencia",
+        "observar",
+        "arte",
+        "entrenador",
+        "acaso"
+      ],
+      "title": "Un paseo por el pueblo",
+      "text": "Elena va a un pueblo pequeño con su entrenador, Roberto. Él quiere enseñarle a observar la vida de las personas. Ella observa a la gente que trabaja y juega en las calles. Hay una diferencia grande entre la ciudad y el pueblo.\n\nRoberto habla: 'Acaso no veas el arte que hay en cada lugar. La diferencia entre vivir en la ciudad y vivir aquí es mucha. Acaso solo necesites mirar bien. El arte de entender a las personas es importante. Acaso pienses que no hay nada interesante aquí, pero acaso tu entrenador puede mostrarte un mundo nuevo.'",
+      "words": [
+        {
+          "form": "Elena",
+          "lemma": "Elena",
+          "isName": true
+        },
+        {
+          "form": "va",
+          "lemma": "ir",
+          "isName": false
+        },
+        {
+          "form": "a",
+          "lemma": "a",
+          "isName": false
+        },
+        {
+          "form": "un",
+          "lemma": "uno",
+          "isName": false
+        },
+        {
+          "form": "pueblo",
+          "lemma": "pueblo",
+          "isName": false
+        },
+        {
+          "form": "pequeño",
+          "lemma": "pequeño",
+          "isName": false
+        },
+        {
+          "form": "con",
+          "lemma": "con",
+          "isName": false
+        },
+        {
+          "form": "su",
+          "lemma": "su",
+          "isName": false
+        },
+        {
+          "form": "entrenador",
+          "lemma": "entrenador",
+          "isName": false
+        },
+        {
+          "form": "Roberto",
+          "lemma": "Roberto",
+          "isName": true
+        },
+        {
+          "form": "Él",
+          "lemma": "él",
+          "isName": false
+        },
+        {
+          "form": "quiere",
+          "lemma": "querer",
+          "isName": false
+        },
+        {
+          "form": "enseñarle",
+          "lemma": "enseñar",
+          "isName": false
+        },
+        {
+          "form": "a",
+          "lemma": "a",
+          "isName": false
+        },
+        {
+          "form": "observar",
+          "lemma": "observar",
+          "isName": false
+        },
+        {
+          "form": "la",
+          "lemma": "el",
+          "isName": false
+        },
+        {
+          "form": "vida",
+          "lemma": "vida",
+          "isName": false
+        },
+        {
+          "form": "de",
+          "lemma": "de",
+          "isName": false
+        },
+        {
+          "form": "las",
+          "lemma": "el",
+          "isName": false
+        },
+        {
+          "form": "personas",
+          "lemma": "persona",
+          "isName": false
+        },
+        {
+          "form": "Ella",
+          "lemma": "ella",
+          "isName": false
+        },
+        {
+          "form": "observa",
+          "lemma": "observar",
+          "isName": false
+        },
+        {
+          "form": "a",
+          "lemma": "a",
+          "isName": false
+        },
+        {
+          "form": "la",
+          "lemma": "el",
+          "isName": false
+        },
+        {
+          "form": "gente",
+          "lemma": "gente",
+          "isName": false
+        },
+        {
+          "form": "que",
+          "lemma": "que",
+          "isName": false
+        },
+        {
+          "form": "trabaja",
+          "lemma": "trabajar",
+          "isName": false
+        },
+        {
+          "form": "y",
+          "lemma": "y",
+          "isName": false
+        },
+        {
+          "form": "juega",
+          "lemma": "jugar",
+          "isName": false
+        },
+        {
+          "form": "en",
+          "lemma": "en",
+          "isName": false
+        },
+        {
+          "form": "las",
+          "lemma": "el",
+          "isName": false
+        },
+        {
+          "form": "calles",
+          "lemma": "calle",
+          "isName": false
+        },
+        {
+          "form": "Hay",
+          "lemma": "haber",
+          "isName": false
+        },
+        {
+          "form": "una",
+          "lemma": "uno",
+          "isName": false
+        },
+        {
+          "form": "diferencia",
+          "lemma": "diferencia",
+          "isName": false
+        },
+        {
+          "form": "grande",
+          "lemma": "grande",
+          "isName": false
+        },
+        {
+          "form": "entre",
+          "lemma": "entre",
+          "isName": false
+        },
+        {
+          "form": "la",
+          "lemma": "el",
+          "isName": false
+        },
+        {
+          "form": "ciudad",
+          "lemma": "ciudad",
+          "isName": false
+        },
+        {
+          "form": "y",
+          "lemma": "y",
+          "isName": false
+        },
+        {
+          "form": "el",
+          "lemma": "el",
+          "isName": false
+        },
+        {
+          "form": "pueblo",
+          "lemma": "pueblo",
+          "isName": false
+        },
+        {
+          "form": "Roberto",
+          "lemma": "Roberto",
+          "isName": true
+        },
+        {
+          "form": "habla",
+          "lemma": "hablar",
+          "isName": false
+        },
+        {
+          "form": "Acaso",
+          "lemma": "acaso",
+          "isName": false
+        },
+        {
+          "form": "no",
+          "lemma": "no",
+          "isName": false
+        },
+        {
+          "form": "veas",
+          "lemma": "ver",
+          "isName": false
+        },
+        {
+          "form": "el",
+          "lemma": "el",
+          "isName": false
+        },
+        {
+          "form": "arte",
+          "lemma": "arte",
+          "isName": false
+        },
+        {
+          "form": "que",
+          "lemma": "que",
+          "isName": false
+        },
+        {
+          "form": "hay",
+          "lemma": "haber",
+          "isName": false
+        },
+        {
+          "form": "en",
+          "lemma": "en",
+          "isName": false
+        },
+        {
+          "form": "cada",
+          "lemma": "cada",
+          "isName": false
+        },
+        {
+          "form": "lugar",
+          "lemma": "lugar",
+          "isName": false
+        },
+        {
+          "form": "La",
+          "lemma": "el",
+          "isName": false
+        },
+        {
+          "form": "diferencia",
+          "lemma": "diferencia",
+          "isName": false
+        },
+        {
+          "form": "entre",
+          "lemma": "entre",
+          "isName": false
+        },
+        {
+          "form": "vivir",
+          "lemma": "vivir",
+          "isName": false
+        },
+        {
+          "form": "en",
+          "lemma": "en",
+          "isName": false
+        },
+        {
+          "form": "la",
+          "lemma": "el",
+          "isName": false
+        },
+        {
+          "form": "ciudad",
+          "lemma": "ciudad",
+          "isName": false
+        },
+        {
+          "form": "y",
+          "lemma": "y",
+          "isName": false
+        },
+        {
+          "form": "vivir",
+          "lemma": "vivir",
+          "isName": false
+        },
+        {
+          "form": "aquí",
+          "lemma": "aquí",
+          "isName": false
+        },
+        {
+          "form": "es",
+          "lemma": "ser",
+          "isName": false
+        },
+        {
+          "form": "mucha",
+          "lemma": "mucho",
+          "isName": false
+        },
+        {
+          "form": "Acaso",
+          "lemma": "acaso",
+          "isName": false
+        },
+        {
+          "form": "solo",
+          "lemma": "solo",
+          "isName": false
+        },
+        {
+          "form": "necesites",
+          "lemma": "necesitar",
+          "isName": false
+        },
+        {
+          "form": "mirar",
+          "lemma": "mirar",
+          "isName": false
+        },
+        {
+          "form": "bien",
+          "lemma": "bien",
+          "isName": false
+        },
+        {
+          "form": "El",
+          "lemma": "el",
+          "isName": false
+        },
+        {
+          "form": "arte",
+          "lemma": "arte",
+          "isName": false
+        },
+        {
+          "form": "de",
+          "lemma": "de",
+          "isName": false
+        },
+        {
+          "form": "entender",
+          "lemma": "entender",
+          "isName": false
+        },
+        {
+          "form": "a",
+          "lemma": "a",
+          "isName": false
+        },
+        {
+          "form": "las",
+          "lemma": "el",
+          "isName": false
+        },
+        {
+          "form": "personas",
+          "lemma": "persona",
+          "isName": false
+        },
+        {
+          "form": "es",
+          "lemma": "ser",
+          "isName": false
+        },
+        {
+          "form": "importante",
+          "lemma": "importante",
+          "isName": false
+        },
+        {
+          "form": "Acaso",
+          "lemma": "acaso",
+          "isName": false
+        },
+        {
+          "form": "pienses",
+          "lemma": "pensar",
+          "isName": false
+        },
+        {
+          "form": "que",
+          "lemma": "que",
+          "isName": false
+        },
+        {
+          "form": "no",
+          "lemma": "no",
+          "isName": false
+        },
+        {
+          "form": "hay",
+          "lemma": "haber",
+          "isName": false
+        },
+        {
+          "form": "nada",
+          "lemma": "nada",
+          "isName": false
+        },
+        {
+          "form": "interesante",
+          "lemma": "interesante",
+          "isName": false
+        },
+        {
+          "form": "aquí",
+          "lemma": "aquí",
+          "isName": false
+        },
+        {
+          "form": "pero",
+          "lemma": "pero",
+          "isName": false
+        },
+        {
+          "form": "acaso",
+          "lemma": "acaso",
+          "isName": false
+        },
+        {
+          "form": "tu",
+          "lemma": "tu",
+          "isName": false
+        },
+        {
+          "form": "entrenador",
+          "lemma": "entrenador",
+          "isName": false
+        },
+        {
+          "form": "puede",
+          "lemma": "poder",
+          "isName": false
+        },
+        {
+          "form": "mostrarte",
+          "lemma": "mostrar",
+          "isName": false
+        },
+        {
+          "form": "un",
+          "lemma": "uno",
+          "isName": false
+        },
+        {
+          "form": "mundo",
+          "lemma": "mundo",
+          "isName": false
+        },
+        {
+          "form": "nuevo",
+          "lemma": "nuevo",
+          "isName": false
+        }
+      ],
+      "contextCheck": {
+        "lemma": "observar",
+        "sentence": "Cuando Elena va a nuevos lugares, puede observar muchas cosas interesantes.",
+        "words": [
+          {
+            "form": "Cuando",
+            "lemma": "cuando",
+            "isName": false
+          },
+          {
+            "form": "Elena",
+            "lemma": "Elena",
+            "isName": true
+          },
+          {
+            "form": "va",
+            "lemma": "ir",
+            "isName": false
+          },
+          {
+            "form": "a",
+            "lemma": "a",
+            "isName": false
+          },
+          {
+            "form": "nuevos",
+            "lemma": "nuevo",
+            "isName": false
+          },
+          {
+            "form": "lugares",
+            "lemma": "lugar",
+            "isName": false
+          },
+          {
+            "form": "puede",
+            "lemma": "poder",
+            "isName": false
+          },
+          {
+            "form": "observar",
+            "lemma": "observar",
+            "isName": false
+          },
+          {
+            "form": "muchas",
+            "lemma": "mucho",
+            "isName": false
+          },
+          {
+            "form": "cosas",
+            "lemma": "cosa",
+            "isName": false
+          },
+          {
+            "form": "interesantes",
+            "lemma": "interesante",
+            "isName": false
+          }
+        ],
+        "meaning": "mirar con cuidado",
+        "distractors": [
+          "hacer con rapidez",
+          "pensar sobre algo",
+          "comprender bien"
+        ]
+      }
+    }
+  ],
+  "wordChecks": [
+    {
+      "lemma": "diferencia",
+      "meaning": "lo que no es igual entre dos cosas",
+      "distractors": [
+        "lo que es igual entre dos cosas",
+        "un problema o conflicto",
+        "una respuesta correcta"
+      ],
+      "explanation": "Diferencia es cuando hay distinción entre dos cosas. En el texto, hay diferencia entre cómo quiere Ana hacer la comida y cómo puede hacerla.",
+      "english": "difference"
+    },
+    {
+      "lemma": "observar",
+      "meaning": "mirar algo con cuidado y atención",
+      "distractors": [
+        "oír algo con atención",
+        "recordar algo del pasado",
+        "escribir sobre algo"
+      ],
+      "explanation": "Observar significa ver y examinar algo con interés. Ana observa a su entrenador para aprender cómo cocinar.",
+      "english": "to observe, to watch"
+    },
+    {
+      "lemma": "arte",
+      "meaning": "forma creativa de hacer algo hermoso o especial",
+      "distractors": [
+        "habilidad para ganar dinero",
+        "instrumento musical",
+        "elemento de la naturaleza"
+      ],
+      "explanation": "El arte es la capacidad de crear cosas bellas o de hacer algo de manera especial. Cocinar bien es un arte según José.",
+      "english": "art"
+    },
+    {
+      "lemma": "entrenador",
+      "meaning": "persona que enseña y ayuda a otra a mejorar",
+      "distractors": [
+        "persona que trabaja en un viaje",
+        "herramienta de cocina",
+        "tipo de comida"
+      ],
+      "explanation": "Un entrenador es un maestro que guía y enseña a otra persona. José es el entrenador de Ana en la cocina.",
+      "english": "trainer, coach"
+    },
+    {
+      "lemma": "acaso",
+      "meaning": "quizás, posiblemente",
+      "distractors": [
+        "seguramente",
+        "nunca",
+        "ayer"
+      ],
+      "explanation": "Acaso expresa duda o posibilidad. José dice 'Acaso no sepas' para expresar que quizás Ana no conoce los secretos de cocinar.",
+      "english": "perhaps, maybe"
+    },
+    {
+      "lemma": "amor",
+      "meaning": "sentimiento de cuidado y cariño profundo",
+      "distractors": [
+        "sentimiento de miedo",
+        "sentimiento de rabia",
+        "sentimiento de prisa"
+      ],
+      "explanation": "El amor es el afecto o cariño que sientes hacia algo o alguien. Ana hace la comida con cuidado y amor.",
+      "english": "love"
+    },
+    {
+      "lemma": "aprender",
+      "meaning": "ganar conocimiento o habilidad nueva",
+      "distractors": [
+        "enseñar a otros",
+        "memorizar palabras",
+        "hacer algo rápido"
+      ],
+      "explanation": "Aprender significa adquirir conocimiento o una nueva habilidad. Ana quiere aprender a cocinar bien.",
+      "english": "to learn"
+    },
+    {
+      "lemma": "atención",
+      "meaning": "concentración en algo específico",
+      "distractors": [
+        "rapidez en hacer algo",
+        "fuerza física",
+        "calidad del aire"
+      ],
+      "explanation": "Atención es el cuidado y concentración que pones en algo. Pedro canta con atención para aprender bien.",
+      "english": "attention"
+    },
+    {
+      "lemma": "cocinar",
+      "meaning": "preparar comida con fuego o calor",
+      "distractors": [
+        "comer algo rápidamente",
+        "comprar comida",
+        "ver a alguien"
+      ],
+      "explanation": "Cocinar es el acto de preparar alimentos usando calor. Ana quiere aprender a cocinar comida buena.",
+      "english": "to cook"
+    },
+    {
+      "lemma": "corazón",
+      "meaning": "órgano que bombea sangre; también representa emociones",
+      "distractors": [
+        "órgano que ayuda a respirar",
+        "parte del cerebro",
+        "hueso del cuerpo"
+      ],
+      "explanation": "El corazón es vital para la vida, pero también representa las emociones y sentimientos. La diferencia entre un buen canto y uno malo está en el corazón.",
+      "english": "heart"
+    },
+    {
+      "lemma": "comprender",
+      "meaning": "entender el significado de algo",
+      "distractors": [
+        "repetir algo muchas veces",
+        "olvidar algo importante",
+        "escribir en un papel"
+      ],
+      "explanation": "Comprender es captar y entender el sentido de algo. María pregunta si Pedro comprende que el arte de cantar es especial.",
+      "english": "to understand"
+    },
+    {
+      "lemma": "creer",
+      "meaning": "confiar en algo o tener fe en alguien",
+      "distractors": [
+        "dudar de algo",
+        "pensar que es falso",
+        "negar completamente"
+      ],
+      "explanation": "Creer significa tener confianza o fe. El entrenador cree en Pedro y su capacidad de cantar bien.",
+      "english": "to believe"
+    },
+    {
+      "lemma": "cuidado",
+      "meaning": "atención especial para no dañar algo",
+      "distractors": [
+        "velocidad en hacer algo",
+        "fuerza para levantar",
+        "tiempo para descansar"
+      ],
+      "explanation": "Cuidado es la atención que pones para hacer algo bien sin errores. Ana observa con cuidado cómo José hace la comida.",
+      "english": "care"
+    },
+    {
+      "lemma": "enseñar",
+      "meaning": "mostrar a otros cómo hacer algo o transmitir conocimiento",
+      "distractors": [
+        "aprender algo nuevo",
+        "hacer algo solo",
+        "viajar a un lugar"
+      ],
+      "explanation": "Enseñar es transferir conocimiento a otras personas. José enseña a Ana los secretos de cocinar.",
+      "english": "to teach"
+    },
+    {
+      "lemma": "entender",
+      "meaning": "captar el sentido o significado de algo",
+      "distractors": [
+        "olvidar completamente",
+        "ignorar algo",
+        "rechazar una idea"
+      ],
+      "explanation": "Entender es comprender bien algo. Roberto quiere enseñar a Elena a entender la vida en el pueblo.",
+      "english": "to understand"
+    },
+    {
+      "lemma": "experiencia",
+      "meaning": "conocimiento ganado al vivir y hacer cosas",
+      "distractors": [
+        "algo nuevo sin practicar",
+        "conocimiento solo de libros",
+        "dinero para viajar"
+      ],
+      "explanation": "La experiencia es el saber que ganas al hacer cosas a lo largo del tiempo. José tiene mucha experiencia cocinando.",
+      "english": "experience"
+    },
+    {
+      "lemma": "gente",
+      "meaning": "grupo de personas",
+      "distractors": [
+        "un solo hombre",
+        "un animal doméstico",
+        "un edificio"
+      ],
+      "explanation": "Gente significa personas en general o un grupo de personas. Elena observa a la gente que trabaja en el pueblo.",
+      "english": "people"
+    },
+    {
+      "lemma": "importante",
+      "meaning": "que tiene gran valor o significado",
+      "distractors": [
+        "que no vale nada",
+        "que es fácil de ignorar",
+        "que es pequeño"
+      ],
+      "explanation": "Importante describe algo que tiene mucho valor o significado. El arte de entender a las personas es importante.",
+      "english": "important"
+    },
+    {
+      "lemma": "interesante",
+      "meaning": "que atrae la atención y despierta curiosidad",
+      "distractors": [
+        "que es aburrido",
+        "que es fácil",
+        "que es malo"
+      ],
+      "explanation": "Interesante significa que capta tu interés o curiosidad. El pueblo tiene cosas interesantes que observar.",
+      "english": "interesting"
+    },
+    {
+      "lemma": "joven",
+      "meaning": "que tiene poca edad",
+      "distractors": [
+        "que tiene mucha edad",
+        "que es fuerte",
+        "que es inteligente"
+      ],
+      "explanation": "Joven describe a una persona con pocos años de edad. José era joven cuando su entrenador le enseñó.",
+      "english": "young"
+    },
+    {
+      "lemma": "lugar",
+      "meaning": "espacio o sitio específico",
+      "distractors": [
+        "momento en el tiempo",
+        "tipo de comida",
+        "manera de hablar"
+      ],
+      "explanation": "Un lugar es un sitio o espacio donde algo sucede. Cada lugar tiene arte según Roberto.",
+      "english": "place"
+    },
+    {
+      "lemma": "mirada",
+      "meaning": "acción de mirar; expresión de los ojos",
+      "distractors": [
+        "sonido de la voz",
+        "movimiento de la mano",
+        "olor del aire"
+      ],
+      "explanation": "La mirada es la forma en que miras algo o alguien, especialmente la expresión de tus ojos. Una mirada puede expresar muchas emociones.",
+      "english": "look, gaze"
+    },
+    {
+      "lemma": "mostrar",
+      "meaning": "enseñar o hacer visible algo a otros",
+      "distractors": [
+        "esconder algo",
+        "olvidar completamente",
+        "escribir en papel"
+      ],
+      "explanation": "Mostrar es hacer que otros vean o conozcan algo. El entrenador puede mostrarle un mundo nuevo a Elena.",
+      "english": "to show"
+    },
+    {
+      "lemma": "mujer",
+      "meaning": "persona adulta del sexo femenino",
+      "distractors": [
+        "persona adulta del sexo masculino",
+        "niña pequeña",
+        "animal doméstico"
+      ],
+      "explanation": "Una mujer es una persona adulta del género femenino. María es la entrenadora de canto de Pedro.",
+      "english": "woman"
+    },
+    {
+      "lemma": "mundo",
+      "meaning": "planeta donde vivimos; también significa la realidad que nos rodea",
+      "distractors": [
+        "una casa pequeña",
+        "un animal salvaje",
+        "un tipo de comida"
+      ],
+      "explanation": "El mundo es el planeta Tierra y todo lo que hay en él. También puede significar un conjunto de cosas o experiencias.",
+      "english": "world"
+    },
+    {
+      "lemma": "necesitar",
+      "meaning": "requerir algo que es importante tener o hacer",
+      "distractors": [
+        "querer algo sin importancia",
+        "desear tener mucho dinero",
+        "preferir algo diferente"
+      ],
+      "explanation": "Necesitar significa que algo es esencial o importante para ti. Pedro necesita un buen entrenador para cantar bien.",
+      "english": "to need"
+    },
+    {
+      "lemma": "pensar",
+      "meaning": "usar la mente para reflexionar o considerar ideas",
+      "distractors": [
+        "hablar sin reflexión",
+        "actuar sin ideas",
+        "dormir profundamente"
+      ],
+      "explanation": "Pensar es usar tu mente para tener ideas o consideraciones. El entrenador piensa que los estudiantes pueden aprender.",
+      "english": "to think"
+    },
+    {
+      "lemma": "secreto",
+      "meaning": "algo que se mantiene oculto o no se revela a todos",
+      "distractors": [
+        "algo que todos saben",
+        "algo muy obviо",
+        "algo que se olvida fácilmente"
+      ],
+      "explanation": "Un secreto es información que no es conocida por todos. Los secretos de cocinar bien no son fáciles de aprender.",
+      "english": "secret"
+    },
+    {
+      "lemma": "solo",
+      "meaning": "sin compañía de otros; también significa 'únicamente'",
+      "distractors": [
+        "con muchas personas",
+        "en grupo grande",
+        "con mucho ruido"
+      ],
+      "explanation": "Solo puede significar estar sin otros o hacer algo únicamente. Cantar solo en casa es diferente a cantar para otros.",
+      "english": "alone; only"
+    },
+    {
+      "lemma": "tiempo",
+      "meaning": "duración medida en horas, días, años; también el estado del clima",
+      "distractors": [
+        "cantidad de dinero",
+        "nivel de calidad",
+        "medida de distancia"
+      ],
+      "explanation": "El tiempo es la progresión de momentos. Con tiempo y práctica, Ana aprenderá a cocinar bien.",
+      "english": "time; weather"
+    },
+    {
+      "lemma": "trabajar",
+      "meaning": "hacer un esfuerzo para completar una tarea",
+      "distractors": [
+        "descansar sin hacer nada",
+        "jugar sin propósito",
+        "dormir largas horas"
+      ],
+      "explanation": "Trabajar es dedicar tu esfuerzo a hacer algo. Elena trabaja junto a su entrenador en el pueblo.",
+      "english": "to work"
+    },
+    {
+      "lemma": "viaje",
+      "meaning": "acción de ir de un lugar a otro",
+      "distractors": [
+        "permanencia en un solo lugar",
+        "descanso sin movimiento",
+        "comida especial"
+      ],
+      "explanation": "Un viaje es el movimiento de un lugar a otro. Aprender a cantar es como un viaje largo.",
+      "english": "trip, journey"
+    },
+    {
+      "lemma": "vida",
+      "meaning": "existencia de un ser vivo; también significa las experiencias que tienes",
+      "distractors": [
+        "muerte de las cosas",
+        "ausencia de movimiento",
+        "permanencia inmóvil"
+      ],
+      "explanation": "La vida es la existencia de los seres vivos. Elena aprende a observar la vida en el pueblo.",
+      "english": "life"
+    },
+    {
+      "lemma": "querer",
+      "meaning": "desear algo con voluntad",
+      "distractors": [
+        "necesitar algo",
+        "poder hacer algo",
+        "deber algo"
+      ],
+      "explanation": "Querer es tener el deseo o la voluntad de hacer algo.",
+      "english": "to want, to wish"
+    },
+    {
+      "lemma": "a",
+      "meaning": "preposición que indica dirección o destino",
+      "distractors": [
+        "preposición de origen",
+        "preposición de lugar",
+        "preposición de tiempo"
+      ],
+      "explanation": "A es una preposición muy común que muestra hacia dónde se va algo.",
+      "english": "to, at (preposition)"
+    },
+    {
+      "lemma": "comer",
+      "meaning": "consumir alimento",
+      "distractors": [
+        "beber líquido",
+        "cocinar alimento",
+        "servir comida"
+      ],
+      "explanation": "Comer es ingerir comida para alimentarse.",
+      "english": "to eat"
+    },
+    {
+      "lemma": "bueno",
+      "meaning": "de buena calidad o que causa beneficio",
+      "distractors": [
+        "de mala calidad",
+        "que causa daño",
+        "que es neutro"
+      ],
+      "explanation": "Bueno describe algo que tiene buena calidad o efecto positivo.",
+      "english": "good"
+    },
+    {
+      "lemma": "su",
+      "meaning": "adjetivo posesivo de tercera persona",
+      "distractors": [
+        "adjetivo posesivo de primera persona",
+        "artículo indefinido",
+        "pronombre demostrativo"
+      ],
+      "explanation": "Su muestra que algo pertenece a una persona de la que hablamos.",
+      "english": "his, her, their (possessive)"
+    },
+    {
+      "lemma": "ser",
+      "meaning": "verbo que expresa identidad o cualidad esencial",
+      "distractors": [
+        "verbo estar",
+        "verbo tener",
+        "verbo hacer"
+      ],
+      "explanation": "Ser expresa lo que algo es fundamentalmente.",
+      "english": "to be (permanent)"
+    },
+    {
+      "lemma": "uno",
+      "meaning": "numeral que representa la cantidad 1",
+      "distractors": [
+        "numeral que representa 2",
+        "artículo indefinido",
+        "pronombre indefinido"
+      ],
+      "explanation": "Uno es el número base, lo primero de una serie.",
+      "english": "one (numeral)"
+    },
+    {
+      "lemma": "hombre",
+      "meaning": "persona adulta del sexo masculino",
+      "distractors": [
+        "persona adulta del sexo femenino",
+        "niño pequeño varón",
+        "anciano muy mayor"
+      ],
+      "explanation": "Un hombre es un ser humano masculino adulto.",
+      "english": "man"
+    },
+    {
+      "lemma": "muy",
+      "meaning": "adverbio que intensifica un adjetivo",
+      "distractors": [
+        "adverbio de negación",
+        "adverbio de duda",
+        "adverbio de cantidad pequeña"
+      ],
+      "explanation": "Muy aumenta la intensidad de una cualidad.",
+      "english": "very (adverb)"
+    },
+    {
+      "lemma": "con",
+      "meaning": "preposición que muestra compañía o instrumento",
+      "distractors": [
+        "preposición de separación",
+        "preposición de origen",
+        "preposición de destino"
+      ],
+      "explanation": "Con significa estar junto a algo o alguien, o usar algo para hacer algo.",
+      "english": "with (preposition)"
+    },
+    {
+      "lemma": "cómo",
+      "meaning": "adverbio interrogativo que pregunta por la manera",
+      "distractors": [
+        "adverbio que muestra lugar",
+        "adverbio que muestra tiempo",
+        "adverbio que muestra cantidad"
+      ],
+      "explanation": "Cómo pregunta de qué forma sucede algo.",
+      "english": "how (adverb)"
+    },
+    {
+      "lemma": "hacer",
+      "meaning": "realizar una acción o crear algo",
+      "distractors": [
+        "permitir algo",
+        "pensar algo",
+        "ver algo"
+      ],
+      "explanation": "Hacer es ejecutar una acción o actividad.",
+      "english": "to do, to make"
+    },
+    {
+      "lemma": "el",
+      "meaning": "artículo definido masculino o pronombre",
+      "distractors": [
+        "artículo indefinido",
+        "artículo neutro",
+        "adjetivo demostrativo"
+      ],
+      "explanation": "El es el artículo que usamos antes de sustantivos masculinos singulares.",
+      "english": "the (definite article)"
+    },
+    {
+      "lemma": "y",
+      "meaning": "conjunción que une dos palabras o frases",
+      "distractors": [
+        "preposición",
+        "adverbio de negación",
+        "conjunción adversativa"
+      ],
+      "explanation": "Y es la conjunción más simple que suma o une ideas.",
+      "english": "and (conjunction)"
+    },
+    {
+      "lemma": "haber",
+      "meaning": "verbo auxiliar para tiempos compuestos o existencia",
+      "distractors": [
+        "verbo tener",
+        "verbo ser",
+        "verbo estar"
+      ],
+      "explanation": "Haber es un verbo auxiliar muy importante en español.",
+      "english": "to have (auxiliary)"
+    },
+    {
+      "lemma": "pequeño",
+      "meaning": "de tamaño reducido o inferior",
+      "distractors": [
+        "de tamaño grande o superior",
+        "de tamaño medio",
+        "de tamaño variable"
+      ],
+      "explanation": "Pequeño describe algo que tiene poco tamaño.",
+      "english": "small, little"
+    },
+    {
+      "lemma": "que",
+      "meaning": "pronombre relativo o conjunción",
+      "distractors": [
+        "adjetivo interrogativo",
+        "sustantivo común",
+        "verbo"
+      ],
+      "explanation": "Que es muy común y une dos partes de una oración.",
+      "english": "that, which (conjunction/pronoun)"
+    },
+    {
+      "lemma": "poder",
+      "meaning": "tener capacidad o posibilidad de hacer algo",
+      "distractors": [
+        "tener obligación",
+        "desear algo",
+        "necesitar algo"
+      ],
+      "explanation": "Poder indica que tienes la capacidad o permiso para algo.",
+      "english": "can, to be able"
+    },
+    {
+      "lemma": "ahora",
+      "meaning": "adverbio que indica el tiempo presente",
+      "distractors": [
+        "adverbio que indica tiempo pasado",
+        "adverbio que indica tiempo futuro",
+        "adverbio que indica lugar"
+      ],
+      "explanation": "Ahora se refiere al momento actual.",
+      "english": "now (adverb)"
+    },
+    {
+      "lemma": "mientras",
+      "meaning": "conjunción que muestra acciones simultáneas",
+      "distractors": [
+        "conjunción que indica causa",
+        "conjunción que indica condición",
+        "preposición"
+      ],
+      "explanation": "Mientras muestra que dos acciones suceden al mismo tiempo.",
+      "english": "while (conjunction)"
+    },
+    {
+      "lemma": "en",
+      "meaning": "preposición que indica lugar o tiempo",
+      "distractors": [
+        "preposición de dirección",
+        "preposición de posesión",
+        "preposición de compañía"
+      ],
+      "explanation": "En muestra dónde o cuándo sucede algo.",
+      "english": "in, on, at (preposition)"
+    },
+    {
+      "lemma": "no",
+      "meaning": "adverbio de negación",
+      "distractors": [
+        "adverbio de afirmación",
+        "adverbio de duda",
+        "conjunción adversativa"
+      ],
+      "explanation": "No es la palabra que usamos para negar algo.",
+      "english": "not, no (adverb)"
+    },
+    {
+      "lemma": "de",
+      "meaning": "preposición que muestra posesión u origen",
+      "distractors": [
+        "preposición de dirección",
+        "preposición de compañía",
+        "preposición de tiempo"
+      ],
+      "explanation": "De es una preposición que muestra de quién es algo o de dónde viene.",
+      "english": "of, from (preposition)"
+    },
+    {
+      "lemma": "decir",
+      "meaning": "expresar algo con palabras",
+      "distractors": [
+        "escuchar algo",
+        "escribir algo",
+        "pensar algo"
+      ],
+      "explanation": "Decir es comunicar algo hablando.",
+      "english": "to say, to tell"
+    },
+    {
+      "lemma": "pero",
+      "meaning": "conjunción adversativa que contrasta dos ideas",
+      "distractors": [
+        "conjunción que suma",
+        "preposición",
+        "adverbio de duda"
+      ],
+      "explanation": "Pero presenta una idea que contrasta con la anterior.",
+      "english": "but (conjunction)"
+    },
+    {
+      "lemma": "difícil",
+      "meaning": "que cuesta trabajo o esfuerzo realizar",
+      "distractors": [
+        "que es fácil de hacer",
+        "que es imposible",
+        "que es repetitivo"
+      ],
+      "explanation": "Difícil describe algo que requiere mucho esfuerzo.",
+      "english": "difficult, hard"
+    },
+    {
+      "lemma": "para",
+      "meaning": "preposición que muestra propósito o destino",
+      "distractors": [
+        "preposición de origen",
+        "preposición de compañía",
+        "preposición de lugar"
+      ],
+      "explanation": "Para muestra la razón, propósito o destino de algo.",
+      "english": "for, to (preposition)"
+    },
+    {
+      "lemma": "ti",
+      "meaning": "pronombre personal de segunda persona tónico",
+      "distractors": [
+        "pronombre de primera persona",
+        "pronombre de tercera persona",
+        "adverbio"
+      ],
+      "explanation": "Ti es un pronombre que se refiere a la persona con quien hablas.",
+      "english": "you (pronoun)"
+    },
+    {
+      "lemma": "fácil",
+      "meaning": "que no cuesta trabajo o esfuerzo realizar",
+      "distractors": [
+        "que es difícil",
+        "que es imposible",
+        "que es peligroso"
+      ],
+      "explanation": "Fácil describe algo que se puede hacer sin dificultad.",
+      "english": "easy"
+    },
+    {
+      "lemma": "mi",
+      "meaning": "adjetivo posesivo de primera persona",
+      "distractors": [
+        "adjetivo posesivo de segunda persona",
+        "pronombre personal tónico",
+        "adjetivo demostrativo"
+      ],
+      "explanation": "Mi muestra que algo me pertenece a mí.",
+      "english": "my (possessive)"
+    },
+    {
+      "lemma": "otro",
+      "meaning": "adjetivo o pronombre que indica algo diferente",
+      "distractors": [
+        "adjetivo que muestra similitud",
+        "adjetivo demostrativo",
+        "pronombre posesivo"
+      ],
+      "explanation": "Otro se refiere a algo diferente o adicional.",
+      "english": "other, another (adjective/pronoun)"
+    },
+    {
+      "lemma": "me",
+      "meaning": "pronombre personal de objeto de primera persona",
+      "distractors": [
+        "pronombre personal de sujeto",
+        "pronombre posesivo",
+        "adverbio"
+      ],
+      "explanation": "Me es un pronombre que muestra que la acción se dirige hacia mí.",
+      "english": "me (pronoun)"
+    },
+    {
+      "lemma": "año",
+      "meaning": "período de 12 meses",
+      "distractors": [
+        "período de una semana",
+        "período de un mes",
+        "período de un día"
+      ],
+      "explanation": "Un año es el tiempo que tarda la Tierra en girar alrededor del Sol.",
+      "english": "year"
+    },
+    {
+      "lemma": "cuando",
+      "meaning": "conjunción o adverbio que se refiere al tiempo",
+      "distractors": [
+        "conjunción que muestra condición",
+        "adverbio que muestra lugar",
+        "preposición"
+      ],
+      "explanation": "Cuando indica en qué momento ocurre algo.",
+      "english": "when (conjunction/adverb)"
+    },
+    {
+      "lemma": "como",
+      "meaning": "preposición que indica semejanza",
+      "distractors": [
+        "preposición de origen",
+        "preposición de dirección",
+        "conjunción temporal"
+      ],
+      "explanation": "Como muestra que algo es similar a otra cosa.",
+      "english": "like, as (preposition)"
+    },
+    {
+      "lemma": "cantar",
+      "meaning": "producir música con la voz",
+      "distractors": [
+        "tocar un instrumento",
+        "escuchar música",
+        "bailar al ritmo"
+      ],
+      "explanation": "Cantar es usar la voz para hacer música.",
+      "english": "to sing"
+    },
+    {
+      "lemma": "especial",
+      "meaning": "que es particular, diferente o notable",
+      "distractors": [
+        "que es ordinario o común",
+        "que es feo",
+        "que es roto"
+      ],
+      "explanation": "Especial describe algo que se destaca o es único.",
+      "english": "special"
+    },
+    {
+      "lemma": "estar",
+      "meaning": "verbo que expresa ubicación o estado temporal",
+      "distractors": [
+        "verbo ser",
+        "verbo tener",
+        "verbo haber"
+      ],
+      "explanation": "Estar muestra dónde está algo o cómo se siente en este momento.",
+      "english": "to be (location/state)"
+    },
+    {
+      "lemma": "ir",
+      "meaning": "desplazarse de un lugar a otro",
+      "distractors": [
+        "venir hacia un lugar",
+        "permanecer en un sitio",
+        "regresar al origen"
+      ],
+      "explanation": "Ir es moverse hacia un destino.",
+      "english": "to go"
+    },
+    {
+      "lemma": "pueblo",
+      "meaning": "lugar pequeño con pocas casas o habitantes",
+      "distractors": [
+        "ciudad grande con muchos habitantes",
+        "casa individual",
+        "zona de montañas"
+      ],
+      "explanation": "Un pueblo es un asentamiento menor que una ciudad.",
+      "english": "village, town"
+    },
+    {
+      "lemma": "persona",
+      "meaning": "ser humano individual",
+      "distractors": [
+        "grupo de humanos",
+        "animal doméstico",
+        "objeto inanimado"
+      ],
+      "explanation": "Una persona es un individuo humano.",
+      "english": "person"
+    },
+    {
+      "lemma": "jugar",
+      "meaning": "participar en un juego o actividad recreativa",
+      "distractors": [
+        "trabajar seriamente",
+        "entrenar profesionalmente",
+        "competir formalmente"
+      ],
+      "explanation": "Jugar es participar en actividades por diversión.",
+      "english": "to play"
+    },
+    {
+      "lemma": "calle",
+      "meaning": "vía pública entre casas o edificios",
+      "distractors": [
+        "espacio interior de una casa",
+        "camino en el campo",
+        "plaza pública"
+      ],
+      "explanation": "Una calle es el camino público donde caminan las personas.",
+      "english": "street"
+    },
+    {
+      "lemma": "grande",
+      "meaning": "de tamaño considerable o superior",
+      "distractors": [
+        "de tamaño pequeño o inferior",
+        "de tamaño normal",
+        "de tamaño indefinido"
+      ],
+      "explanation": "Grande describe algo que tiene mucho tamaño.",
+      "english": "big, large"
+    },
+    {
+      "lemma": "ciudad",
+      "meaning": "centro urbano grande con muchos habitantes",
+      "distractors": [
+        "lugar rural con pocas casas",
+        "área de montañas",
+        "zona de agua"
+      ],
+      "explanation": "Una ciudad es un lugar muy poblado con muchas construcciones.",
+      "english": "city"
+    },
+    {
+      "lemma": "hablar",
+      "meaning": "comunicarse usando palabras",
+      "distractors": [
+        "escribir en papel",
+        "escuchar a otros",
+        "cantar una canción"
+      ],
+      "explanation": "Hablar es expresarse oralmente.",
+      "english": "to speak, to talk"
+    },
+    {
+      "lemma": "ver",
+      "meaning": "percibir con los ojos; también comprender",
+      "distractors": [
+        "escuchar con los oídos",
+        "tocar con las manos",
+        "oler con la nariz"
+      ],
+      "explanation": "Ver es usar la vista para percibir algo.",
+      "english": "to see, to watch"
+    },
+    {
+      "lemma": "cada",
+      "meaning": "adjetivo que indica a cada uno individualmente",
+      "distractors": [
+        "ninguno de los individuos",
+        "solo algunos individuos",
+        "la mayoría pero no todos"
+      ],
+      "explanation": "Cada se refiere a todos los elementos de un grupo uno por uno.",
+      "english": "each, every"
+    },
+    {
+      "lemma": "vivir",
+      "meaning": "existir en un lugar o estar vivo",
+      "distractors": [
+        "morir o dejar de existir",
+        "viajar constantemente",
+        "trabajar en un sitio"
+      ],
+      "explanation": "Vivir es existir y tener residencia en un lugar.",
+      "english": "to live"
+    },
+    {
+      "lemma": "aquí",
+      "meaning": "en este lugar cercano",
+      "distractors": [
+        "en otro lugar lejano",
+        "en la distancia",
+        "en el pasado"
+      ],
+      "explanation": "Aquí indica el lugar donde está la persona que habla.",
+      "english": "here"
+    },
+    {
+      "lemma": "mirar",
+      "meaning": "dirigir la vista hacia algo",
+      "distractors": [
+        "escuchar un sonido",
+        "tocar un objeto",
+        "pensar en algo"
+      ],
+      "explanation": "Mirar es fijar la atención visual en algo.",
+      "english": "to look at"
+    },
+    {
+      "lemma": "nada",
+      "meaning": "cosa que no existe; ausencia total",
+      "distractors": [
+        "algo importante",
+        "todo lo que existe",
+        "algo pequeño"
+      ],
+      "explanation": "Nada significa que no hay nada, vacío total.",
+      "english": "nothing"
+    },
+    {
+      "lemma": "nuevo",
+      "meaning": "que existe o se usa por primera vez; reciente",
+      "distractors": [
+        "que es antiguo o viejo",
+        "que es roto o dañado",
+        "que es feo o desagradable"
+      ],
+      "explanation": "Nuevo describe algo que acaba de aparecer o es reciente.",
+      "english": "new"
+    },
+    {
+      "lemma": "mucho",
+      "meaning": "adjetivo o adverbio que indica gran cantidad",
+      "distractors": [
+        "poco",
+        "nada",
+        "algo"
+      ],
+      "explanation": "Mucho describe una cantidad grande de algo.",
+      "english": "much, a lot"
+    },
+    {
+      "lemma": "él",
+      "meaning": "pronombre personal masculino de tercera persona",
+      "distractors": [
+        "pronombre femenino",
+        "pronombre de primera persona",
+        "artículo definido"
+      ],
+      "explanation": "Él se refiere a un hombre o cosa masculina.",
+      "english": "he, him"
+    },
+    {
+      "lemma": "cuidar",
+      "meaning": "prestar atención o vigilancia a algo o alguien",
+      "distractors": [
+        "descuidar completamente",
+        "ignorar algo",
+        "abandonar"
+      ],
+      "explanation": "Cuidar es proteger o mantener la atención en algo.",
+      "english": "to care for, to watch"
+    },
+    {
+      "lemma": "entrar",
+      "meaning": "pasar adentro de un lugar",
+      "distractors": [
+        "salir de un lugar",
+        "permanecer afuera",
+        "rodear un lugar"
+      ],
+      "explanation": "Entrar es ir hacia el interior de algo.",
+      "english": "to enter, to come in"
+    },
+    {
+      "lemma": "saber",
+      "meaning": "tener conocimiento de algo",
+      "distractors": [
+        "ignorar completamente",
+        "olvidar algo",
+        "dudar de algo"
+      ],
+      "explanation": "Saber es conocer algo con certeza.",
+      "english": "to know"
+    },
+    {
+      "lemma": "bien",
+      "meaning": "adverbio que indica de forma correcta o adecuada",
+      "distractors": [
+        "mal o incorrectamente",
+        "lentamente",
+        "rápidamente"
+      ],
+      "explanation": "Bien muestra que algo se hace de manera correcta.",
+      "english": "well, good"
+    },
+    {
+      "lemma": "mal",
+      "meaning": "adverbio que indica forma incorrecta o inadecuada",
+      "distractors": [
+        "bien o correctamente",
+        "rápidamente",
+        "lentamente"
+      ],
+      "explanation": "Mal muestra que algo se hace de manera incorrecta.",
+      "english": "badly, wrong"
+    },
+    {
+      "lemma": "tú",
+      "meaning": "pronombre personal de segunda persona singular tónico",
+      "distractors": [
+        "pronombre de primera persona",
+        "pronombre de tercera persona",
+        "pronombre plural"
+      ],
+      "explanation": "Tú se refiere a la persona con quien hablas.",
+      "english": "you (informal)"
+    },
+    {
+      "lemma": "gran",
+      "meaning": "forma apocopada de grande que significa de tamaño considerable",
+      "distractors": [
+        "pequeño",
+        "mediano",
+        "diminuto"
+      ],
+      "explanation": "Gran es otra forma de decir que algo tiene mucho tamaño.",
+      "english": "great, big"
+    },
+    {
+      "lemma": "sí",
+      "meaning": "pronombre reflexivo o adverbio de afirmación",
+      "distractors": [
+        "no o negación",
+        "quizás o duda",
+        "nunca"
+      ],
+      "explanation": "Sí puede ser un pronombre reflexivo (a sí mismo) o afirmar algo.",
+      "english": "yes (affirmation) / himself/herself (pronoun)"
+    },
+    {
+      "lemma": "mismo",
+      "meaning": "adjetivo o pronombre que indica identidad o igualdad",
+      "distractors": [
+        "diferente",
+        "otro",
+        "distinto"
+      ],
+      "explanation": "Mismo muestra que algo es idéntico o no ha cambiado.",
+      "english": "same, self"
+    },
+    {
+      "lemma": "viajar",
+      "meaning": "desplazarse a lugares lejanos",
+      "distractors": [
+        "permanecer en casa",
+        "caminar corta distancia",
+        "viajar imaginario"
+      ],
+      "explanation": "Viajar es ir a otros lugares, generalmente lejos.",
+      "english": "to travel"
+    },
+    {
+      "lemma": "largar",
+      "meaning": "soltar algo o echar fuera",
+      "distractors": [
+        "recoger algo",
+        "guardar algo",
+        "proteger algo"
+      ],
+      "explanation": "Largar es liberar o soltar algo que se tenía.",
+      "english": "to release, to throw out"
+    },
+    {
+      "lemma": "tu",
+      "meaning": "adjetivo posesivo de segunda persona singular",
+      "distractors": [
+        "adjetivo posesivo de primera persona",
+        "adjetivo posesivo de tercera persona",
+        "artículo indefinido"
+      ],
+      "explanation": "Tu muestra que algo pertenece a la persona con quien hablas.",
+      "english": "your (informal)"
+    }
+  ]
+}

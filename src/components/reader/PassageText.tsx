@@ -1,14 +1,27 @@
 import type { Token, WordToken } from "#/domain/passage";
 
-/** Splits tokens into paragraphs at blank lines, keeping each token's index. */
+/**
+ * Splits tokens into paragraphs at blank lines. A gap like `".\n\n"` keeps
+ * its full stop in the paragraph it ends.
+ */
 function paragraphs(tokens: Token[]) {
-	const result: Array<Array<{ token: Token; index: number }>> = [[]];
+	type Piece = { token: Token; key: string };
+	const result: Piece[][] = [[]];
 	tokens.forEach((token, index) => {
-		if (token.kind === "gap" && /\n\s*\n/.test(token.text)) {
-			result.push([]);
+		const parts = token.kind === "gap" ? token.text.split(/\n\s*\n/) : [];
+		if (parts.length < 2) {
+			result[result.length - 1].push({ token, key: `${index}` });
 			return;
 		}
-		result[result.length - 1].push({ token, index });
+		parts.forEach((text, part) => {
+			if (part > 0) result.push([]);
+			if (text.trim()) {
+				result[result.length - 1].push({
+					token: { kind: "gap", text },
+					key: `${index}.${part}`,
+				});
+			}
+		});
 	});
 	return result.filter((p) => p.length > 0);
 }
@@ -21,23 +34,30 @@ export function PassageText(props: {
 	return (
 		<div className="font-reading text-[1.3rem] leading-[1.75]">
 			{paragraphs(props.tokens).map((paragraph) => (
-				<p key={paragraph[0].index} className="mb-5">
-					{paragraph.map(({ token, index }) =>
+				<p key={paragraph[0].key} className="mb-5">
+					{paragraph.map(({ token, key }) =>
 						token.kind === "gap" || token.isName ? (
-							<span key={index}>{token.text}</span>
+							<span key={key}>{token.text}</span>
 						) : (
-							<button
-								key={index}
-								type="button"
+							// A span, not a button: buttons lay out as inline blocks, which
+							// lets a line break fall between a word and its full stop.
+							// biome-ignore lint/a11y/useSemanticElements: see above
+							<span
+								key={key}
+								role="button"
+								tabIndex={0}
 								onClick={() => props.onTap(token)}
-								className={`inline rounded-sm p-0 text-inherit active:bg-accent-soft ${
+								onKeyDown={(e) => {
+									if (e.key === "Enter" || e.key === " ") props.onTap(token);
+								}}
+								className={`cursor-pointer rounded-sm active:bg-accent-soft ${
 									props.tapped.has(token.lemma)
 										? "underline decoration-accent decoration-dotted decoration-2 underline-offset-4"
 										: ""
 								}`}
 							>
 								{token.text}
-							</button>
+							</span>
 						),
 					)}
 				</p>
