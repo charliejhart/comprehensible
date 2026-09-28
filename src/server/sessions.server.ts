@@ -147,7 +147,14 @@ export async function writeSession(
 				? plan.contextCheckLemma
 				: null;
 			const [wordChecks, contextCheck] = await Promise.all([
-				writeWordChecks({ model, ...written }),
+				writeWordChecks({
+					model,
+					lexicon,
+					vocabulary: known,
+					targets,
+					tokens: written.tokens,
+					sentences: written.sentences,
+				}),
 				checkLemma
 					? writeContextCheck({
 							model,

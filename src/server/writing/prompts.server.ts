@@ -38,26 +38,18 @@ export function passageInput(input: {
 		.join("\n\n");
 }
 
-export function repairInput(input: {
-	previous: string;
-	unknown: string[];
-	missing: Target[];
-}): string {
+/** Sends an answer back with what is wrong with it, keeping the original task. */
+export function revisionInput(
+	original: string,
+	previous: unknown,
+	problems: string[],
+): string {
 	return [
-		"Revise this passage.",
-		input.unknown.length > 0 &&
-			`The learner does not know these words. Replace each with a more common word, or rephrase around it: ${input.unknown.join(", ")}`,
-		input.missing.length > 0 &&
-			`These target words are missing or appear too rarely: ${input.missing
-				.map((t) =>
-					t.kind === "new" ? `${t.lemma} (at least twice)` : t.lemma,
-				)
-				.join(", ")}`,
-		"Keep everything else as close to the original as you can.",
-		`Passage:\n${input.previous}`,
-	]
-		.filter(Boolean)
-		.join("\n\n");
+		original,
+		`Your previous answer:\n${JSON.stringify(previous)}`,
+		"Revise it to fix these problems. Replace a word the learner may not know with a more common one, or rephrase around it. Keep everything else as close as you can.",
+		problems.map((p) => `- ${p}`).join("\n"),
+	].join("\n\n");
 }
 
 export const THEMES = [
@@ -85,34 +77,48 @@ export const WORD_CHECK_INSTRUCTIONS = `You write quick multiple-choice checks f
 
 ${SPAIN}
 
+The learner must be able to read the check itself, so the meanings, wrong meanings and explanation use only words they know: very common words, plus the passage's new and due words.
+
 For each word, using the sentence it appeared in:
-- meaning: what the word means in that sentence, as a short phrase in very simple Spanish. Do not use the word itself or any word from its family.
+- meaning: what the word means in that sentence, as a short phrase. Do not use the word itself or any word from its family.
 - distractors: exactly three wrong meanings in the same style, length and part of speech. Each should fit the sentence's grammar and seem possible to someone who does not know the word, but be clearly wrong to someone who does.
-- explanation: one or two short sentences in simple Spanish explaining the word as it is used here.
+- explanation: one or two short sentences explaining the word as it is used here.
 - english: a short English gloss.`;
 
-export function wordChecksInput(
-	items: Array<{ lemma: string; form: string; sentence: string }>,
-): string {
-	return items
-		.map((i) => `- ${i.lemma} (written "${i.form}"): ${i.sentence}`)
-		.join("\n");
+export function wordChecksInput(input: {
+	knownUpToRank: number;
+	targets: readonly string[];
+	items: Array<{ lemma: string; form: string; sentence: string }>;
+}): string {
+	return [
+		`The learner knows roughly the ${input.knownUpToRank} most frequent Spanish words.`,
+		input.targets.length > 0 &&
+			`The passage's new and due words, which you may also use: ${input.targets.join(", ")}`,
+		`Words to check:\n${input.items
+			.map((i) => `- ${i.lemma} (written "${i.form}"): ${i.sentence}`)
+			.join("\n")}`,
+	]
+		.filter(Boolean)
+		.join("\n\n");
 }
 
 export const CONTEXT_CHECK_INSTRUCTIONS = `You write a check of whether a Spanish learner really knows a word, or is only guessing from context.
 
 ${SPAIN}
 
-Write one new sentence that uses the word (any form of it) where the context does NOT give its meaning away: several quite different meanings should fit the sentence equally well. Use only very common words besides the target word.
+Write one new sentence that uses the word (any form of it) where the context does NOT give its meaning away: several quite different meanings should fit the sentence equally well. Besides the word itself, the sentence and the meanings use only words the learner knows.
 
 Then give:
-- meaning: what the word means in the sentence, as a short phrase in very simple Spanish, without using the word or its family.
+- meaning: what the word means in the sentence, as a short phrase, without using the word or its family.
 - distractors: exactly three wrong meanings in the same style and part of speech. Each must fit the sentence just as naturally as the right meaning.
 
 ${LEMMAS}`;
 
-export function contextCheckInput(lemma: string): string {
-	return `Word: ${lemma}`;
+export function contextCheckInput(
+	lemma: string,
+	knownUpToRank: number,
+): string {
+	return `Word: ${lemma}\n\nThe learner knows roughly the ${knownUpToRank} most frequent Spanish words.`;
 }
 
 export const MASKED_GUESS_INSTRUCTIONS = `A word in a Spanish sentence has been hidden as "____". Decide which of the numbered meanings the hidden word has. If the sentence does not make one meaning clearly more likely than the others, answer null.`;

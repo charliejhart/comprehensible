@@ -63,7 +63,7 @@ function respond(name: string, input: string): unknown {
 					})),
 				};
 			case "context_check": {
-				const lemma = input.replace("Word: ", "").trim();
+				const lemma = input.match(/Word: (\S+)/)?.[1] ?? "";
 				const { text, words } = sentenceAbout(lemma);
 				return {
 					sentence: text,

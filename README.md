@@ -22,7 +22,15 @@ Other commands: `pnpm test`, `pnpm typecheck`, `pnpm check` (Biome), `pnpm build
 ## How a session works
 
 1. **Plan** (`domain/session-plan.ts`): words FSRS has due in the next day, plus the next five most frequent words you have not met. New words go in every passage; due words are dealt out once each.
-2. **Write** (`server/writing/`): Luna writes each passage and lists every word with its lemma. The lemmatiser checks those lemmas against the Spanish lemma list, and any word you are not expected to know is sent back to be replaced, up to three times.
+2. **Write** (`server/writing/`): everything the learner reads goes through `writeWithin`, which takes an allowed word list and sends back any word outside it until the answer is clean or the revisions run out. Callers choose the list:
+
+   | Text | Allowed words |
+   |---|---|
+   | Passage | known words plus today's targets (the +1) |
+   | Tap check | known words plus the passage's targets and names |
+   | Context check | known words plus the word being checked |
+
+   Rules that aren't about vocabulary, such as each new word appearing twice, are passed in as extra problems and revised in the same loop.
 3. **Checks**: every distinct word gets a multiple-choice check for when you tap it. One due word per session also gets a context check: a fresh sentence whose context should not give the meaning away. Luna answers it with the word hidden, and if it still guesses right, the sentence is rewritten.
 4. **Read**: tap any word to see its check, then the explanation.
 5. **Grade** (`domain/grading.ts`), one grade per word per passage:

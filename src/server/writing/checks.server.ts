@@ -2,7 +2,7 @@ import { z } from "zod";
 import type { Lexicon } from "#/domain/lexicon";
 import {
 	type ContextCheck,
-	lemmatise,
+	type Target,
 	type Token,
 	tappableLemmas,
 	type WordCheck,
@@ -18,8 +18,10 @@ import {
 	WORD_CHECK_INSTRUCTIONS,
 	wordChecksInput,
 } from "./prompts.server";
+import { type ConstrainedText, writeWithin } from "./write-within.server";
 
 const BATCH_SIZE = 30;
+const CHECK_REVISIONS = 2;
 const CONTEXT_CHECK_ATTEMPTS = 3;
 
 const wordChecksSchema = z.object({
@@ -45,12 +47,51 @@ function asOptions(meaning: string, distractors: string[]) {
 	return { options, answer };
 }
 
-/** One tap check per distinct word in the passage, written in batches. */
+/** The meaning and wrong meanings a learner must read to answer a check. */
+function optionTexts(
+	about: string,
+	check: { meaning: string; distractors: string[] },
+): ConstrainedText[] {
+	return [
+		{ label: `The meaning for "${about}"`, text: check.meaning },
+		...check.distractors.map((text, i) => ({
+			label: `Wrong meaning ${i + 1} for "${about}"`,
+			text,
+		})),
+	];
+}
+
+function optionProblems(
+	about: string,
+	check: { distractors: string[] },
+): string[] {
+	return check.distractors.length === 3
+		? []
+		: [`The check for "${about}" needs exactly three wrong meanings.`];
+}
+
+const normalise = (lemma: string) => lemma.trim().toLocaleLowerCase("es");
+
+/**
+ * One tap check per distinct word in the passage, written in batches. The
+ * learner has to read the options to answer, so they keep to known words
+ * plus the passage's targets.
+ */
 export async function writeWordChecks(input: {
 	model: LanguageModel;
+	lexicon: Lexicon;
+	vocabulary: Vocabulary;
+	targets: Target[];
 	tokens: Token[];
 	sentences: string[];
 }): Promise<Record<string, WordCheck>> {
+	const { vocabulary } = input;
+	const targets = input.targets.map((t) => t.lemma);
+	// The passage's names may come up again in its checks.
+	const names = words(input.tokens)
+		.filter((w) => w.isName)
+		.map((w) => w.lemma);
+	const allowedExtra = new Set([...targets, ...names]);
 	const items = tappableLemmas(input.tokens, input.sentences);
 	const batches: (typeof items)[] = [];
 	for (let i = 0; i < items.length; i += BATCH_SIZE) {
@@ -59,19 +100,49 @@ export async function writeWordChecks(input: {
 
 	const results = await Promise.all(
 		batches.map((batch) =>
-			input.model.generate({
-				name: "word_checks",
-				schema: wordChecksSchema,
-				instructions: WORD_CHECK_INSTRUCTIONS,
-				input: wordChecksInput(batch),
+			writeWithin({
+				model: input.model,
+				lexicon: input.lexicon,
+				rankOf: vocabulary.rankOf,
+				allowed: (lemma) =>
+					allowedExtra.has(lemma) || vocabulary.isKnown(lemma),
+				request: {
+					name: "word_checks",
+					schema: wordChecksSchema,
+					instructions: WORD_CHECK_INSTRUCTIONS,
+					input: wordChecksInput({
+						knownUpToRank: vocabulary.knownUpToRank,
+						targets,
+						items: batch,
+					}),
+				},
+				texts: (output) =>
+					output.checks.flatMap((check) => [
+						...optionTexts(check.lemma, check),
+						{
+							label: `The explanation of "${check.lemma}"`,
+							text: check.explanation,
+							alsoAllowed: [normalise(check.lemma)],
+						},
+					]),
+				problems: (output) => {
+					const written = new Set(output.checks.map((c) => normalise(c.lemma)));
+					return [
+						...batch
+							.filter((item) => !written.has(item.lemma))
+							.map((item) => `Write a check for "${item.lemma}" too.`),
+						...output.checks.flatMap((c) => optionProblems(c.lemma, c)),
+					];
+				},
+				revisions: CHECK_REVISIONS,
 			}),
 		),
 	);
 
 	const wanted = new Set(items.map((i) => i.lemma));
 	const checks: Record<string, WordCheck> = {};
-	for (const check of results.flatMap((r) => r.checks)) {
-		const lemma = check.lemma.trim().toLocaleLowerCase("es");
+	for (const check of results.flatMap((r) => r.output.checks)) {
+		const lemma = normalise(check.lemma);
 		if (!wanted.has(lemma) || checks[lemma]) continue;
 		checks[lemma] = {
 			lemma,
@@ -95,9 +166,9 @@ const contextCheckSchema = z.object({
 const maskedGuessSchema = z.object({ choice: z.number().int().nullable() });
 
 /**
- * Writes a sentence for the end-of-passage check, then hides the word and
- * asks the model to guess. If it guesses right, the context gives the
- * meaning away, so it tries again.
+ * Writes a sentence for the end-of-passage check in known words plus the
+ * word being checked, then hides the word and asks the model to guess. If it
+ * guesses right, the context gives the meaning away, so it tries again.
  */
 export async function writeContextCheck(input: {
 	model: LanguageModel;
@@ -105,28 +176,45 @@ export async function writeContextCheck(input: {
 	vocabulary: Vocabulary;
 	lemma: string;
 }): Promise<ContextCheck | null> {
-	const { model, lexicon, vocabulary, lemma } = input;
+	const { model, vocabulary, lemma } = input;
 	let fallback: ContextCheck | null = null;
 
 	for (let attempt = 0; attempt < CONTEXT_CHECK_ATTEMPTS; attempt++) {
-		const written = await model.generate({
-			name: "context_check",
-			schema: contextCheckSchema,
-			instructions: CONTEXT_CHECK_INSTRUCTIONS,
-			input: contextCheckInput(lemma),
+		const written = await writeWithin({
+			model,
+			lexicon: input.lexicon,
+			rankOf: vocabulary.rankOf,
+			allowed: (l) => l === lemma || vocabulary.isKnown(l),
+			request: {
+				name: "context_check",
+				schema: contextCheckSchema,
+				instructions: CONTEXT_CHECK_INSTRUCTIONS,
+				input: contextCheckInput(lemma, vocabulary.knownUpToRank),
+			},
+			texts: (output) => [
+				{ label: "The sentence", text: output.sentence, words: output.words },
+				...optionTexts(lemma, output),
+			],
+			problems: (output, [sentence]) => [
+				...(words(sentence.tokens).some((w) => w.lemma === lemma)
+					? []
+					: [`The sentence must use the word "${lemma}".`]),
+				...optionProblems(lemma, output),
+			],
+			revisions: CHECK_REVISIONS,
 		});
-		const sentence = written.sentence.trim();
-		const { tokens } = lemmatise(
-			sentence,
-			written.words,
-			lexicon,
-			vocabulary.rankOf,
-		);
-		const target = words(tokens).find((w) => w.lemma === lemma);
+
+		const [sentence] = written.texts;
+		const target = words(sentence.tokens).find((w) => w.lemma === lemma);
 		if (!target) continue;
 
-		const { options, answer } = asOptions(written.meaning, written.distractors);
-		const masked = tokens.map((t) => (t === target ? "____" : t.text)).join("");
+		const { options, answer } = asOptions(
+			written.output.meaning,
+			written.output.distractors,
+		);
+		const masked = sentence.tokens
+			.map((t) => (t === target ? "____" : t.text))
+			.join("");
 		const guess = await model.generate({
 			name: "masked_guess",
 			schema: maskedGuessSchema,
@@ -137,7 +225,7 @@ export async function writeContextCheck(input: {
 		const check = {
 			lemma,
 			form: target.text,
-			sentence,
+			sentence: sentence.text.trim(),
 			options,
 			answer,
 			revealing: false,

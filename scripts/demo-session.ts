@@ -66,7 +66,7 @@ function reply(name: string, input: string): unknown {
 			return { checks: fixture.wordChecks.filter((c) => asked.has(c.lemma)) };
 		}
 		case "context_check": {
-			const lemma = input.replace("Word:", "").trim();
+			const lemma = input.match(/Word: (\S+)/)?.[1] ?? "";
 			return fixture.passages.find((p) => p.contextCheck?.lemma === lemma)
 				?.contextCheck;
 		}
