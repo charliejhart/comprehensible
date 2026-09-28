@@ -1658,7 +1658,7 @@
       ],
       "contextCheck": {
         "lemma": "observar",
-        "sentence": "Cuando Elena va a nuevos lugares, puede observar muchas cosas interesantes.",
+        "sentence": "Cuando Elena va a nuevos lugares, puede observar muchas cosas.",
         "words": [
           {
             "form": "Cuando",
@@ -1709,18 +1709,13 @@
             "form": "cosas",
             "lemma": "cosa",
             "isName": false
-          },
-          {
-            "form": "interesantes",
-            "lemma": "interesante",
-            "isName": false
           }
         ],
         "meaning": "mirar con cuidado",
         "distractors": [
-          "hacer con rapidez",
-          "pensar sobre algo",
-          "comprender bien"
+          "hacer rápido",
+          "pensar en algo",
+          "entender algo"
         ]
       }
     }
@@ -1728,211 +1723,211 @@
   "wordChecks": [
     {
       "lemma": "diferencia",
-      "meaning": "lo que no es igual entre dos cosas",
+      "meaning": "lo que no es igual",
       "distractors": [
-        "lo que es igual entre dos cosas",
-        "un problema o conflicto",
+        "lo que es igual",
+        "un problema grande",
         "una respuesta correcta"
       ],
-      "explanation": "Diferencia es cuando hay distinción entre dos cosas. En el texto, hay diferencia entre cómo quiere Ana hacer la comida y cómo puede hacerla.",
+      "explanation": "Hay diferencia cuando dos cosas no son iguales. Ana y José hacen comida diferente.",
       "english": "difference"
     },
     {
       "lemma": "observar",
-      "meaning": "mirar algo con cuidado y atención",
+      "meaning": "mirar algo con cuidado",
       "distractors": [
         "oír algo con atención",
-        "recordar algo del pasado",
-        "escribir sobre algo"
+        "traer algo del pasado",
+        "escribir en papel"
       ],
-      "explanation": "Observar significa ver y examinar algo con interés. Ana observa a su entrenador para aprender cómo cocinar.",
+      "explanation": "Observar es mirar con mucho cuidado. Ana observa a José.",
       "english": "to observe, to watch"
     },
     {
       "lemma": "arte",
-      "meaning": "forma creativa de hacer algo hermoso o especial",
+      "meaning": "hacer algo bonito",
       "distractors": [
-        "habilidad para ganar dinero",
-        "instrumento musical",
-        "elemento de la naturaleza"
+        "cosa para tocar",
+        "vida de la tierra",
+        "ganar dinero"
       ],
-      "explanation": "El arte es la capacidad de crear cosas bellas o de hacer algo de manera especial. Cocinar bien es un arte según José.",
+      "explanation": "El arte es hacer algo bonito. Cocinar bien es un arte.",
       "english": "art"
     },
     {
       "lemma": "entrenador",
-      "meaning": "persona que enseña y ayuda a otra a mejorar",
+      "meaning": "persona que enseña",
       "distractors": [
-        "persona que trabaja en un viaje",
-        "herramienta de cocina",
+        "persona que viaja",
+        "cosa para cocinar",
         "tipo de comida"
       ],
-      "explanation": "Un entrenador es un maestro que guía y enseña a otra persona. José es el entrenador de Ana en la cocina.",
+      "explanation": "Un entrenador enseña y ayuda. José es el entrenador de Ana.",
       "english": "trainer, coach"
     },
     {
       "lemma": "acaso",
-      "meaning": "quizás, posiblemente",
+      "meaning": "tal vez",
       "distractors": [
-        "seguramente",
+        "con seguridad",
         "nunca",
         "ayer"
       ],
-      "explanation": "Acaso expresa duda o posibilidad. José dice 'Acaso no sepas' para expresar que quizás Ana no conoce los secretos de cocinar.",
+      "explanation": "Acaso muestra posibilidad. Quizás sí, quizás no.",
       "english": "perhaps, maybe"
     },
     {
       "lemma": "amor",
-      "meaning": "sentimiento de cuidado y cariño profundo",
+      "meaning": "querer mucho",
       "distractors": [
-        "sentimiento de miedo",
-        "sentimiento de rabia",
-        "sentimiento de prisa"
+        "miedo",
+        "enojo",
+        "rápido"
       ],
-      "explanation": "El amor es el afecto o cariño que sientes hacia algo o alguien. Ana hace la comida con cuidado y amor.",
+      "explanation": "El amor es querer mucho. Ana hace comida con amor.",
       "english": "love"
     },
     {
       "lemma": "aprender",
-      "meaning": "ganar conocimiento o habilidad nueva",
+      "meaning": "ganar saber",
       "distractors": [
         "enseñar a otros",
-        "memorizar palabras",
-        "hacer algo rápido"
+        "repetir sin entender",
+        "hacer rápido"
       ],
-      "explanation": "Aprender significa adquirir conocimiento o una nueva habilidad. Ana quiere aprender a cocinar bien.",
+      "explanation": "Aprender es ganar saber nuevo. Ana quiere aprender.",
       "english": "to learn"
     },
     {
       "lemma": "atención",
-      "meaning": "concentración en algo específico",
+      "meaning": "cuidado en algo",
       "distractors": [
-        "rapidez en hacer algo",
-        "fuerza física",
-        "calidad del aire"
+        "hacer algo rápido",
+        "fuerza del cuerpo",
+        "cómo está el aire"
       ],
-      "explanation": "Atención es el cuidado y concentración que pones en algo. Pedro canta con atención para aprender bien.",
+      "explanation": "Atención es poner cuidado. Pedro canta con atención.",
       "english": "attention"
     },
     {
       "lemma": "cocinar",
-      "meaning": "preparar comida con fuego o calor",
+      "meaning": "preparar comida con fuego",
       "distractors": [
-        "comer algo rápidamente",
+        "comer rápido",
         "comprar comida",
-        "ver a alguien"
+        "ver gente"
       ],
-      "explanation": "Cocinar es el acto de preparar alimentos usando calor. Ana quiere aprender a cocinar comida buena.",
+      "explanation": "Cocinar es usar fuego para hacer comida. Ana quiere cocinar.",
       "english": "to cook"
     },
     {
       "lemma": "corazón",
-      "meaning": "órgano que bombea sangre; también representa emociones",
+      "meaning": "parte que da vida",
       "distractors": [
-        "órgano que ayuda a respirar",
-        "parte del cerebro",
-        "hueso del cuerpo"
+        "parte para respirar",
+        "parte para pensar",
+        "parte dura"
       ],
-      "explanation": "El corazón es vital para la vida, pero también representa las emociones y sentimientos. La diferencia entre un buen canto y uno malo está en el corazón.",
+      "explanation": "El corazón: parte del cuerpo.",
       "english": "heart"
     },
     {
       "lemma": "comprender",
-      "meaning": "entender el significado de algo",
+      "meaning": "entender algo bien",
       "distractors": [
-        "repetir algo muchas veces",
-        "olvidar algo importante",
-        "escribir en un papel"
+        "repetir muchas veces",
+        "olvidar algo",
+        "escribir en papel"
       ],
-      "explanation": "Comprender es captar y entender el sentido de algo. María pregunta si Pedro comprende que el arte de cantar es especial.",
+      "explanation": "Comprender es entender. María quiere que Pedro comprenda.",
       "english": "to understand"
     },
     {
       "lemma": "creer",
-      "meaning": "confiar en algo o tener fe en alguien",
+      "meaning": "pensar que es cierto",
       "distractors": [
-        "dudar de algo",
-        "pensar que es falso",
-        "negar completamente"
+        "saber sin duda",
+        "dudar",
+        "negar"
       ],
-      "explanation": "Creer significa tener confianza o fe. El entrenador cree en Pedro y su capacidad de cantar bien.",
+      "explanation": "Creer es aceptar algo como cierto. El entrenador cree en Pedro.",
       "english": "to believe"
     },
     {
       "lemma": "cuidado",
-      "meaning": "atención especial para no dañar algo",
+      "meaning": "atención para no herir",
       "distractors": [
-        "velocidad en hacer algo",
-        "fuerza para levantar",
-        "tiempo para descansar"
+        "hacer algo rápido",
+        "tener fuerza",
+        "pasar tiempo"
       ],
-      "explanation": "Cuidado es la atención que pones para hacer algo bien sin errores. Ana observa con cuidado cómo José hace la comida.",
+      "explanation": "Cuidado es poner atención. Ana hace comida con cuidado.",
       "english": "care"
     },
     {
       "lemma": "enseñar",
-      "meaning": "mostrar a otros cómo hacer algo o transmitir conocimiento",
+      "meaning": "mostrar cómo hacer",
       "distractors": [
         "aprender algo nuevo",
         "hacer algo solo",
-        "viajar a un lugar"
+        "ir a otro sitio"
       ],
-      "explanation": "Enseñar es transferir conocimiento a otras personas. José enseña a Ana los secretos de cocinar.",
+      "explanation": "Enseñar es mostrar cómo. José enseña a Ana.",
       "english": "to teach"
     },
     {
       "lemma": "entender",
-      "meaning": "captar el sentido o significado de algo",
+      "meaning": "saber el significado",
       "distractors": [
-        "olvidar completamente",
-        "ignorar algo",
-        "rechazar una idea"
+        "olvidar",
+        "no saber",
+        "no aceptar"
       ],
-      "explanation": "Entender es comprender bien algo. Roberto quiere enseñar a Elena a entender la vida en el pueblo.",
+      "explanation": "Entender es coger el significado. Roberto enseña a Elena a entender.",
       "english": "to understand"
     },
     {
       "lemma": "experiencia",
-      "meaning": "conocimiento ganado al vivir y hacer cosas",
+      "meaning": "saber ganado al vivir",
       "distractors": [
-        "algo nuevo sin practicar",
-        "conocimiento solo de libros",
-        "dinero para viajar"
+        "algo nuevo sin hacer",
+        "saber solo de libros",
+        "dinero"
       ],
-      "explanation": "La experiencia es el saber que ganas al hacer cosas a lo largo del tiempo. José tiene mucha experiencia cocinando.",
+      "explanation": "La experiencia es lo que aprendes. José tiene mucha experiencia.",
       "english": "experience"
     },
     {
       "lemma": "gente",
-      "meaning": "grupo de personas",
+      "meaning": "personas juntas",
       "distractors": [
-        "un solo hombre",
-        "un animal doméstico",
-        "un edificio"
+        "una sola persona",
+        "grupo de animales",
+        "edificio"
       ],
-      "explanation": "Gente significa personas en general o un grupo de personas. Elena observa a la gente que trabaja en el pueblo.",
+      "explanation": "Gente es un grupo de personas. Elena observa a la gente.",
       "english": "people"
     },
     {
       "lemma": "importante",
-      "meaning": "que tiene gran valor o significado",
+      "meaning": "que tiene significado",
       "distractors": [
         "que no vale nada",
-        "que es fácil de ignorar",
-        "que es pequeño"
+        "que es pequeño",
+        "que se olvida"
       ],
-      "explanation": "Importante describe algo que tiene mucho valor o significado. El arte de entender a las personas es importante.",
+      "explanation": "Importante es algo que vale mucho. Repetir es importante.",
       "english": "important"
     },
     {
       "lemma": "interesante",
-      "meaning": "que atrae la atención y despierta curiosidad",
+      "meaning": "que llama atención",
       "distractors": [
         "que es aburrido",
-        "que es fácil",
-        "que es malo"
+        "que es triste",
+        "que causa sueño"
       ],
-      "explanation": "Interesante significa que capta tu interés o curiosidad. El pueblo tiene cosas interesantes que observar.",
+      "explanation": "Interesante es lo que te gusta. El pueblo tiene cosas interesantes.",
       "english": "interesting"
     },
     {
@@ -1941,889 +1936,889 @@
       "distractors": [
         "que tiene mucha edad",
         "que es fuerte",
-        "que es inteligente"
+        "que sabe mucho"
       ],
-      "explanation": "Joven describe a una persona con pocos años de edad. José era joven cuando su entrenador le enseñó.",
+      "explanation": "Joven es una persona con pocos años. José era joven.",
       "english": "young"
     },
     {
       "lemma": "lugar",
-      "meaning": "espacio o sitio específico",
+      "meaning": "sitio donde está algo",
       "distractors": [
         "momento en el tiempo",
-        "tipo de comida",
-        "manera de hablar"
+        "cosa que hacer",
+        "grupo de gente"
       ],
-      "explanation": "Un lugar es un sitio o espacio donde algo sucede. Cada lugar tiene arte según Roberto.",
+      "explanation": "Un lugar es donde algo está. El pueblo es un lugar pequeño.",
       "english": "place"
     },
     {
       "lemma": "mirada",
-      "meaning": "acción de mirar; expresión de los ojos",
+      "meaning": "cómo miran los ojos",
       "distractors": [
-        "sonido de la voz",
-        "movimiento de la mano",
-        "olor del aire"
+        "cosa que se oye",
+        "acción de mover",
+        "cosa que se huele"
       ],
-      "explanation": "La mirada es la forma en que miras algo o alguien, especialmente la expresión de tus ojos. Una mirada puede expresar muchas emociones.",
+      "explanation": "La mirada es cómo miras. Una mirada muestra lo que sientes.",
       "english": "look, gaze"
     },
     {
       "lemma": "mostrar",
-      "meaning": "enseñar o hacer visible algo a otros",
+      "meaning": "hacer ver a otros",
       "distractors": [
         "esconder algo",
-        "olvidar completamente",
-        "escribir en papel"
+        "olvidar",
+        "escribir"
       ],
-      "explanation": "Mostrar es hacer que otros vean o conozcan algo. El entrenador puede mostrarle un mundo nuevo a Elena.",
+      "explanation": "Mostrar es dejar que otros vean. El entrenador muestra un mundo nuevo.",
       "english": "to show"
     },
     {
       "lemma": "mujer",
-      "meaning": "persona adulta del sexo femenino",
+      "meaning": "persona",
       "distractors": [
-        "persona adulta del sexo masculino",
-        "niña pequeña",
-        "animal doméstico"
+        "cosa",
+        "animal",
+        "niña"
       ],
-      "explanation": "Una mujer es una persona adulta del género femenino. María es la entrenadora de canto de Pedro.",
+      "explanation": "Una mujer: una persona.",
       "english": "woman"
     },
     {
       "lemma": "mundo",
-      "meaning": "planeta donde vivimos; también significa la realidad que nos rodea",
+      "meaning": "toda la realidad",
       "distractors": [
-        "una casa pequeña",
-        "un animal salvaje",
-        "un tipo de comida"
+        "una casa",
+        "un animal",
+        "un cuento no real"
       ],
-      "explanation": "El mundo es el planeta Tierra y todo lo que hay en él. También puede significar un conjunto de cosas o experiencias.",
+      "explanation": "El mundo es la tierra y todo lo que hay en ella.",
       "english": "world"
     },
     {
       "lemma": "necesitar",
-      "meaning": "requerir algo que es importante tener o hacer",
+      "meaning": "pedir algo importante",
       "distractors": [
-        "querer algo sin importancia",
-        "desear tener mucho dinero",
-        "preferir algo diferente"
+        "querer algo bonito",
+        "tener miedo",
+        "evitar algo"
       ],
-      "explanation": "Necesitar significa que algo es esencial o importante para ti. Pedro necesita un buen entrenador para cantar bien.",
+      "explanation": "Necesitar es cuando algo es muy importante. Pedro necesita un entrenador.",
       "english": "to need"
     },
     {
       "lemma": "pensar",
-      "meaning": "usar la mente para reflexionar o considerar ideas",
+      "meaning": "usar la mente",
       "distractors": [
-        "hablar sin reflexión",
-        "actuar sin ideas",
-        "dormir profundamente"
+        "sentir algo dentro",
+        "traer del pasado",
+        "crear en la mente"
       ],
-      "explanation": "Pensar es usar tu mente para tener ideas o consideraciones. El entrenador piensa que los estudiantes pueden aprender.",
+      "explanation": "Pensar es usar la mente. José piensa que Ana puede aprender.",
       "english": "to think"
     },
     {
       "lemma": "secreto",
-      "meaning": "algo que se mantiene oculto o no se revela a todos",
+      "meaning": "algo que se guarda",
       "distractors": [
         "algo que todos saben",
-        "algo muy obviо",
-        "algo que se olvida fácilmente"
+        "algo muy claro",
+        "algo que se olvida"
       ],
-      "explanation": "Un secreto es información que no es conocida por todos. Los secretos de cocinar bien no son fáciles de aprender.",
+      "explanation": "Un secreto es algo que no se cuenta. Hay secretos de cocinar.",
       "english": "secret"
     },
     {
       "lemma": "solo",
-      "meaning": "sin compañía de otros; también significa 'únicamente'",
+      "meaning": "sin otra o único",
       "distractors": [
-        "con muchas personas",
+        "con mucha gente",
         "en grupo grande",
-        "con mucho ruido"
+        "con otros"
       ],
-      "explanation": "Solo puede significar estar sin otros o hacer algo únicamente. Cantar solo en casa es diferente a cantar para otros.",
+      "explanation": "Solo: sin otra persona.",
       "english": "alone; only"
     },
     {
       "lemma": "tiempo",
-      "meaning": "duración medida en horas, días, años; también el estado del clima",
+      "meaning": "pasar de momentos",
       "distractors": [
-        "cantidad de dinero",
-        "nivel de calidad",
-        "medida de distancia"
+        "dinero",
+        "cuándo es",
+        "cuánto espacio hay"
       ],
-      "explanation": "El tiempo es la progresión de momentos. Con tiempo y práctica, Ana aprenderá a cocinar bien.",
+      "explanation": "El tiempo es cómo pasan momentos. Con tiempo se aprende.",
       "english": "time; weather"
     },
     {
       "lemma": "trabajar",
-      "meaning": "hacer un esfuerzo para completar una tarea",
+      "meaning": "hacer algo con fuerza",
       "distractors": [
-        "descansar sin hacer nada",
-        "jugar sin propósito",
-        "dormir largas horas"
+        "hacer sin pensar",
+        "descansar",
+        "dormir"
       ],
-      "explanation": "Trabajar es dedicar tu esfuerzo a hacer algo. Elena trabaja junto a su entrenador en el pueblo.",
+      "explanation": "Trabajar es hacer algo con fuerza. Elena trabaja con su entrenador.",
       "english": "to work"
     },
     {
       "lemma": "viaje",
-      "meaning": "acción de ir de un lugar a otro",
+      "meaning": "ir de un lugar a otro",
       "distractors": [
-        "permanencia en un solo lugar",
-        "descanso sin movimiento",
-        "comida especial"
+        "quedar en un sitio",
+        "estar poco tiempo",
+        "un cuento"
       ],
-      "explanation": "Un viaje es el movimiento de un lugar a otro. Aprender a cantar es como un viaje largo.",
+      "explanation": "Un viaje es moverse de sitio a sitio. Aprender es como un viaje.",
       "english": "trip, journey"
     },
     {
       "lemma": "vida",
-      "meaning": "existencia de un ser vivo; también significa las experiencias que tienes",
+      "meaning": "ser vivo que existe",
       "distractors": [
-        "muerte de las cosas",
-        "ausencia de movimiento",
-        "permanencia inmóvil"
+        "fin de una persona",
+        "no hacer nada",
+        "dormir"
       ],
-      "explanation": "La vida es la existencia de los seres vivos. Elena aprende a observar la vida en el pueblo.",
+      "explanation": "La vida es estar vivo. Elena aprende sobre la vida.",
       "english": "life"
     },
     {
       "lemma": "querer",
-      "meaning": "desear algo con voluntad",
+      "meaning": "desear algo",
       "distractors": [
-        "necesitar algo",
-        "poder hacer algo",
-        "deber algo"
+        "necesitar algo rápido",
+        "poder hacer",
+        "deber hacer"
       ],
-      "explanation": "Querer es tener el deseo o la voluntad de hacer algo.",
+      "explanation": "Querer es desear. Ana quiere aprender a cocinar.",
       "english": "to want, to wish"
     },
     {
       "lemma": "a",
-      "meaning": "preposición que indica dirección o destino",
+      "meaning": "en dirección a",
       "distractors": [
-        "preposición de origen",
-        "preposición de lugar",
-        "preposición de tiempo"
+        "de donde viene",
+        "en este sitio",
+        "en este momento"
       ],
-      "explanation": "A es una preposición muy común que muestra hacia dónde se va algo.",
+      "explanation": "A muestra hacia dónde va algo. Ana va a aprender.",
       "english": "to, at (preposition)"
     },
     {
       "lemma": "comer",
-      "meaning": "consumir alimento",
+      "meaning": "meter comida en boca",
       "distractors": [
-        "beber líquido",
-        "cocinar alimento",
-        "servir comida"
+        "beber",
+        "cocinar",
+        "poner comida"
       ],
-      "explanation": "Comer es ingerir comida para alimentarse.",
+      "explanation": "Comer es tomar comida. Todos comemos para vivir.",
       "english": "to eat"
     },
     {
       "lemma": "bueno",
-      "meaning": "de buena calidad o que causa beneficio",
+      "meaning": "que está bien",
       "distractors": [
-        "de mala calidad",
-        "que causa daño",
-        "que es neutro"
+        "que está mal",
+        "que es muy viejo",
+        "que es muy grande"
       ],
-      "explanation": "Bueno describe algo que tiene buena calidad o efecto positivo.",
+      "explanation": "Algo bueno está bien. José es un hombre bueno.",
       "english": "good"
     },
     {
       "lemma": "su",
-      "meaning": "adjetivo posesivo de tercera persona",
+      "meaning": "de otra persona",
       "distractors": [
-        "adjetivo posesivo de primera persona",
-        "artículo indefinido",
-        "pronombre demostrativo"
+        "de mí",
+        "sin persona que lo tenga",
+        "cosa para todos"
       ],
-      "explanation": "Su muestra que algo pertenece a una persona de la que hablamos.",
+      "explanation": "Su muestra que algo es de otra. Su entrenador es bueno.",
       "english": "his, her, their (possessive)"
     },
     {
       "lemma": "ser",
-      "meaning": "verbo que expresa identidad o cualidad esencial",
+      "meaning": "existir",
       "distractors": [
-        "verbo estar",
-        "verbo tener",
-        "verbo hacer"
+        "estar en lugar",
+        "tener algo",
+        "hacer algo"
       ],
-      "explanation": "Ser expresa lo que algo es fundamentalmente.",
+      "explanation": "Ser es existir. José es el entrenador.",
       "english": "to be (permanent)"
     },
     {
       "lemma": "uno",
-      "meaning": "numeral que representa la cantidad 1",
+      "meaning": "número 1",
       "distractors": [
-        "numeral que representa 2",
-        "artículo indefinido",
-        "pronombre indefinido"
+        "número dos",
+        "palabra sin forma fija",
+        "palabra para las personas"
       ],
-      "explanation": "Uno es el número base, lo primero de una serie.",
+      "explanation": "Uno es el primer número. Hay uno en cada grupo.",
       "english": "one (numeral)"
     },
     {
       "lemma": "hombre",
-      "meaning": "persona adulta del sexo masculino",
+      "meaning": "persona",
       "distractors": [
-        "persona adulta del sexo femenino",
-        "niño pequeño varón",
-        "anciano muy mayor"
+        "cosa",
+        "animal",
+        "niña"
       ],
-      "explanation": "Un hombre es un ser humano masculino adulto.",
+      "explanation": "Un hombre: una persona.",
       "english": "man"
     },
     {
       "lemma": "muy",
-      "meaning": "adverbio que intensifica un adjetivo",
+      "meaning": "hace más fuerte algo",
       "distractors": [
-        "adverbio de negación",
-        "adverbio de duda",
-        "adverbio de cantidad pequeña"
+        "la palabra no",
+        "duda",
+        "poco"
       ],
-      "explanation": "Muy aumenta la intensidad de una cualidad.",
+      "explanation": "Muy: hace fuerte algo. Muy bueno.",
       "english": "very (adverb)"
     },
     {
       "lemma": "con",
-      "meaning": "preposición que muestra compañía o instrumento",
+      "meaning": "junto a algo",
       "distractors": [
-        "preposición de separación",
-        "preposición de origen",
-        "preposición de destino"
+        "separado de",
+        "viene de",
+        "va hacia"
       ],
-      "explanation": "Con significa estar junto a algo o alguien, o usar algo para hacer algo.",
+      "explanation": "Con muestra estar junto. Ana hace comida con cuidado.",
       "english": "with (preposition)"
     },
     {
       "lemma": "cómo",
-      "meaning": "adverbio interrogativo que pregunta por la manera",
+      "meaning": "de qué forma",
       "distractors": [
-        "adverbio que muestra lugar",
-        "adverbio que muestra tiempo",
-        "adverbio que muestra cantidad"
+        "en qué lugar",
+        "en qué tiempo",
+        "cuánto hay"
       ],
-      "explanation": "Cómo pregunta de qué forma sucede algo.",
+      "explanation": "Cómo pregunta por la forma. Cómo se hace esto.",
       "english": "how (adverb)"
     },
     {
       "lemma": "hacer",
-      "meaning": "realizar una acción o crear algo",
+      "meaning": "preparar algo",
       "distractors": [
-        "permitir algo",
-        "pensar algo",
-        "ver algo"
+        "mirar algo",
+        "pensar en algo",
+        "dejar algo"
       ],
-      "explanation": "Hacer es ejecutar una acción o actividad.",
+      "explanation": "Si haces algo, lo preparas con tus manos o con tu trabajo. José hace la comida.",
       "english": "to do, to make"
     },
     {
       "lemma": "el",
-      "meaning": "artículo definido masculino o pronombre",
+      "meaning": "palabra para una cosa",
       "distractors": [
-        "artículo indefinido",
-        "artículo neutro",
-        "adjetivo demostrativo"
+        "para muchas cosas",
+        "sin forma",
+        "sin sexo"
       ],
-      "explanation": "El es el artículo que usamos antes de sustantivos masculinos singulares.",
+      "explanation": "El es para una cosa. El arte es importante.",
       "english": "the (definite article)"
     },
     {
       "lemma": "y",
-      "meaning": "conjunción que une dos palabras o frases",
+      "meaning": "une dos cosas",
       "distractors": [
-        "preposición",
-        "adverbio de negación",
-        "conjunción adversativa"
+        "separa dos cosas",
+        "pregunta algo",
+        "niega algo"
       ],
-      "explanation": "Y es la conjunción más simple que suma o une ideas.",
+      "explanation": "Y: junta dos cosas. Tú y yo.",
       "english": "and (conjunction)"
     },
     {
       "lemma": "haber",
-      "meaning": "verbo auxiliar para tiempos compuestos o existencia",
+      "meaning": "existir",
       "distractors": [
-        "verbo tener",
-        "verbo ser",
-        "verbo estar"
+        "tener algo",
+        "ser algo",
+        "estar en lugar"
       ],
-      "explanation": "Haber es un verbo auxiliar muy importante en español.",
+      "explanation": "Haber muestra que algo existe. Hay diferencia.",
       "english": "to have (auxiliary)"
     },
     {
       "lemma": "pequeño",
-      "meaning": "de tamaño reducido o inferior",
+      "meaning": "no grande",
       "distractors": [
-        "de tamaño grande o superior",
-        "de tamaño medio",
-        "de tamaño variable"
+        "muy grande",
+        "muy viejo",
+        "muy rápido"
       ],
-      "explanation": "Pequeño describe algo que tiene poco tamaño.",
+      "explanation": "Algo pequeño no es grande. Una diferencia pequeña es una diferencia de poco.",
       "english": "small, little"
     },
     {
       "lemma": "que",
-      "meaning": "pronombre relativo o conjunción",
+      "meaning": "junta dos partes",
       "distractors": [
-        "adjetivo interrogativo",
-        "sustantivo común",
-        "verbo"
+        "palabra para preguntar",
+        "palabra de cosa",
+        "palabra de acción"
       ],
-      "explanation": "Que es muy común y une dos partes de una oración.",
+      "explanation": "Que une dos partes. Las cosas que haces.",
       "english": "that, which (conjunction/pronoun)"
     },
     {
       "lemma": "poder",
-      "meaning": "tener capacidad o posibilidad de hacer algo",
+      "meaning": "tener fuerza para hacer",
       "distractors": [
-        "tener obligación",
-        "desear algo",
-        "necesitar algo"
+        "deber",
+        "querer",
+        "necesitar"
       ],
-      "explanation": "Poder indica que tienes la capacidad o permiso para algo.",
+      "explanation": "Poder: tener fuerza. Ella puede hacer.",
       "english": "can, to be able"
     },
     {
       "lemma": "ahora",
-      "meaning": "adverbio que indica el tiempo presente",
+      "meaning": "en este momento",
       "distractors": [
-        "adverbio que indica tiempo pasado",
-        "adverbio que indica tiempo futuro",
-        "adverbio que indica lugar"
+        "ayer",
+        "mañana",
+        "en otro lugar"
       ],
-      "explanation": "Ahora se refiere al momento actual.",
+      "explanation": "Ahora es el momento presente. Es ahora, no después.",
       "english": "now (adverb)"
     },
     {
       "lemma": "mientras",
-      "meaning": "conjunción que muestra acciones simultáneas",
+      "meaning": "al mismo tiempo que",
       "distractors": [
-        "conjunción que indica causa",
-        "conjunción que indica condición",
-        "preposición"
+        "porque ocurre",
+        "si ocurre",
+        "en qué momento"
       ],
-      "explanation": "Mientras muestra que dos acciones suceden al mismo tiempo.",
+      "explanation": "Mientras muestra acciones juntas. Mientras trabaja, aprende.",
       "english": "while (conjunction)"
     },
     {
       "lemma": "en",
-      "meaning": "preposición que indica lugar o tiempo",
+      "meaning": "en un lugar",
       "distractors": [
-        "preposición de dirección",
-        "preposición de posesión",
-        "preposición de compañía"
+        "de un lugar",
+        "hacia un lugar",
+        "en tiempo"
       ],
-      "explanation": "En muestra dónde o cuándo sucede algo.",
+      "explanation": "En muestra dónde está algo. En la cocina, en la casa.",
       "english": "in, on, at (preposition)"
     },
     {
       "lemma": "no",
-      "meaning": "adverbio de negación",
+      "meaning": "palabra para negar",
       "distractors": [
-        "adverbio de afirmación",
-        "adverbio de duda",
-        "conjunción adversativa"
+        "sí",
+        "quizás",
+        "acaso"
       ],
-      "explanation": "No es la palabra que usamos para negar algo.",
+      "explanation": "No es la palabra para negar. No, no es verdad.",
       "english": "not, no (adverb)"
     },
     {
       "lemma": "de",
-      "meaning": "preposición que muestra posesión u origen",
+      "meaning": "de quién es",
       "distractors": [
-        "preposición de dirección",
-        "preposición de compañía",
-        "preposición de tiempo"
+        "hacia",
+        "con",
+        "cuándo"
       ],
-      "explanation": "De es una preposición que muestra de quién es algo o de dónde viene.",
+      "explanation": "De muestra de quién es algo. La casa de José.",
       "english": "of, from (preposition)"
     },
     {
       "lemma": "decir",
-      "meaning": "expresar algo con palabras",
+      "meaning": "hablar algo",
       "distractors": [
         "escuchar algo",
         "escribir algo",
         "pensar algo"
       ],
-      "explanation": "Decir es comunicar algo hablando.",
+      "explanation": "Decir: hablar. José dice.",
       "english": "to say, to tell"
     },
     {
       "lemma": "pero",
-      "meaning": "conjunción adversativa que contrasta dos ideas",
+      "meaning": "presenta idea diferente",
       "distractors": [
-        "conjunción que suma",
-        "preposición",
-        "adverbio de duda"
+        "presenta idea igual",
+        "palabra de sitio",
+        "palabra de duda"
       ],
-      "explanation": "Pero presenta una idea que contrasta con la anterior.",
+      "explanation": "Pero presenta una idea diferente. Es difícil pero posible.",
       "english": "but (conjunction)"
     },
     {
       "lemma": "difícil",
-      "meaning": "que cuesta trabajo o esfuerzo realizar",
+      "meaning": "que cuesta mucho",
       "distractors": [
-        "que es fácil de hacer",
+        "que es fácil",
         "que es imposible",
-        "que es repetitivo"
+        "que es repetido"
       ],
-      "explanation": "Difícil describe algo que requiere mucho esfuerzo.",
+      "explanation": "Difícil: no fácil. Cocinar bien es difícil.",
       "english": "difficult, hard"
     },
     {
       "lemma": "para",
-      "meaning": "preposición que muestra propósito o destino",
+      "meaning": "con la idea de",
       "distractors": [
-        "preposición de origen",
-        "preposición de compañía",
-        "preposición de lugar"
+        "desde",
+        "al lado de",
+        "antes de"
       ],
-      "explanation": "Para muestra la razón, propósito o destino de algo.",
+      "explanation": "Para dice por qué haces algo. Ana trabaja para aprender.",
       "english": "for, to (preposition)"
     },
     {
       "lemma": "ti",
-      "meaning": "pronombre personal de segunda persona tónico",
+      "meaning": "tú mismo",
       "distractors": [
-        "pronombre de primera persona",
-        "pronombre de tercera persona",
-        "adverbio"
+        "otra persona",
+        "tercera persona",
+        "palabra de lugar"
       ],
-      "explanation": "Ti es un pronombre que se refiere a la persona con quien hablas.",
+      "explanation": "Ti es para ti. Hablamos de ti.",
       "english": "you (pronoun)"
     },
     {
       "lemma": "fácil",
-      "meaning": "que no cuesta trabajo o esfuerzo realizar",
+      "meaning": "que no cuesta",
       "distractors": [
         "que es difícil",
         "que es imposible",
         "que es peligroso"
       ],
-      "explanation": "Fácil describe algo que se puede hacer sin dificultad.",
+      "explanation": "Fácil: no difícil.",
       "english": "easy"
     },
     {
       "lemma": "mi",
-      "meaning": "adjetivo posesivo de primera persona",
+      "meaning": "que es mío",
       "distractors": [
-        "adjetivo posesivo de segunda persona",
-        "pronombre personal tónico",
-        "adjetivo demostrativo"
+        "de otra persona",
+        "la palabra fuerte para yo",
+        "la palabra para demostrar algo"
       ],
-      "explanation": "Mi muestra que algo me pertenece a mí.",
+      "explanation": "Mi muestra que algo es mío. Mi entrenador es bueno.",
       "english": "my (possessive)"
     },
     {
       "lemma": "otro",
-      "meaning": "adjetivo o pronombre que indica algo diferente",
+      "meaning": "que es diferente",
       "distractors": [
-        "adjetivo que muestra similitud",
-        "adjetivo demostrativo",
-        "pronombre posesivo"
+        "igual",
+        "que muestra",
+        "que tiene"
       ],
-      "explanation": "Otro se refiere a algo diferente o adicional.",
+      "explanation": "Otro es algo diferente. El arte de otro trabajo es enseñar.",
       "english": "other, another (adjective/pronoun)"
     },
     {
       "lemma": "me",
-      "meaning": "pronombre personal de objeto de primera persona",
+      "meaning": "la acción hacia mí",
       "distractors": [
-        "pronombre personal de sujeto",
-        "pronombre posesivo",
-        "adverbio"
+        "yo",
+        "es mío",
+        "aquí"
       ],
-      "explanation": "Me es un pronombre que muestra que la acción se dirige hacia mí.",
+      "explanation": "Me muestra que la acción es para mí. Me enseña bien.",
       "english": "me (pronoun)"
     },
     {
       "lemma": "año",
-      "meaning": "período de 12 meses",
+      "meaning": "12 meses",
       "distractors": [
-        "período de una semana",
-        "período de un mes",
-        "período de un día"
+        "7 días",
+        "30 días",
+        "1 día"
       ],
-      "explanation": "Un año es el tiempo que tarda la Tierra en girar alrededor del Sol.",
+      "explanation": "Un año tiene 12 meses. Hace años que aprendo.",
       "english": "year"
     },
     {
       "lemma": "cuando",
-      "meaning": "conjunción o adverbio que se refiere al tiempo",
+      "meaning": "en el momento que",
       "distractors": [
-        "conjunción que muestra condición",
-        "adverbio que muestra lugar",
-        "preposición"
+        "si ocurre algo",
+        "en qué lugar",
+        "de dónde"
       ],
-      "explanation": "Cuando indica en qué momento ocurre algo.",
+      "explanation": "Cuando muestra el momento. Cuando Elena va, puede observar.",
       "english": "when (conjunction/adverb)"
     },
     {
       "lemma": "como",
-      "meaning": "preposición que indica semejanza",
+      "meaning": "de la misma forma",
       "distractors": [
-        "preposición de origen",
-        "preposición de dirección",
-        "conjunción temporal"
+        "en dirección a",
+        "junto a",
+        "al mismo tiempo"
       ],
-      "explanation": "Como muestra que algo es similar a otra cosa.",
+      "explanation": "Como muestra que algo es parecido a otra cosa. Como tú eres joven.",
       "english": "like, as (preposition)"
     },
     {
       "lemma": "cantar",
-      "meaning": "producir música con la voz",
+      "meaning": "hacer música con voz",
       "distractors": [
-        "tocar un instrumento",
-        "escuchar música",
-        "bailar al ritmo"
+        "tocar",
+        "escuchar",
+        "bailar"
       ],
-      "explanation": "Cantar es usar la voz para hacer música.",
+      "explanation": "Cantar es hacer música con la voz. Pedro quiere cantar bien.",
       "english": "to sing"
     },
     {
       "lemma": "especial",
-      "meaning": "que es particular, diferente o notable",
+      "meaning": "que es diferente",
       "distractors": [
-        "que es ordinario o común",
-        "que es feo",
-        "que es roto"
+        "que es normal",
+        "que no te gusta ver",
+        "que está roto"
       ],
-      "explanation": "Especial describe algo que se destaca o es único.",
+      "explanation": "Especial: distinto, único. El arte es especial.",
       "english": "special"
     },
     {
       "lemma": "estar",
-      "meaning": "verbo que expresa ubicación o estado temporal",
+      "meaning": "dónde o cómo",
       "distractors": [
-        "verbo ser",
-        "verbo tener",
-        "verbo haber"
+        "existir completamente",
+        "tener algo",
+        "la palabra que ayuda en tiempos"
       ],
-      "explanation": "Estar muestra dónde está algo o cómo se siente en este momento.",
+      "explanation": "Estar muestra dónde o cómo. Está en el corazón.",
       "english": "to be (location/state)"
     },
     {
       "lemma": "ir",
-      "meaning": "desplazarse de un lugar a otro",
+      "meaning": "moverse de un lugar a otro",
       "distractors": [
-        "venir hacia un lugar",
-        "permanecer en un sitio",
-        "regresar al origen"
+        "venir aquí",
+        "quedar aquí",
+        "regresar"
       ],
-      "explanation": "Ir es moverse hacia un destino.",
+      "explanation": "Ir es marchar hacia otro sitio. Elena va al pueblo.",
       "english": "to go"
     },
     {
       "lemma": "pueblo",
-      "meaning": "lugar pequeño con pocas casas o habitantes",
+      "meaning": "lugar pequeño con casas",
       "distractors": [
-        "ciudad grande con muchos habitantes",
-        "casa individual",
-        "zona de montañas"
+        "ciudad",
+        "una casa",
+        "agua"
       ],
-      "explanation": "Un pueblo es un asentamiento menor que una ciudad.",
+      "explanation": "Un pueblo es un sitio pequeño. Elena va a un pueblo.",
       "english": "village, town"
     },
     {
       "lemma": "persona",
-      "meaning": "ser humano individual",
+      "meaning": "un ser humano",
       "distractors": [
-        "grupo de humanos",
-        "animal doméstico",
-        "objeto inanimado"
+        "grupo de seres humanos",
+        "animal con casa",
+        "cosa sin vida"
       ],
-      "explanation": "Una persona es un individuo humano.",
+      "explanation": "Una persona es un humano. Roberto es una persona buena.",
       "english": "person"
     },
     {
       "lemma": "jugar",
-      "meaning": "participar en un juego o actividad recreativa",
+      "meaning": "estar en un juego",
       "distractors": [
-        "trabajar seriamente",
-        "entrenar profesionalmente",
-        "competir formalmente"
+        "trabajar en serio",
+        "enseñar a un grupo",
+        "juego"
       ],
-      "explanation": "Jugar es participar en actividades por diversión.",
+      "explanation": "Jugar: hacer por gusto. Los niños juegan.",
       "english": "to play"
     },
     {
       "lemma": "calle",
-      "meaning": "vía pública entre casas o edificios",
+      "meaning": "camino público",
       "distractors": [
-        "espacio interior de una casa",
-        "camino en el campo",
-        "plaza pública"
+        "el lugar dentro de una casa",
+        "el camino en zona de campo",
+        "el sitio con mucha gente"
       ],
-      "explanation": "Una calle es el camino público donde caminan las personas.",
+      "explanation": "Una calle es donde caminan personas. Elena observa en las calles.",
       "english": "street"
     },
     {
       "lemma": "grande",
-      "meaning": "de tamaño considerable o superior",
+      "meaning": "mucho",
       "distractors": [
-        "de tamaño pequeño o inferior",
-        "de tamaño normal",
-        "de tamaño indefinido"
+        "poco",
+        "normal",
+        "sin nada"
       ],
-      "explanation": "Grande describe algo que tiene mucho tamaño.",
+      "explanation": "Grande: mucho.",
       "english": "big, large"
     },
     {
       "lemma": "ciudad",
-      "meaning": "centro urbano grande con muchos habitantes",
+      "meaning": "lugar grande",
       "distractors": [
-        "lugar rural con pocas casas",
-        "área de montañas",
-        "zona de agua"
+        "pueblo",
+        "una casa",
+        "agua"
       ],
-      "explanation": "Una ciudad es un lugar muy poblado con muchas construcciones.",
+      "explanation": "Una ciudad es un lugar grande. La ciudad es diferente.",
       "english": "city"
     },
     {
       "lemma": "hablar",
-      "meaning": "comunicarse usando palabras",
+      "meaning": "decir palabras",
       "distractors": [
         "escribir en papel",
         "escuchar a otros",
-        "cantar una canción"
+        "cantar"
       ],
-      "explanation": "Hablar es expresarse oralmente.",
+      "explanation": "Hablar: hablar. Roberto habla.",
       "english": "to speak, to talk"
     },
     {
       "lemma": "ver",
-      "meaning": "percibir con los ojos; también comprender",
+      "meaning": "mirar con los ojos",
       "distractors": [
-        "escuchar con los oídos",
-        "tocar con las manos",
-        "oler con la nariz"
+        "oír",
+        "tocar",
+        "oler"
       ],
-      "explanation": "Ver es usar la vista para percibir algo.",
+      "explanation": "Ver es usar la vista. Elena ve el arte en cada lugar.",
       "english": "to see, to watch"
     },
     {
       "lemma": "cada",
-      "meaning": "adjetivo que indica a cada uno individualmente",
+      "meaning": "todos uno por uno",
       "distractors": [
-        "ninguno de los individuos",
-        "solo algunos individuos",
-        "la mayoría pero no todos"
+        "ninguno",
+        "solo algunos",
+        "casi todos"
       ],
-      "explanation": "Cada se refiere a todos los elementos de un grupo uno por uno.",
+      "explanation": "Cada: todo.",
       "english": "each, every"
     },
     {
       "lemma": "vivir",
-      "meaning": "existir en un lugar o estar vivo",
+      "meaning": "existir y tener casa",
       "distractors": [
-        "morir o dejar de existir",
-        "viajar constantemente",
-        "trabajar en un sitio"
+        "morir",
+        "viajar",
+        "trabajar"
       ],
-      "explanation": "Vivir es existir y tener residencia en un lugar.",
+      "explanation": "Vivir es existir. Vivir en la ciudad es diferente.",
       "english": "to live"
     },
     {
       "lemma": "aquí",
-      "meaning": "en este lugar cercano",
+      "meaning": "en este sitio",
       "distractors": [
-        "en otro lugar lejano",
-        "en la distancia",
+        "en otro sitio",
+        "en el lugar muy lejos",
         "en el pasado"
       ],
-      "explanation": "Aquí indica el lugar donde está la persona que habla.",
+      "explanation": "Aquí es donde estoy yo. Hay cosas interesantes aquí.",
       "english": "here"
     },
     {
       "lemma": "mirar",
-      "meaning": "dirigir la vista hacia algo",
+      "meaning": "dirigir la vista",
       "distractors": [
-        "escuchar un sonido",
-        "tocar un objeto",
-        "pensar en algo"
+        "escuchar",
+        "tocar",
+        "pensar"
       ],
-      "explanation": "Mirar es fijar la atención visual en algo.",
+      "explanation": "Mirar es poner la vista en algo. Mirar con atención.",
       "english": "to look at"
     },
     {
       "lemma": "nada",
-      "meaning": "cosa que no existe; ausencia total",
+      "meaning": "ninguna cosa",
       "distractors": [
+        "todo",
         "algo importante",
-        "todo lo que existe",
-        "algo pequeño"
+        "muchas cosas"
       ],
-      "explanation": "Nada significa que no hay nada, vacío total.",
+      "explanation": "Nada quiere decir ninguna cosa. No hay nada en la mesa.",
       "english": "nothing"
     },
     {
       "lemma": "nuevo",
-      "meaning": "que existe o se usa por primera vez; reciente",
+      "meaning": "existe por primera vez",
       "distractors": [
-        "que es antiguo o viejo",
-        "que es roto o dañado",
-        "que es feo o desagradable"
+        "que es muy viejo",
+        "que está roto",
+        "que no te gusta"
       ],
-      "explanation": "Nuevo describe algo que acaba de aparecer o es reciente.",
+      "explanation": "Nuevo: no viejo. Un mundo nuevo.",
       "english": "new"
     },
     {
       "lemma": "mucho",
-      "meaning": "adjetivo o adverbio que indica gran cantidad",
+      "meaning": "más de lo normal",
       "distractors": [
         "poco",
-        "nada",
-        "algo"
+        "solo uno",
+        "ninguno"
       ],
-      "explanation": "Mucho describe una cantidad grande de algo.",
+      "explanation": "Mucho no es poco. Ana tiene mucho trabajo.",
       "english": "much, a lot"
     },
     {
       "lemma": "él",
-      "meaning": "pronombre personal masculino de tercera persona",
+      "meaning": "un hombre",
       "distractors": [
-        "pronombre femenino",
-        "pronombre de primera persona",
-        "artículo definido"
+        "una mujer",
+        "yo mismo",
+        "palabra pequeña"
       ],
-      "explanation": "Él se refiere a un hombre o cosa masculina.",
+      "explanation": "Él es para un hombre. Él hace la comida.",
       "english": "he, him"
     },
     {
       "lemma": "cuidar",
-      "meaning": "prestar atención o vigilancia a algo o alguien",
+      "meaning": "poner atención",
       "distractors": [
-        "descuidar completamente",
-        "ignorar algo",
-        "abandonar"
+        "sin cuidado",
+        "no cuidar",
+        "solo"
       ],
-      "explanation": "Cuidar es proteger o mantener la atención en algo.",
+      "explanation": "Cuidar es proteger algo. Cuidar con atención.",
       "english": "to care for, to watch"
     },
     {
       "lemma": "entrar",
-      "meaning": "pasar adentro de un lugar",
+      "meaning": "pasar adentro",
       "distractors": [
-        "salir de un lugar",
-        "permanecer afuera",
-        "rodear un lugar"
+        "estar en un lugar",
+        "poner alrededor",
+        "venir hacia aquí"
       ],
-      "explanation": "Entrar es ir hacia el interior de algo.",
+      "explanation": "Entrar es ir hacia adentro. Entrar en la cocina.",
       "english": "to enter, to come in"
     },
     {
       "lemma": "saber",
-      "meaning": "tener conocimiento de algo",
+      "meaning": "conocer algo",
       "distractors": [
-        "ignorar completamente",
         "olvidar algo",
-        "dudar de algo"
+        "buscar algo",
+        "perder algo"
       ],
-      "explanation": "Saber es conocer algo con certeza.",
+      "explanation": "Si sabes algo, lo tienes en la cabeza. José sabe cocinar.",
       "english": "to know"
     },
     {
       "lemma": "bien",
-      "meaning": "adverbio que indica de forma correcta o adecuada",
+      "meaning": "de forma correcta",
       "distractors": [
-        "mal o incorrectamente",
-        "lentamente",
-        "rápidamente"
+        "de forma mala",
+        "muy rápido",
+        "muy tarde"
       ],
-      "explanation": "Bien muestra que algo se hace de manera correcta.",
+      "explanation": "Bien quiere decir de forma correcta. José cocina bien.",
       "english": "well, good"
     },
     {
       "lemma": "mal",
-      "meaning": "adverbio que indica forma incorrecta o inadecuada",
+      "meaning": "no como se debe",
       "distractors": [
-        "bien o correctamente",
-        "rápidamente",
-        "lentamente"
+        "muy bien",
+        "muy rápido",
+        "muy tarde"
       ],
-      "explanation": "Mal muestra que algo se hace de manera incorrecta.",
+      "explanation": "Si cocinas mal, la comida no está buena.",
       "english": "badly, wrong"
     },
     {
       "lemma": "tú",
-      "meaning": "pronombre personal de segunda persona singular tónico",
+      "meaning": "la persona con quien hablo",
       "distractors": [
-        "pronombre de primera persona",
-        "pronombre de tercera persona",
-        "pronombre plural"
+        "yo mismo",
+        "otra persona",
+        "un grupo de personas"
       ],
-      "explanation": "Tú se refiere a la persona con quien hablas.",
+      "explanation": "Tú eres tú. Hablo contigo.",
       "english": "you (informal)"
     },
     {
       "lemma": "gran",
-      "meaning": "forma apocopada de grande que significa de tamaño considerable",
+      "meaning": "mucho",
       "distractors": [
-        "pequeño",
-        "mediano",
-        "diminuto"
+        "poco",
+        "normal",
+        "sin nada"
       ],
-      "explanation": "Gran es otra forma de decir que algo tiene mucho tamaño.",
+      "explanation": "Gran significa grande. Una gran diferencia.",
       "english": "great, big"
     },
     {
       "lemma": "sí",
-      "meaning": "pronombre reflexivo o adverbio de afirmación",
+      "meaning": "decir que sí o para ti",
       "distractors": [
-        "no o negación",
-        "quizás o duda",
+        "decir que no",
+        "tal vez",
         "nunca"
       ],
-      "explanation": "Sí puede ser un pronombre reflexivo (a sí mismo) o afirmar algo.",
+      "explanation": "Sí es decir que estoy de acuerdo. Sí, es verdad.",
       "english": "yes (affirmation) / himself/herself (pronoun)"
     },
     {
       "lemma": "mismo",
-      "meaning": "adjetivo o pronombre que indica identidad o igualdad",
+      "meaning": "igual",
       "distractors": [
         "diferente",
         "otro",
         "distinto"
       ],
-      "explanation": "Mismo muestra que algo es idéntico o no ha cambiado.",
+      "explanation": "Mismo es lo igual. El mismo día, el mismo lugar.",
       "english": "same, self"
     },
     {
       "lemma": "viajar",
-      "meaning": "desplazarse a lugares lejanos",
+      "meaning": "ir a lugares que están lejos",
       "distractors": [
-        "permanecer en casa",
-        "caminar corta distancia",
-        "viajar imaginario"
+        "estar aquí",
+        "andar poco",
+        "soñar"
       ],
-      "explanation": "Viajar es ir a otros lugares, generalmente lejos.",
+      "explanation": "Viajar es moverse a otros sitios. Aprender es como viajar.",
       "english": "to travel"
     },
     {
       "lemma": "largar",
-      "meaning": "soltar algo o echar fuera",
+      "meaning": "soltar algo",
       "distractors": [
         "recoger algo",
         "guardar algo",
-        "proteger algo"
+        "proteger"
       ],
-      "explanation": "Largar es liberar o soltar algo que se tenía.",
+      "explanation": "Largar es soltar. Soltar algo que se tiene.",
       "english": "to release, to throw out"
     },
     {
       "lemma": "tu",
-      "meaning": "adjetivo posesivo de segunda persona singular",
+      "meaning": "cosa tuya",
       "distractors": [
-        "adjetivo posesivo de primera persona",
-        "adjetivo posesivo de tercera persona",
-        "artículo indefinido"
+        "cosa mía",
+        "cosa de otro",
+        "cosa de todos"
       ],
-      "explanation": "Tu muestra que algo pertenece a la persona con quien hablas.",
+      "explanation": "Tu muestra que algo es tuyo. Tu entrenador es bueno.",
       "english": "your (informal)"
     }
   ]
