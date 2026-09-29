@@ -33,6 +33,8 @@ mise run cf:provision   # creates D1 (in western Europe) and the queue, writes t
 
 Then `mise run deploy` (or `pnpm run deploy`; plain `pnpm deploy` is a built-in pnpm command) whenever you want to ship. On an iPhone, open the Worker's URL in Safari, then Share → Add to Home Screen.
 
+Leer has no login of its own, so Cloudflare Access guards it: in the dashboard, Workers & Pages → leer → Settings → Domains & Routes, enable Cloudflare Access on the `workers.dev` route and allow only your email. Preview URLs are off in `wrangler.jsonc`, so that route is the only way in.
+
 The Workers Paid plan ($5 a month) is the realistic choice. Seeding writes about 525,000 rows, over the free plan's 100,000 a day, and preparing a session makes around 40 model calls and is likely to need more than the free plan's 10 ms of CPU time per invocation.
 
 ## How a session works

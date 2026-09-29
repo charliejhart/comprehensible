@@ -10,6 +10,10 @@
 	"observability": {
 		"enabled": true
 	},
+	// The only public entry point, behind Cloudflare Access. No per-version
+	// preview URLs, which would each need protecting too.
+	"workers_dev": true,
+	"preview_urls": false,
 	"d1_databases": [
 		{
 			"binding": "DB",
