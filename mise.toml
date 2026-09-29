@@ -37,4 +37,4 @@ pnpm db:setup:remote
 
 [tasks.deploy]
 description = "Build and deploy the Worker"
-run = "pnpm deploy"
+run = "pnpm run deploy"
