@@ -4,20 +4,36 @@ Spanish vocabulary through reading. Each session is a few short passages written
 
 ## Running it
 
+Leer is a Cloudflare Worker: TanStack Start serves the app, D1 holds everything, and a Queue writes sessions in the background. Locally, `pnpm dev` runs the same Worker in workerd, with local D1 and Queues.
+
 ```bash
 pnpm install
-cp .env.example .env.local   # then add OPENAI_API_KEY
-pnpm db:setup                # creates dev.db and imports the ranked Spanish lemmas
+cp .env.example .env.local   # then add OPENAI_API_KEY; wrangler reads it as a secret
+pnpm db:setup                # local D1: migrations, ranked lemmas, the lemma list
 pnpm dev                     # http://localhost:3000
 ```
 
-The first visit asks how many of the most common words you know, then starts writing a session. With Luna on high reasoning that takes a few minutes; later sessions are written as soon as the previous one ends, so they are usually ready when you open the app.
+The first visit asks how many of the most common words you know, then queues a session. With Luna on high reasoning, writing one takes a few minutes; later sessions are queued as soon as the previous one ends, so they are usually ready when you open the app.
 
-To try the reader without an API key, `pnpm demo` loads a session Luna wrote in advance with the same prompts.
+To try the reader without an API key, `pnpm demo` loads a session Luna wrote in advance with the same prompts. It won't replace a session that's waiting unless you pass `--replace`.
 
-On an iPhone: run `pnpm dev --host`, open `http://<your-mac>.local:3000` in Safari, then Share → Add to Home Screen.
+Other commands: `pnpm test`, `pnpm typecheck`, `pnpm check` (Biome), `pnpm cf-typegen` after changing `wrangler.jsonc`.
 
-Other commands: `pnpm test`, `pnpm typecheck`, `pnpm check` (Biome), `pnpm build && pnpm start`.
+## Deploying
+
+Once, from this directory:
+
+```bash
+npx wrangler login
+npx wrangler d1 create leer                 # put the database_id in wrangler.jsonc
+npx wrangler queues create leer-prepare
+npx wrangler secret put OPENAI_API_KEY
+pnpm db:setup:remote                        # migrations and seed data on the real D1
+```
+
+Then `pnpm deploy` whenever you want to ship. On an iPhone, open the Worker's URL in Safari, then Share → Add to Home Screen.
+
+The Workers Paid plan ($5 a month) is the realistic choice. Seeding writes about 525,000 rows, over the free plan's 100,000 a day, and preparing a session makes around 40 model calls and is likely to need more than the free plan's 10 ms of CPU time per invocation.
 
 ## How a session works
 
@@ -51,12 +67,14 @@ What you did in each passage is stored raw (`passages.outcome`), so grades can b
 
 ```
 src/domain/      Pure rules: lexicon, lemmatising, grading, scheduling, planning. No I/O.
+src/server.ts    The Worker: Start's request handler plus the queue consumer that writes sessions.
 src/server/      Server-only services (*.server.ts): learner, sessions, insights, writers, Luna client.
+                 platform.server.ts is the one module that touches Cloudflare bindings.
 src/api/         createServerFn endpoints and the queryOptions the routes use.
 src/routes/      Screens: setup, home, session reader, words, insights.
 src/components/  UI, including WordQuestion, the one multiple-choice check used everywhere.
-src/db/          Drizzle schema and client. Migrations in drizzle/.
-scripts/         Word import, demo session, passage checker.
+src/db/          Drizzle schema and D1 client. Migrations in drizzle/, applied by wrangler.
+scripts/         Seed SQL, demo session, fixture checkers. They read data/ directly.
 data/            SUBTLEX-ESP frequencies and the Spanish lemma list.
 ```
 
@@ -67,4 +85,4 @@ data/            SUBTLEX-ESP frequencies and the Spanish lemma list.
 - `data/subtlex-esp.tsv`: SUBTLEX-ESP (Cuetos, Glez-Nosti, Barbón & Brysbaert, 2011), subtitle word frequencies, from [OSF](https://osf.io/xp6sz/). CC BY-NC-SA 4.0.
 - `data/lemmatization-es.tsv`: Michal Měchura's [lemmatization-lists](https://github.com/michmech/lemmatization-lists). ODbL.
 
-The lemma list leaves out function words and cannot tell nouns from verbs (`casa` appears only under `casar`), so `domain/function-words.ts` adds closed-class words and `domain/frequency.ts` shares ambiguous counts by evidence.
+In D1 the lemma list is the `forms` table; each text loads only the rows its words need, because the whole list is too big for a Worker's memory. The list leaves out function words and cannot tell nouns from verbs (`casa` appears only under `casar`), so `domain/function-words.ts` adds closed-class words and `domain/frequency.ts` shares ambiguous counts by evidence.

@@ -19,14 +19,19 @@ export interface LanguageModel {
 type Effort = "low" | "medium" | "high" | "xhigh";
 
 /** OpenAI's Responses API with structured output. Luna on high by default. */
-export function openAiModel(): LanguageModel {
-	const apiKey = process.env.OPENAI_API_KEY;
-	if (!apiKey) {
-		throw new Error("OPENAI_API_KEY is not set. Add it to .env.local.");
+export function openAiModel(config: {
+	apiKey: string | undefined;
+	model?: string;
+	effort?: string;
+}): LanguageModel {
+	if (!config.apiKey) {
+		throw new Error(
+			"OPENAI_API_KEY is not set. Add it to .env.local, or as a Worker secret.",
+		);
 	}
-	const client = new OpenAI({ apiKey });
-	const model = process.env.OPENAI_MODEL ?? "gpt-5.6-luna";
-	const effort = (process.env.OPENAI_REASONING_EFFORT ?? "high") as Effort;
+	const client = new OpenAI({ apiKey: config.apiKey });
+	const model = config.model || "gpt-5.6-luna";
+	const effort = (config.effort || "high") as Effort;
 
 	return {
 		async generate({ name, schema, instructions, input }) {

@@ -1,4 +1,10 @@
-import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import {
+	index,
+	integer,
+	primaryKey,
+	sqliteTable,
+	text,
+} from "drizzle-orm/sqlite-core";
 import type { Grade, GradeSource, PassageOutcome } from "#/domain/grading";
 import type { PassageContent } from "#/domain/passage";
 import type { Card, ReviewLog } from "#/domain/scheduling";
@@ -25,6 +31,19 @@ export const words = sqliteTable(
 		isLemma: integer("is_lemma", { mode: "boolean" }).notNull(),
 	},
 	(t) => [index("words_rank").on(t.rank)],
+);
+
+/** The Spanish lemma list: every inflected form with each lemma it can have. */
+export const forms = sqliteTable(
+	"forms",
+	{
+		form: text().notNull(),
+		lemma: text().notNull(),
+	},
+	(t) => [
+		primaryKey({ columns: [t.form, t.lemma] }),
+		index("forms_lemma").on(t.lemma),
+	],
 );
 
 /** A word FSRS is scheduling: introduced by a session, or looked up. */

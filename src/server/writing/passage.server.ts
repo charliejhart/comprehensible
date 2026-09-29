@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { Lexicon } from "#/domain/lexicon";
+import type { LexiconFor } from "#/domain/lexicon";
 import { missingTargets, type Target, type Token } from "#/domain/passage";
 import { SESSION } from "#/domain/session-plan";
 import type { Vocabulary } from "#/domain/vocabulary";
@@ -28,7 +28,7 @@ export type WrittenPassage = {
  */
 export async function writePassage(input: {
 	model: LanguageModel;
-	lexicon: Lexicon;
+	lexiconFor: LexiconFor;
 	vocabulary: Vocabulary;
 	targets: Target[];
 	theme?: string;
@@ -39,7 +39,7 @@ export async function writePassage(input: {
 
 	const written = await writeWithin({
 		model: input.model,
-		lexicon: input.lexicon,
+		lexiconFor: input.lexiconFor,
 		rankOf: vocabulary.rankOf,
 		allowed: (lemma) => targetLemmas.has(lemma) || vocabulary.isKnown(lemma),
 		request: {

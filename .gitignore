@@ -16,3 +16,7 @@ todos.json
 *.db
 *.db-shm
 *.db-wal
+
+# Cloudflare
+.wrangler
+.dev.vars*

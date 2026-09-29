@@ -47,6 +47,31 @@ function stripStressAccent(stem: string): string {
 		.replace(/ú/g, "u");
 }
 
+/**
+ * What a verb form with attached pronouns might be without them, in the
+ * order they are tried: `dámelo` → `dá`, `da`; `sentaos` → `sentad`.
+ */
+function cliticStems(form: string): string[] {
+	const stems: string[] = [];
+	for (const suffix of CLITIC_SUFFIXES) {
+		if (!form.endsWith(suffix) || form.length - suffix.length < 2) continue;
+		const stem = form.slice(0, -suffix.length);
+		const plain = stripStressAccent(stem);
+		// `sentaos` ← `sentad`, `vámonos` ← `vamos`.
+		stems.push(stem, plain, `${plain}d`, `${plain}s`);
+	}
+	return stems;
+}
+
+/** Every form a lookup of `form` may consult, so a partial lexicon can be loaded. */
+export function lookupForms(form: string): string[] {
+	const normal = normaliseForm(form);
+	return [normal, ...cliticStems(normal)];
+}
+
+/** Builds a lexicon covering the given texts, loading only what they need. */
+export type LexiconFor = (texts: readonly string[]) => Promise<Lexicon>;
+
 export function createLexicon(
 	pairs: Iterable<[lemma: string, form: string]>,
 	extraLemmas: Iterable<string> = FUNCTION_WORDS,
@@ -71,15 +96,9 @@ export function createLexicon(
 
 	/** Verb forms with attached pronouns (`dámelo`, `sentaos`) are not listed. */
 	function withoutClitics(form: string): readonly string[] {
-		for (const suffix of CLITIC_SUFFIXES) {
-			if (!form.endsWith(suffix) || form.length - suffix.length < 2) continue;
-			const stem = form.slice(0, -suffix.length);
-			const plain = stripStressAccent(stem);
-			// `sentaos` ← `sentad`, `vámonos` ← `vamos`.
-			for (const candidate of [stem, plain, `${plain}d`, `${plain}s`]) {
-				const found = listed(candidate);
-				if (found.length > 0) return found;
-			}
+		for (const candidate of cliticStems(form)) {
+			const found = listed(candidate);
+			if (found.length > 0) return found;
 		}
 		return [];
 	}

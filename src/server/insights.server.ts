@@ -1,4 +1,4 @@
-import type { Queryable } from "#/db/client.server";
+import type { Db } from "#/db/client.server";
 import { cards, reviews } from "#/db/schema";
 import {
 	DESIRED_RETENTION,
@@ -16,8 +16,11 @@ const ratio = (part: number, whole: number) =>
  * - on words already in review, does "read without a lookup" track FSRS's
  *   retention target?
  */
-export function insights(db: Queryable) {
-	const all = db.select().from(reviews).all();
+export async function insights(db: Db) {
+	const [all, cardRows] = await Promise.all([
+		db.select().from(reviews),
+		db.select({ fsrs: cards.fsrs }).from(cards),
+	]);
 
 	const checked = all.filter((r) => r.source === "check" && r.readingGrade);
 	const agreeing = checked.filter(
@@ -31,7 +34,7 @@ export function insights(db: Queryable) {
 	const recalled = inReview.filter((r) => r.grade !== "again");
 
 	const byState = new Map<string, number>();
-	for (const row of db.select({ fsrs: cards.fsrs }).from(cards).all()) {
+	for (const row of cardRows) {
 		const state = stateName(reviveCard(row.fsrs).state);
 		byState.set(state, (byState.get(state) ?? 0) + 1);
 	}

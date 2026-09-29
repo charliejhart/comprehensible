@@ -6,9 +6,6 @@
  *   pnpm tsx scripts/check-demo.ts
  */
 import { readFileSync } from "node:fs";
-import { config } from "dotenv";
-import { db } from "#/db/client.server";
-import { words as wordsTable } from "#/db/schema";
 import {
 	coverage,
 	lemmatise,
@@ -18,9 +15,7 @@ import {
 	words,
 } from "#/domain/passage";
 import { createVocabulary } from "#/domain/vocabulary";
-import { lexicon } from "#/server/lexicon.server";
-
-config({ path: [".env.local", ".env"], quiet: true });
+import { lexicon, rankedLemmas } from "./data";
 
 type Fixture = {
 	knownUpToRank: number;
@@ -50,13 +45,7 @@ const fixture: Fixture = JSON.parse(
 );
 const vocabulary = createVocabulary({
 	knownUpToRank: fixture.knownUpToRank,
-	ranks: new Map(
-		db()
-			.select({ lemma: wordsTable.lemma, rank: wordsTable.rank })
-			.from(wordsTable)
-			.all()
-			.map((w) => [w.lemma, w.rank]),
-	),
+	ranks: new Map(rankedLemmas().map((w) => [w.lemma, w.rank])),
 	cardLemmas: [],
 });
 

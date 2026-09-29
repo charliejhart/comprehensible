@@ -9,20 +9,20 @@
     "dev": "vite dev --port 3000",
     "generate-routes": "tsr generate",
     "build": "vite build",
-    "preview": "vite preview",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate",
-    "db:push": "drizzle-kit push",
-    "db:pull": "drizzle-kit pull",
-    "db:studio": "drizzle-kit studio",
     "format": "biome format",
     "lint": "biome lint",
     "check": "biome check",
     "test": "vitest run",
-    "db:setup": "drizzle-kit migrate && tsx scripts/import-words.ts",
+    "db:setup": "pnpm db:migrate && pnpm db:seed",
     "typecheck": "tsc --noEmit",
     "demo": "tsx scripts/demo-session.ts",
-    "start": "node .output/server/index.mjs"
+    "cf-typegen": "wrangler types",
+    "preview": "vite preview",
+    "deploy": "vite build && wrangler deploy",
+    "db:migrate": "wrangler d1 migrations apply DB --local",
+    "db:seed": "tsx scripts/build-seed.ts && wrangler d1 execute DB --local --yes --file .wrangler/seed/words.sql && wrangler d1 execute DB --local --yes --file .wrangler/seed/forms.sql",
+    "db:setup:remote": "wrangler d1 migrations apply DB --remote && tsx scripts/build-seed.ts && wrangler d1 execute DB --remote --yes --file .wrangler/seed/words.sql && wrangler d1 execute DB --remote --yes --file .wrangler/seed/forms.sql"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.18",
@@ -35,10 +35,8 @@
     "@tanstack/react-router-devtools": "latest",
     "@tanstack/react-router-ssr-query": "latest",
     "@tanstack/react-start": "latest",
-    "better-sqlite3": "^12.6.2",
     "drizzle-kit": "^0.31.9",
     "drizzle-orm": "^0.45.1",
-    "nitro": "3.0.260610-beta",
     "openai": "^7.23.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
@@ -48,9 +46,10 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.5",
+    "@cloudflare/vite-plugin": "^1.62.0",
+    "@libsql/client": "^0.18.0",
     "@tanstack/devtools-vite": "latest",
     "@tanstack/router-cli": "^1.132.0",
-    "@types/better-sqlite3": "^7.6.0",
     "@types/node": "^22.10.2",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
@@ -59,13 +58,14 @@
     "tsx": "^4.21.0",
     "typescript": "^6.0.2",
     "vite": "^8.0.0",
-    "vitest": "^5.0.2"
+    "vitest": "^5.0.2",
+    "wrangler": "^4.143.0"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
       "esbuild",
       "lightningcss",
-      "better-sqlite3"
+      "workerd"
     ]
   }
 }

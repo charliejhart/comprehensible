@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { Lexicon } from "#/domain/lexicon";
+import type { LexiconFor } from "#/domain/lexicon";
 import {
 	type ContextCheck,
 	type Target,
@@ -79,7 +79,7 @@ const normalise = (lemma: string) => lemma.trim().toLocaleLowerCase("es");
  */
 export async function writeWordChecks(input: {
 	model: LanguageModel;
-	lexicon: Lexicon;
+	lexiconFor: LexiconFor;
 	vocabulary: Vocabulary;
 	targets: Target[];
 	tokens: Token[];
@@ -102,7 +102,7 @@ export async function writeWordChecks(input: {
 		batches.map((batch) =>
 			writeWithin({
 				model: input.model,
-				lexicon: input.lexicon,
+				lexiconFor: input.lexiconFor,
 				rankOf: vocabulary.rankOf,
 				allowed: (lemma) =>
 					allowedExtra.has(lemma) || vocabulary.isKnown(lemma),
@@ -172,7 +172,7 @@ const maskedGuessSchema = z.object({ choice: z.number().int().nullable() });
  */
 export async function writeContextCheck(input: {
 	model: LanguageModel;
-	lexicon: Lexicon;
+	lexiconFor: LexiconFor;
 	vocabulary: Vocabulary;
 	lemma: string;
 }): Promise<ContextCheck | null> {
@@ -182,7 +182,7 @@ export async function writeContextCheck(input: {
 	for (let attempt = 0; attempt < CONTEXT_CHECK_ATTEMPTS; attempt++) {
 		const written = await writeWithin({
 			model,
-			lexicon: input.lexicon,
+			lexiconFor: input.lexiconFor,
 			rankOf: vocabulary.rankOf,
 			allowed: (l) => l === lemma || vocabulary.isKnown(l),
 			request: {

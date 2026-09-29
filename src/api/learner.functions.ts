@@ -1,6 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { db } from "#/db/client.server";
 import { insights } from "#/server/insights.server";
 import {
 	dueLemmas,
@@ -9,6 +8,7 @@ import {
 	seedLearner,
 	wordsAroundRank,
 } from "#/server/learner.server";
+import { platform } from "#/server/platform.server";
 import {
 	currentSession,
 	ensureNextSession,
@@ -16,36 +16,49 @@ import {
 } from "#/server/sessions.server";
 
 /**
- * Everything the home screen shows. Also makes sure the next session is
- * being written, so opening the app is enough to recover from a restart.
+ * Everything the home screen shows. Also makes sure the next session is on
+ * its way, so opening the app is enough to recover from a lost one.
  */
-export const getHome = createServerFn().handler(() => {
+export const getHome = createServerFn().handler(async () => {
+	const { db, enqueue } = platform();
 	const now = new Date();
-	ensureNextSession(db(), now);
-	const learner = getLearner(db());
+	await ensureNextSession(db, now, enqueue);
+	const [learner, due, session] = await Promise.all([
+		getLearner(db),
+		dueLemmas(db, now),
+		currentSession(db),
+	]);
 	return {
 		knownUpToRank: learner?.knownUpToRank ?? null,
-		dueCount: learner ? dueLemmas(db(), now).length : 0,
-		session: currentSession(db()),
+		dueCount: learner ? due.length : 0,
+		session,
 	};
 });
 
 export const getWordsAroundRank = createServerFn()
 	.validator(z.object({ rank: z.number().int().min(1) }))
-	.handler(({ data }) => wordsAroundRank(db(), data.rank));
+	.handler(({ data }) => wordsAroundRank(platform().db, data.rank));
 
 export const setKnownUpToRank = createServerFn({ method: "POST" })
 	.validator(z.object({ rank: z.number().int().min(1) }))
-	.handler(({ data }) => {
+	.handler(async ({ data }) => {
+		const { db, enqueue } = platform();
 		const now = new Date();
-		seedLearner(db(), data.rank, now);
-		ensureNextSession(db(), now);
+		await seedLearner(db, data.rank, now);
+		await ensureNextSession(db, now, enqueue);
 	});
 
-export const retryPreparing = createServerFn({ method: "POST" }).handler(() => {
-	retrySession(db(), new Date());
-});
+export const retryPreparing = createServerFn({ method: "POST" }).handler(
+	async () => {
+		const { db, enqueue } = platform();
+		await retrySession(db, new Date(), enqueue);
+	},
+);
 
-export const getWords = createServerFn().handler(() => listWords(db()));
+export const getWords = createServerFn().handler(() =>
+	listWords(platform().db),
+);
 
-export const getInsights = createServerFn().handler(() => insights(db()));
+export const getInsights = createServerFn().handler(() =>
+	insights(platform().db),
+);

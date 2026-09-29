@@ -66,7 +66,7 @@ describe("writeWordChecks", () => {
 
 		await writeWordChecks({
 			model,
-			lexicon,
+			lexiconFor: async () => lexicon,
 			vocabulary,
 			targets: [{ lemma: "gato", kind: "new" }],
 			tokens,
@@ -100,7 +100,7 @@ describe("writeWordChecks", () => {
 
 		const checks = await writeWordChecks({
 			model,
-			lexicon,
+			lexiconFor: async () => lexicon,
 			vocabulary,
 			targets: [{ lemma: "gato", kind: "new" }],
 			tokens,

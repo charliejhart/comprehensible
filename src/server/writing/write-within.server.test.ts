@@ -30,7 +30,7 @@ function write(
 ) {
 	return writeWithin({
 		model,
-		lexicon: createLexicon([["comer", "come"]]),
+		lexiconFor: async () => createLexicon([["comer", "come"]]),
 		rankOf: () => 1,
 		allowed: (lemma) => known.has(lemma),
 		request: { name: "text", schema, instructions: "", input: "Escribe." },

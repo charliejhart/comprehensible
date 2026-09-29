@@ -7,9 +7,6 @@
  * The file holds `[{ targets, title, text, words }]`, the writer's output.
  */
 import { readFileSync } from "node:fs";
-import { config } from "dotenv";
-import { db } from "#/db/client.server";
-import { words } from "#/db/schema";
 import {
 	coverage,
 	lemmatise,
@@ -20,9 +17,7 @@ import {
 } from "#/domain/passage";
 import { SESSION } from "#/domain/session-plan";
 import { createVocabulary } from "#/domain/vocabulary";
-import { lexicon } from "#/server/lexicon.server";
-
-config({ path: [".env.local", ".env"], quiet: true });
+import { lexicon, rankedLemmas } from "./data";
 
 const [file, rank] = process.argv.slice(2);
 const drafts: Array<{
@@ -32,13 +27,7 @@ const drafts: Array<{
 	words: WrittenWord[];
 }> = JSON.parse(readFileSync(file, "utf8"));
 
-const ranks = new Map(
-	db()
-		.select({ lemma: words.lemma, rank: words.rank })
-		.from(words)
-		.all()
-		.map((w) => [w.lemma, w.rank]),
-);
+const ranks = new Map(rankedLemmas().map((w) => [w.lemma, w.rank]));
 const vocabulary = createVocabulary({
 	knownUpToRank: Number(rank),
 	ranks,

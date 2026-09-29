@@ -1,5 +1,5 @@
 import type { z } from "zod";
-import type { Lexicon } from "#/domain/lexicon";
+import type { Lexicon, LexiconFor } from "#/domain/lexicon";
 import {
 	coverage,
 	lemmatise,
@@ -48,7 +48,7 @@ export type Written<T> = {
  */
 export async function writeWithin<T extends z.ZodType>(input: {
 	model: LanguageModel;
-	lexicon: Lexicon;
+	lexiconFor: LexiconFor;
 	rankOf: (lemma: string) => number;
 	allowed: (lemma: string) => boolean;
 	request: GenerateRequest<T>;
@@ -61,7 +61,9 @@ export async function writeWithin<T extends z.ZodType>(input: {
 
 	for (let attempt = 0; attempt <= input.revisions; attempt++) {
 		const output = await input.model.generate(request);
-		const texts = input.texts(output).map((text) => analyse(text, input));
+		const pieces = input.texts(output);
+		const lexicon = await input.lexiconFor(pieces.map((p) => p.text));
+		const texts = pieces.map((text) => analyse(text, { ...input, lexicon }));
 		const callerProblems = input.problems?.(output, texts) ?? [];
 		const vocabularyProblems = texts
 			.filter((t) => t.unknown.length > 0)

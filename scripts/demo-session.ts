@@ -4,23 +4,23 @@
  * an OpenAI key. It goes through the same lemmatiser and check-building code
  * as a real session; only the model's replies are canned.
  *
- *   pnpm demo
+ *   pnpm demo            # into local D1, unless a session is waiting
+ *   pnpm demo --replace  # set the waiting session aside first
  */
 import { readFileSync } from "node:fs";
-import { config } from "dotenv";
-import { db } from "#/db/client.server";
+import { getPlatformProxy } from "wrangler";
+import { createDb } from "#/db/client.server";
 import type { WrittenWord } from "#/domain/passage";
 import type { SessionPlan } from "#/domain/session-plan";
 import { getLearner, seedLearner } from "#/server/learner.server";
-import { lexicon } from "#/server/lexicon.server";
 import type { LanguageModel } from "#/server/llm.server";
 import {
 	createPreparingSession,
+	currentSession,
 	expireCurrentSession,
 	writeSession,
 } from "#/server/sessions.server";
-
-config({ path: [".env.local", ".env"], quiet: true });
+import { lexicon } from "./data";
 
 type Fixture = {
 	knownUpToRank: number;
@@ -86,8 +86,27 @@ const cannedModel: LanguageModel = {
 	},
 };
 
+// The same local D1 that `pnpm dev` uses.
+const { env, dispose } = await getPlatformProxy<Env>();
+const db = createDb(env.DB);
 const now = new Date();
-if (!getLearner(db())) seedLearner(db(), fixture.knownUpToRank, now);
+
+const waiting = await currentSession(db);
+if (
+	waiting &&
+	waiting.status !== "failed" &&
+	!process.argv.includes("--replace")
+) {
+	console.log(
+		`A ${waiting.status} session is waiting. Run \`pnpm demo --replace\` to set it aside.`,
+	);
+	await dispose();
+	process.exit(1);
+}
+
+if (!(await getLearner(db))) {
+	await seedLearner(db, fixture.knownUpToRank, now);
+}
 
 const checked = fixture.passages.find((p) => p.contextCheck)?.contextCheck;
 const plan: SessionPlan = {
@@ -101,10 +120,11 @@ const plan: SessionPlan = {
 	contextCheckLemma: checked?.lemma ?? null,
 };
 
-expireCurrentSession(db());
-const sessionId = createPreparingSession(db(), now);
-await writeSession(db(), sessionId, plan, {
+await expireCurrentSession(db);
+const sessionId = await createPreparingSession(db, now);
+await writeSession(db, sessionId, plan, {
 	model: cannedModel,
-	lexicon: lexicon(),
+	lexiconFor: async () => lexicon(),
 });
+await dispose();
 console.log("Demo session ready. Open http://localhost:3000 and start reading.");

@@ -1,15 +1,17 @@
-import { migrate } from "drizzle-orm/better-sqlite3/migrator";
-import { beforeEach, describe, expect, it, vi } from "vitest";
-import { createDb, type Db } from "#/db/client.server";
+import { beforeEach, describe, expect, it } from "vitest";
+import type { Db } from "#/db/client.server";
 import { cards, reviews, words } from "#/db/schema";
+import { createTestDb } from "#/db/test-db.server";
 import { createLexicon } from "#/domain/lexicon";
 import { State } from "#/domain/scheduling";
 import { seedLearner } from "./learner.server";
 import type { LanguageModel } from "./llm.server";
 import {
 	currentSession,
+	type Enqueue,
 	ensureNextSession,
 	getSession,
+	prepareSession,
 	recordPassage,
 	type Writers,
 } from "./sessions.server";
@@ -80,12 +82,14 @@ function respond(name: string, input: string): unknown {
 	}
 }
 
+const lexicon = createLexicon([
+	["comer", "come"],
+	["dormir", "duerme"],
+]);
+
 const writers = (): Writers => ({
 	model: scriptedModel,
-	lexicon: createLexicon([
-		["comer", "come"],
-		["dormir", "duerme"],
-	]),
+	lexiconFor: async () => lexicon,
 });
 
 const RANKED = [
@@ -103,23 +107,44 @@ const RANKED = [
 let db: Db;
 const now = new Date("2026-09-28T09:00:00Z");
 
+/** Stands in for the queue: writes each session as if consumed at `at`. */
+let written: Promise<void>[] = [];
+const queueAt =
+	(at: Date): Enqueue =>
+	async (sessionId) => {
+		written.push(prepareSession(db, sessionId, at, writers));
+	};
+
 async function readySession(at: Date) {
-	ensureNextSession(db, at, writers);
-	await vi.waitFor(() => expect(currentSession(db)?.status).toBe("ready"));
-	const current = currentSession(db);
-	if (!current) throw new Error("No session");
-	const session = getSession(db, current.id);
+	await ensureNextSession(db, at, queueAt(at));
+	await Promise.all(written);
+	const current = await currentSession(db);
+	expect(current?.status).toBe("ready");
+	const session = current && (await getSession(db, current.id));
 	if (!session) throw new Error("No session");
 	return session;
 }
 
-beforeEach(() => {
-	db = createDb(":memory:");
-	migrate(db, { migrationsFolder: "drizzle" });
-	db.insert(words)
-		.values(RANKED.map((lemma, i) => ({ lemma, rank: i + 1, isLemma: true })))
-		.run();
-	seedLearner(db, 3, now);
+async function readAll(passageIds: string[], at: Date) {
+	for (const id of passageIds) {
+		await recordPassage(
+			db,
+			id,
+			{ taps: [], contextCheck: null },
+			at,
+			queueAt(at),
+		);
+	}
+	await Promise.all(written);
+}
+
+beforeEach(async () => {
+	written = [];
+	db = await createTestDb();
+	await db
+		.insert(words)
+		.values(RANKED.map((lemma, i) => ({ lemma, rank: i + 1, isLemma: true })));
+	await seedLearner(db, 3, now);
 });
 
 describe("a session", () => {
@@ -143,7 +168,7 @@ describe("a session", () => {
 		const session = await readySession(now);
 		const [first] = session.passages;
 
-		const { graded } = recordPassage(
+		const { graded } = await recordPassage(
 			db,
 			first.id,
 			{
@@ -154,7 +179,7 @@ describe("a session", () => {
 				contextCheck: null,
 			},
 			now,
-			writers,
+			queueAt(now),
 		);
 
 		expect(graded.map((g) => [g.lemma, g.grade])).toEqual([
@@ -165,48 +190,38 @@ describe("a session", () => {
 			["silla", "good"],
 			["comer", "hard"],
 		]);
-		expect(db.select().from(cards).all()).toHaveLength(6);
+		expect(await db.select().from(cards)).toHaveLength(6);
 	});
 
 	it("ignores a passage recorded twice, as an offline retry would", async () => {
 		const session = await readySession(now);
 		const outcome = { taps: [], contextCheck: null };
 
-		recordPassage(db, session.passages[0].id, outcome, now, writers);
-		recordPassage(db, session.passages[0].id, outcome, now, writers);
+		await recordPassage(db, session.passages[0].id, outcome, now, queueAt(now));
+		await recordPassage(db, session.passages[0].id, outcome, now, queueAt(now));
 
-		expect(db.select().from(reviews).all()).toHaveLength(5);
+		expect(await db.select().from(reviews)).toHaveLength(5);
 	});
 
-	it("writes the next session as soon as the last passage is done", async () => {
+	it("queues the next session as soon as the last passage is done", async () => {
 		const first = await readySession(now);
-		for (const passage of first.passages) {
-			recordPassage(
-				db,
-				passage.id,
-				{ taps: [], contextCheck: null },
-				now,
-				writers,
-			);
-		}
+		await readAll(
+			first.passages.map((p) => p.id),
+			now,
+		);
 
-		expect(getSession(db, first.id)?.status).toBe("done");
-		await vi.waitFor(() => expect(currentSession(db)?.status).toBe("ready"));
-		expect(currentSession(db)?.id).not.toBe(first.id);
+		expect((await getSession(db, first.id))?.status).toBe("done");
+		const next = await currentSession(db);
+		expect(next?.status).toBe("ready");
+		expect(next?.id).not.toBe(first.id);
 	});
 
 	it("rewrites a stale unstarted session so words that fell due are reviewed", async () => {
 		const first = await readySession(now);
-		for (const passage of first.passages) {
-			recordPassage(
-				db,
-				passage.id,
-				{ taps: [], contextCheck: null },
-				now,
-				writers,
-			);
-		}
-		await vi.waitFor(() => expect(currentSession(db)?.status).toBe("ready"));
+		await readAll(
+			first.passages.map((p) => p.id),
+			now,
+		);
 
 		const nextMonth = new Date(now.getTime() + 30 * 24 * 3_600_000);
 		const next = await readySession(nextMonth);
@@ -222,14 +237,33 @@ describe("a session", () => {
 
 	it("records the FSRS state a word was in before each review", async () => {
 		const session = await readySession(now);
-		recordPassage(
+		await recordPassage(
 			db,
 			session.passages[0].id,
 			{ taps: [], contextCheck: null },
 			now,
-			writers,
+			queueAt(now),
 		);
-		const [review] = db.select().from(reviews).all();
+		const [review] = await db.select().from(reviews);
 		expect(review.stateBefore).toBe(State.New);
+	});
+
+	it("marks a session failed when writing it goes wrong", async () => {
+		const broken = (): Writers => ({
+			model: {
+				generate: async () => {
+					throw new Error("The model is down.");
+				},
+			},
+			lexiconFor: async () => lexicon,
+		});
+		await ensureNextSession(db, now, async (id) => {
+			await prepareSession(db, id, now, broken);
+		});
+
+		expect(await currentSession(db)).toMatchObject({
+			status: "failed",
+			error: "The model is down.",
+		});
 	});
 });

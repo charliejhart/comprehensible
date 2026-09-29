@@ -1,13 +1,8 @@
-import { config } from 'dotenv'
-import { defineConfig } from 'drizzle-kit'
+import { defineConfig } from "drizzle-kit";
 
-config({ path: ['.env.local', '.env'] })
-
+// Generates the SQL migrations in drizzle/, which wrangler applies to D1.
 export default defineConfig({
-  out: './drizzle',
-  schema: './src/db/schema.ts',
-  dialect: 'sqlite',
-  dbCredentials: {
-    url: process.env.DATABASE_URL ?? 'dev.db',
-  },
-})
+	out: "./drizzle",
+	schema: "./src/db/schema.ts",
+	dialect: "sqlite",
+});

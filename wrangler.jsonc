@@ -1,0 +1,29 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "leer",
+	"compatibility_date": "2026-09-26",
+	"compatibility_flags": ["nodejs_compat"],
+	// Start's handler plus the queue consumer that writes sessions.
+	"main": "./src/server.ts",
+	"observability": { "enabled": true },
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "leer",
+			// Replace with the id from `wrangler d1 create leer` before deploying.
+			"database_id": "00000000-0000-0000-0000-000000000000",
+			"migrations_dir": "drizzle"
+		}
+	],
+	"queues": {
+		"producers": [{ "binding": "PREPARE_QUEUE", "queue": "leer-prepare" }],
+		"consumers": [
+			{
+				"queue": "leer-prepare",
+				// One session at a time; a failure is shown with a Try again button.
+				"max_batch_size": 1,
+				"max_retries": 0
+			}
+		]
+	}
+}
