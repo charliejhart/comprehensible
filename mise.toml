@@ -14,25 +14,18 @@ run = """
 #!/usr/bin/env bash
 set -euo pipefail
 
-d1_id() {
+d1_exists() {
   wrangler d1 list --json | node -e '
     let s = ""; process.stdin.on("data", (d) => (s += d)).on("end", () => {
-      const db = JSON.parse(s).find((d) => d.name === "leer");
-      if (db) console.log(db.uuid);
+      process.exit(JSON.parse(s).some((d) => d.name === "leer") ? 0 : 1);
     });'
 }
 
-if [ -z "$(d1_id)" ]; then
-  wrangler d1 create leer --location weur
+# --binding DB merges the new database's id into the existing DB binding in
+# wrangler.jsonc, without prompting.
+if ! d1_exists; then
+  wrangler d1 create leer --location weur --binding DB
 fi
-id="$(d1_id)"
-# Point the existing DB binding at the real database; local dev ignores the id.
-node -e '
-  const fs = require("fs");
-  const config = fs.readFileSync("wrangler.jsonc", "utf8");
-  fs.writeFileSync("wrangler.jsonc", config.replace(/"database_id": "[^"]*"/, `"database_id": "${process.argv[1]}"`));
-' "$id"
-echo "D1 database leer: $id"
 
 if ! wrangler queues list | grep -q "leer-prepare"; then
   wrangler queues create leer-prepare
