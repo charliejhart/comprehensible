@@ -7,6 +7,7 @@ Spanish vocabulary through reading. Each session is a few short passages written
 Leer is a Cloudflare Worker: TanStack Start serves the app, D1 holds everything, and a Queue writes sessions in the background. Locally, `pnpm dev` runs the same Worker in workerd, with local D1 and Queues.
 
 ```bash
+mise trust && mise install   # Node 24 and pnpm, pinned in mise.toml
 pnpm install
 cp .env.example .env.local   # then add OPENAI_API_KEY; wrangler reads it as a secret
 pnpm db:setup                # local D1: migrations, ranked lemmas, the lemma list
@@ -21,17 +22,16 @@ Other commands: `pnpm test`, `pnpm typecheck`, `pnpm check` (Biome), `pnpm cf-ty
 
 ## Deploying
 
-Once, from this directory:
+mise puts the project's own wrangler on your PATH, the same version the Vite plugin uses, so `wrangler` in this directory needs no global install. Once per Cloudflare account:
 
 ```bash
-npx wrangler login
-npx wrangler d1 create leer                 # put the database_id in wrangler.jsonc
-npx wrangler queues create leer-prepare
-npx wrangler secret put OPENAI_API_KEY
-pnpm db:setup:remote                        # migrations and seed data on the real D1
+wrangler login
+mise run cf:provision   # creates D1 (in western Europe) and the queue, writes the
+                        # database id into wrangler.jsonc, asks for the OpenAI key,
+                        # then migrates and seeds the remote D1
 ```
 
-Then `pnpm deploy` whenever you want to ship. On an iPhone, open the Worker's URL in Safari, then Share → Add to Home Screen.
+Then `mise run deploy` (or `pnpm deploy`) whenever you want to ship. On an iPhone, open the Worker's URL in Safari, then Share → Add to Home Screen.
 
 The Workers Paid plan ($5 a month) is the realistic choice. Seeding writes about 525,000 rows, over the free plan's 100,000 a day, and preparing a session makes around 40 model calls and is likely to need more than the free plan's 10 ms of CPU time per invocation.
 

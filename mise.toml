@@ -1,0 +1,47 @@
+[tools]
+node = "24"
+pnpm = "10.13.1"
+
+[env]
+# Wrangler comes from the project, not from mise: the Cloudflare Vite plugin
+# needs it as a devDependency, and a second copy would drift from the one
+# pnpm-lock.yaml pins. This puts that copy on PATH as `wrangler`.
+_.path = ["{{config_root}}/node_modules/.bin"]
+
+[tasks."cf:provision"]
+description = "Once per Cloudflare account: create D1 and the queue, set the secret, seed D1"
+run = """
+#!/usr/bin/env bash
+set -euo pipefail
+
+d1_id() {
+  wrangler d1 list --json | node -e '
+    let s = ""; process.stdin.on("data", (d) => (s += d)).on("end", () => {
+      const db = JSON.parse(s).find((d) => d.name === "leer");
+      if (db) console.log(db.uuid);
+    });'
+}
+
+if [ -z "$(d1_id)" ]; then
+  wrangler d1 create leer --location weur
+fi
+id="$(d1_id)"
+# Point the existing DB binding at the real database; local dev ignores the id.
+node -e '
+  const fs = require("fs");
+  const config = fs.readFileSync("wrangler.jsonc", "utf8");
+  fs.writeFileSync("wrangler.jsonc", config.replace(/"database_id": "[^"]*"/, `"database_id": "${process.argv[1]}"`));
+' "$id"
+echo "D1 database leer: $id"
+
+if ! wrangler queues list | grep -q "leer-prepare"; then
+  wrangler queues create leer-prepare
+fi
+
+wrangler secret put OPENAI_API_KEY
+pnpm db:setup:remote
+"""
+
+[tasks.deploy]
+description = "Build and deploy the Worker"
+run = "pnpm deploy"
