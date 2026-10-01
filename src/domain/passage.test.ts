@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createLexicon } from "./lexicon";
 import {
 	coverage,
+	expectedCoverage,
 	lemmatise,
 	missingTargets,
 	tappableLemmas,
@@ -118,5 +119,32 @@ describe("vocabulary checks", () => {
 			{ lemma: "estar", form: "estaba", sentence: "Ana estaba nerviosa." },
 			{ lemma: "nervioso", form: "nerviosa", sentence: "Ana estaba nerviosa." },
 		]);
+	});
+});
+
+describe("expectedCoverage", () => {
+	const recall: Record<string, number> = { el: 1, gato: 1, comer: 0.85 };
+	const recallOf = (lemma: string) => recall[lemma] ?? 0;
+	const { tokens } = lemmatise(
+		"Ana: el gato come pan.",
+		[
+			{ form: "Ana", lemma: "Ana", isName: true },
+			{ form: "come", lemma: "comer", isName: false },
+		],
+		createLexicon([["comer", "come"]]),
+		rankOf,
+	);
+
+	it("counts known words fully, words with cards at their recall, and others as unknown", () => {
+		// el 1 + gato 1 + comer 0.85 + pan 0 over four words, ignoring the name.
+		const { share, costs } = expectedCoverage(tokens, recallOf, new Set());
+		expect(share).toBeCloseTo(1 - 1.15 / 4);
+		expect(costs.get("comer")).toBeCloseTo(0.15);
+		expect(costs.get("pan")).toBe(1);
+	});
+
+	it("leaves out the deliberate unknowns, today's new words", () => {
+		const { share } = expectedCoverage(tokens, recallOf, new Set(["pan"]));
+		expect(share).toBeCloseTo(1 - 0.15 / 3);
 	});
 });

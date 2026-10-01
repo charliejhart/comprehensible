@@ -1,11 +1,13 @@
+import { and, isNotNull, sql } from "drizzle-orm";
 import type { Db } from "#/db/client.server";
-import { cards, reviews } from "#/db/schema";
+import { cards, passages, reviews } from "#/db/schema";
 import {
 	DESIRED_RETENTION,
 	reviveCard,
 	State,
 	stateName,
 } from "#/domain/scheduling";
+import { SESSION } from "#/domain/session-plan";
 
 const ratio = (part: number, whole: number) =>
 	whole === 0 ? null : part / whole;
@@ -17,9 +19,17 @@ const ratio = (part: number, whole: number) =>
  *   retention target?
  */
 export async function insights(db: Db) {
-	const [all, cardRows] = await Promise.all([
+	const expected = sql<
+		number | null
+	>`json_extract(${passages.content}, '$.expectedCoverage')`;
+	const [all, cardRows, read] = await Promise.all([
 		db.select().from(reviews),
 		db.select({ fsrs: cards.fsrs }).from(cards),
+		// Passages written before coverage was measured have none.
+		db
+			.select({ expected })
+			.from(passages)
+			.where(and(isNotNull(passages.completedAt), isNotNull(expected))),
 	]);
 
 	const checked = all.filter((r) => r.source === "check" && r.readingGrade);
@@ -41,6 +51,14 @@ export async function insights(db: Db) {
 
 	return {
 		desiredRetention: DESIRED_RETENTION,
+		coverage: {
+			target: SESSION.targetCoverage,
+			average: ratio(
+				read.reduce((sum, p) => sum + (p.expected ?? 0), 0),
+				read.length,
+			),
+			passages: read.length,
+		},
 		agreement: {
 			rate: ratio(agreeing.length, checked.length),
 			checks: checked.length,

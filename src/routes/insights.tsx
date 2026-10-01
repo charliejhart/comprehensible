@@ -34,6 +34,11 @@ function Insights() {
 					detail={`Across ${data.readWithoutLookup.reviews} reviews. FSRS aims for ${target}; within about 10 points is healthy.`}
 				/>
 				<Stat
+					label="Passages you could expect to know"
+					value={percent(data.coverage.average)}
+					detail={`Average across ${data.coverage.passages} passages read, counting words you're learning at ${target}. Passages aim for at least ${percent(data.coverage.target)}.`}
+				/>
+				<Stat
 					label="Review words recalled"
 					value={percent(data.recalled.rate)}
 					detail="Anything but Again, including checks."

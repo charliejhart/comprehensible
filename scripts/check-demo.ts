@@ -14,6 +14,7 @@ import {
 	type WrittenWord,
 	words,
 } from "#/domain/passage";
+import { DESIRED_RETENTION } from "#/domain/scheduling";
 import { createVocabulary } from "#/domain/vocabulary";
 import { lexicon, rankedLemmas } from "./data";
 
@@ -47,6 +48,7 @@ const vocabulary = createVocabulary({
 	knownUpToRank: fixture.knownUpToRank,
 	ranks: new Map(rankedLemmas().map((w) => [w.lemma, w.rank])),
 	cardLemmas: [],
+	cardRecall: DESIRED_RETENTION,
 });
 
 const tokensOf = (text: string, written: WrittenWord[] = []): Token[] =>

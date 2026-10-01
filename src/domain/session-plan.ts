@@ -14,9 +14,11 @@ export const SESSION = {
 	/** Each new word appears at least this often in every passage. */
 	newWordRepeatsPerPassage: 2,
 	/**
-	 * Repairs aim for every word known; a passage still below this share of
-	 * known words after them is rejected.
+	 * The expected coverage a passage is revised towards, counting each card
+	 * at FSRS's target recall (docs/adr/0001-measured-expected-coverage.md).
 	 */
+	targetCoverage: 0.98,
+	/** A passage still below this expected coverage after revisions is rejected. */
 	minCoverage: 0.95,
 	maxRepairs: 3,
 } as const;

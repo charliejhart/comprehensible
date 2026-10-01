@@ -46,6 +46,8 @@ export type PassageContent = {
 	targets: Target[];
 	wordChecks: Record<string, WordCheck>;
 	contextCheck: ContextCheck | null;
+	/** Absent on passages written before it was measured. */
+	expectedCoverage?: number;
 };
 
 /** A word as the writer reported it, in reading order. */
@@ -163,6 +165,29 @@ export function coverage(
 	const readable = words(tokens).filter((w) => !w.isName);
 	if (readable.length === 0) return 1;
 	return 1 - unknownWords(tokens, isAllowed).length / readable.length;
+}
+
+/**
+ * The share of a passage the learner can expect to know, weighting each word
+ * by its recall. Names and the excluded words (today's new targets, which are
+ * the deliberate unknowns) are left out. `costs` says which words lower it.
+ */
+export function expectedCoverage(
+	tokens: Token[],
+	recallOf: (lemma: string) => number,
+	excluded: ReadonlySet<string>,
+): { share: number; costs: Map<string, number> } {
+	const counted = words(tokens).filter(
+		(w) => !w.isName && !excluded.has(w.lemma),
+	);
+	const costs = new Map<string, number>();
+	for (const w of counted) {
+		const unknown = 1 - recallOf(w.lemma);
+		if (unknown > 0) costs.set(w.lemma, (costs.get(w.lemma) ?? 0) + unknown);
+	}
+	const total = [...costs.values()].reduce((a, b) => a + b, 0);
+	const share = counted.length === 0 ? 1 : 1 - total / counted.length;
+	return { share, costs };
 }
 
 /** Targets that appear too rarely: new words need repeated exposure. */

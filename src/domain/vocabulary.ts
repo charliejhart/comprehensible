@@ -6,6 +6,11 @@ export type Vocabulary = {
 	knownUpToRank: number;
 	rankOf(lemma: string): number;
 	isKnown(lemma: string): boolean;
+	/**
+	 * How likely the learner is to know a word: 1 for seeded words, FSRS's
+	 * target recall for words with cards, 0 for anything else.
+	 */
+	recallOf(lemma: string): number;
 	/** Words with cards, which passages may reuse for extra exposure. */
 	learning: readonly string[];
 };
@@ -14,16 +19,21 @@ export function createVocabulary(input: {
 	knownUpToRank: number;
 	ranks: ReadonlyMap<string, number>;
 	cardLemmas: Iterable<string>;
+	/** The recall FSRS schedules for, used as every card's estimate. */
+	cardRecall: number;
 }): Vocabulary {
 	const learning = [...input.cardLemmas];
 	const cards = new Set(learning);
 	const rankOf = (lemma: string) =>
 		input.ranks.get(lemma) ?? Number.POSITIVE_INFINITY;
+	const seeded = (lemma: string) => rankOf(lemma) <= input.knownUpToRank;
 	return {
 		knownUpToRank: input.knownUpToRank,
 		rankOf,
-		isKnown: (lemma) =>
-			cards.has(lemma) || rankOf(lemma) <= input.knownUpToRank,
+		isKnown: (lemma) => cards.has(lemma) || seeded(lemma),
+		// A card wins over the seed: a seeded word gets one by being looked up.
+		recallOf: (lemma) =>
+			cards.has(lemma) ? input.cardRecall : seeded(lemma) ? 1 : 0,
 		learning,
 	};
 }

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { z } from "zod";
 import { createLexicon } from "#/domain/lexicon";
 import { lemmatise } from "#/domain/passage";
+import { DESIRED_RETENTION } from "#/domain/scheduling";
 import { createVocabulary } from "#/domain/vocabulary";
 import type { GenerateRequest, LanguageModel } from "../llm.server";
 import { writeWordChecks } from "./checks.server";
@@ -18,6 +19,7 @@ const vocabulary = createVocabulary({
 		["casa", 6],
 	]),
 	cardLemmas: [],
+	cardRecall: DESIRED_RETENTION,
 });
 
 function check(lemma: string, distractors: string[]) {

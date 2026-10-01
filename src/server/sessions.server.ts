@@ -175,6 +175,7 @@ export async function writeSession(
 				targets,
 				wordChecks,
 				contextCheck,
+				expectedCoverage: written.coverage,
 			};
 		}),
 	);

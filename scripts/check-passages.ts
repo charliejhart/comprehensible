@@ -16,6 +16,7 @@ import {
 	type WrittenWord,
 } from "#/domain/passage";
 import { SESSION } from "#/domain/session-plan";
+import { DESIRED_RETENTION } from "#/domain/scheduling";
 import { createVocabulary } from "#/domain/vocabulary";
 import { lexicon, rankedLemmas } from "./data";
 
@@ -32,6 +33,7 @@ const vocabulary = createVocabulary({
 	knownUpToRank: Number(rank),
 	ranks,
 	cardLemmas: [],
+	cardRecall: DESIRED_RETENTION,
 });
 
 const report = drafts.map((draft) => {

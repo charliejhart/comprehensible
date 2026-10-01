@@ -12,7 +12,13 @@ import {
 import { type Db, inChunks, type Statement } from "#/db/client.server";
 import { cards, learner, reviews, words } from "#/db/schema";
 import type { GradedWord } from "#/domain/grading";
-import { newCard, review, reviveCard, stateName } from "#/domain/scheduling";
+import {
+	DESIRED_RETENTION,
+	newCard,
+	review,
+	reviveCard,
+	stateName,
+} from "#/domain/scheduling";
 import { SESSION } from "#/domain/session-plan";
 import { createVocabulary, type Vocabulary } from "#/domain/vocabulary";
 
@@ -78,6 +84,7 @@ export async function vocabulary(db: Db): Promise<Vocabulary> {
 		knownUpToRank: current.knownUpToRank,
 		ranks: rankMap,
 		cardLemmas: cardRows.map((c) => c.lemma),
+		cardRecall: DESIRED_RETENTION,
 	});
 }
 

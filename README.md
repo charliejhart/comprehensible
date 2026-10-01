@@ -49,6 +49,8 @@ The Workers Paid plan ($5 a month) is the realistic choice. Seeding writes about
    | Context check | known words plus the word being checked |
 
    Rules that aren't about vocabulary, such as each new word appearing twice, are passed in as extra problems and revised in the same loop.
+
+   A passage is also revised until its expected coverage reaches 98%: seeded words count as known, learning words at the 85% target recall, and today's new words are left out ([ADR 0001](docs/adr/0001-measured-expected-coverage.md)).
 3. **Checks**: every distinct word gets a multiple-choice check for when you tap it. One due word per session also gets a context check: a fresh sentence whose context should not give the meaning away. Luna answers it with the word hidden, and if it still guesses right, the sentence is rewritten.
 4. **Read**: tap any word to see its check, then the explanation.
 5. **Grade** (`domain/grading.ts`), one grade per word per passage:
@@ -66,6 +68,9 @@ The Workers Paid plan ($5 a month) is the realistic choice. Seeding writes about
 What you did in each passage is stored raw (`passages.outcome`), so grades can be re-derived if the rules change. Results are sent through a persisted TanStack Query mutation, so a passage finished offline is sent when the connection returns, even after closing the app.
 
 ## Where things live
+
+`CONTEXT.md` defines the project's terms (passage, due word, expected coverage and so on), and `docs/adr/` records the decisions behind them.
+
 
 ```
 src/domain/      Pure rules: lexicon, lemmatising, grading, scheduling, planning. No I/O.
