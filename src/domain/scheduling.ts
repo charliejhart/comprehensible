@@ -13,7 +13,9 @@ import type { Grade } from "./grading";
 export type { Card, ReviewLog };
 export { State };
 
-export const DESIRED_RETENTION = 0.9;
+// A forgotten word costs only a tap in Leer, so a lower target trades a little
+// recall for much less review load (see docs/research/daily-use.md).
+export const DESIRED_RETENTION = 0.85;
 
 // FSRS-6 default weights until there are enough reviews to optimise them.
 const scheduler = fsrs(

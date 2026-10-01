@@ -80,7 +80,7 @@ scripts/         Seed SQL, demo session, fixture checkers. They read data/ direc
 data/            SUBTLEX-ESP frequencies and the Spanish lemma list.
 ```
 
-`/insights` tracks the two questions the experiment is testing: how often lookup grades agree with context checks, and whether "read without a lookup" on review words tracks FSRS's 90% retention target.
+`/insights` tracks the two questions the experiment is testing: how often lookup grades agree with context checks, and whether "read without a lookup" on review words tracks FSRS's 85% retention target.
 
 ## Data
 

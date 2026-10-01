@@ -16,7 +16,8 @@ Math.random = rand; // ts-fsrs fuzz uses its own seeded alea, fine either way
 const f = fsrs(generatorParameters({ request_retention: 0.9, enable_fuzz: true }));
 const DAY = 86400000;
 const t0 = Date.UTC(2026, 0, 1, 8, 0);
-const offsets = { 1: [0], 2: [0, 12], 3: [0, 5, 12], 4: [0, 4, 8, 12], 5: [0, 3, 6, 9, 12], 6: [0,2.5,5,7.5,10,12.5] }[PER_DAY].map(h => h * 3600000);
+// Sessions spread over a 12-hour waking day; any number per day.
+const offsets = Array.from({ length: PER_DAY }, (_, i) => (PER_DAY === 1 ? 0 : (i * 12) / (PER_DAY - 1))).map(h => h * 3600000);
 
 const cards = []; // {card, trueS, lastReview, reviews, lapses}
 // True memory: we track the learner's "true" state as FSRS's own model with stability scaled by MEMORY.
