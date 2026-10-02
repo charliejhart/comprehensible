@@ -47,13 +47,36 @@ describe("planSession", () => {
 		).toEqual([]);
 	});
 
-	it("caps how many new and due words one session takes on", () => {
-		const many = Array.from({ length: 50 }, (_, i) => `w${i}`);
-		const plan = planSession({ dueLemmas: many, newLemmas: many });
-		const due = plan.passages.flat().filter((t) => t.kind === "due");
-		expect(due).toHaveLength(SESSION.maxDueWords);
-		expect(plan.passages[0].filter((t) => t.kind === "new")).toHaveLength(
-			SESSION.newWords,
-		);
+	const lemmas = (n: number, prefix: string) =>
+		Array.from({ length: n }, (_, i) => `${prefix}${i}`);
+	const count = (plan: ReturnType<typeof planSession>, kind: "new" | "due") =>
+		kind === "due"
+			? plan.passages.flat().filter((t) => t.kind === "due").length
+			: plan.passages[0].filter((t) => t.kind === "new").length;
+
+	it("never introduces more new words than the first passage can carry", () => {
+		const plan = planSession({ dueLemmas: [], newLemmas: lemmas(20, "n") });
+		// 5% of a 120-word passage, at two appearances each.
+		expect(SESSION.maxNewWords).toBe(3);
+		expect(count(plan, "new")).toBe(3);
+	});
+
+	it("gives due words their room first and new words what is left", () => {
+		const due = SESSION.appearanceBudget - SESSION.newWordAppearances;
+		const plan = planSession({
+			dueLemmas: lemmas(due, "d"),
+			newLemmas: lemmas(20, "n"),
+		});
+		expect(count(plan, "due")).toBe(due);
+		expect(count(plan, "new")).toBe(1);
+	});
+
+	it("introduces no new words when reviews fill the budget", () => {
+		const plan = planSession({
+			dueLemmas: lemmas(SESSION.appearanceBudget + 10, "d"),
+			newLemmas: lemmas(20, "n"),
+		});
+		expect(count(plan, "due")).toBe(SESSION.appearanceBudget);
+		expect(count(plan, "new")).toBe(0);
 	});
 });

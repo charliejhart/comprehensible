@@ -160,8 +160,6 @@ describe("a session", () => {
 				"gato",
 				"perro",
 				"mesa",
-				"casa",
-				"silla",
 			]);
 			expect(Object.keys(passage.content.wordChecks)).toContain("gato");
 		}
@@ -200,11 +198,9 @@ describe("a session", () => {
 			["gato", "again"],
 			["perro", "good"],
 			["mesa", "good"],
-			["casa", "good"],
-			["silla", "good"],
 			["comer", "hard"],
 		]);
-		expect(await db.select().from(cards)).toHaveLength(6);
+		expect(await db.select().from(cards)).toHaveLength(4);
 	});
 
 	it("ignores a passage recorded twice, as an offline retry would", async () => {
@@ -214,7 +210,7 @@ describe("a session", () => {
 		await recordPassage(db, session.passages[0].id, outcome, now, queueAt(now));
 		await recordPassage(db, session.passages[0].id, outcome, now, queueAt(now));
 
-		expect(await db.select().from(reviews)).toHaveLength(5);
+		expect(await db.select().from(reviews)).toHaveLength(3);
 	});
 
 	it("queues the next session as soon as the last passage is done", async () => {
@@ -245,7 +241,7 @@ describe("a session", () => {
 			.map((t) => t.lemma)
 			.sort();
 
-		expect(due).toEqual(["casa", "gato", "mesa", "perro", "silla"]);
+		expect(due).toEqual(["gato", "mesa", "perro"]);
 		expect(next.passages.some((p) => p.content.contextCheck)).toBe(true);
 	});
 

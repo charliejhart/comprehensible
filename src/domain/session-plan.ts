@@ -1,9 +1,33 @@
 import type { Target } from "./passage";
 
+const PASSAGES = 3;
+/** The shortest passage the writer is asked for. */
+const MIN_PASSAGE_WORDS = 120;
+/** Each new word appears at least this often in every passage. */
+const NEW_WORD_REPEATS_PER_PASSAGE = 2;
+/**
+ * Readers manage with about 95% of words known when they have help
+ * (Laufer & Ravenhorst-Kalovski 2010), and taps are that help. Only the
+ * first passage holds new words that are still wholly unknown.
+ */
+const UNKNOWN_SHARE_WITH_HELP = 0.05;
+
 export const SESSION = {
-	passages: 3,
-	newWords: 5,
-	maxDueWords: 18,
+	passages: PASSAGES,
+	/**
+	 * How many target appearances a session holds (ADR 0003). Provisional:
+	 * six due words per passage plus the most new words, until
+	 * `mise run eval:capacity` measures how much a passage can carry.
+	 */
+	appearanceBudget: PASSAGES * 6 + 3 * NEW_WORD_REPEATS_PER_PASSAGE * PASSAGES,
+	newWordRepeatsPerPassage: NEW_WORD_REPEATS_PER_PASSAGE,
+	/** A new word's share of the budget: every repeat in every passage. */
+	newWordAppearances: NEW_WORD_REPEATS_PER_PASSAGE * PASSAGES,
+	/** As many new words as the first passage can carry and stay readable. */
+	maxNewWords: Math.floor(
+		(MIN_PASSAGE_WORDS * UNKNOWN_SHARE_WITH_HELP) /
+			NEW_WORD_REPEATS_PER_PASSAGE,
+	),
 	/**
 	 * The next session is written as soon as one ends, so it takes words due
 	 * by the following day. FSRS copes with a review that comes a little early.
@@ -11,13 +35,11 @@ export const SESSION = {
 	dueLookaheadHours: 24,
 	/** An unstarted session older than this is thrown away and rewritten. */
 	staleAfterHours: 48,
-	/** Each new word appears at least this often in every passage. */
-	newWordRepeatsPerPassage: 2,
 	/** Due words tested in a fresh sentence, each in a different passage. */
 	contextChecks: 2,
 	/**
-	 * The expected coverage a passage is revised towards, counting each card
-	 * at FSRS's target recall (docs/adr/0001-measured-expected-coverage.md).
+	 * The expected coverage a passage is revised towards, counting each
+	 * scheduled word at the desired retention (ADR 0001).
 	 */
 	targetCoverage: 0.98,
 	/** A passage still below this expected coverage after revisions is rejected. */
@@ -35,8 +57,11 @@ export type SessionPlan = {
 };
 
 /**
- * New words go in every passage so they are met several times on their first
- * day. Due words are dealt out so each is read once.
+ * Due words take their room in the appearance budget first, because a
+ * skipped review is forgetting the learner never sees. New words get what is
+ * left, never more than the first passage can carry, and go in every passage
+ * so they are met several times on their first day. Due words are dealt out
+ * so each is read once (ADR 0003).
  */
 export function planSession(input: {
 	dueLemmas: readonly string[];
@@ -44,8 +69,15 @@ export function planSession(input: {
 	random?: () => number;
 }): SessionPlan {
 	const random = input.random ?? Math.random;
-	const due = input.dueLemmas.slice(0, SESSION.maxDueWords);
-	const fresh = input.newLemmas.slice(0, SESSION.newWords);
+	const due = input.dueLemmas.slice(0, SESSION.appearanceBudget);
+	const room = SESSION.appearanceBudget - due.length;
+	const fresh = input.newLemmas.slice(
+		0,
+		Math.min(
+			SESSION.maxNewWords,
+			Math.floor(room / SESSION.newWordAppearances),
+		),
+	);
 
 	const passages: Target[][] = Array.from({ length: SESSION.passages }, () =>
 		fresh.map((lemma) => ({ lemma, kind: "new" as const })),

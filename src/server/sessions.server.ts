@@ -123,7 +123,7 @@ export async function prepareSession(
 	try {
 		const [due, fresh] = await Promise.all([
 			dueLemmas(db, now),
-			nextNewLemmas(db, SESSION.newWords),
+			nextNewLemmas(db, SESSION.maxNewWords),
 		]);
 		const plan = planSession({ dueLemmas: due, newLemmas: fresh });
 		await writeSession(db, sessionId, plan, writers());
