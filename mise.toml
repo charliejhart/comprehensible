@@ -54,3 +54,7 @@ run = "tsx scripts/eval/capacity.ts"
 [tasks."eval:calibrate"]
 description = "Export a run for blind rating, or score the judge against your ratings"
 run = "tsx scripts/eval/calibrate.ts"
+
+[tasks."eval:pull"]
+description = "Freeze thumbs-down and recent passages as real eval cases (add --local for local D1)"
+run = "tsx scripts/eval/pull.ts"

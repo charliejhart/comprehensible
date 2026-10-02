@@ -8,6 +8,7 @@ import {
 import type { Grade, GradeSource, PassageOutcome } from "#/domain/grading";
 import type { PassageContent } from "#/domain/passage";
 import type { Card, ReviewLog } from "#/domain/scheduling";
+import type { VocabularySnapshot } from "#/domain/vocabulary";
 
 const timestamp = (name: string) => integer(name, { mode: "timestamp_ms" });
 
@@ -73,6 +74,11 @@ export const sessions = sqliteTable("sessions", {
 	error: text(),
 	createdAt: timestamp("created_at").notNull(),
 	completedAt: timestamp("completed_at"),
+	/**
+	 * What the learner knew when the session was written, so any of its
+	 * passages can be replayed as an eval case.
+	 */
+	vocabulary: text({ mode: "json" }).$type<VocabularySnapshot>(),
 });
 
 export const passages = sqliteTable(
@@ -87,6 +93,8 @@ export const passages = sqliteTable(
 		/** What the reader did, kept raw so grades can be re-derived. */
 		outcome: text({ mode: "json" }).$type<PassageOutcome>(),
 		completedAt: timestamp("completed_at"),
+		/** The learner's thumbs up or down; a down makes it an eval case. */
+		rating: text({ enum: ["up", "down"] }),
 	},
 	(t) => [index("passages_session").on(t.sessionId)],
 );

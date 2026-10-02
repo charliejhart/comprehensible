@@ -48,6 +48,18 @@ export type PassageContent = {
 	contextCheck: ContextCheck | null;
 	/** Absent on passages written before it was measured. */
 	expectedCoverage?: number;
+	/** Absent on passages written before themes and provenance were recorded. */
+	theme?: string;
+	provenance?: Provenance;
+};
+
+/** Which configuration wrote a passage, so outcomes can be compared by it. */
+export type Provenance = {
+	model: string;
+	/** The exact version that answered, as the provider reported it. */
+	resolvedModel: string | null;
+	effort: string;
+	promptVersion: string;
 };
 
 /** A word as the writer reported it, in reading order. */

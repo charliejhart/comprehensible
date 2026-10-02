@@ -10,6 +10,6 @@ Each target word has to appear in a session's passages, and passages only read n
 
 ## Consequences
 
-- The budget is re-measured only when the configuration changes.
+- The budget is re-measured only when the configuration changes. Until the first capacity test runs, it is provisional: six due words per passage plus room for the most new words.
 - A new word appears twice in each passage, six times on its first day, following the reading research on numbers of encounters. If more than about 90% of new words pass their first review, drop to once per passage: half the room per new word, and up to seven new words allowed by the readability limit. This is a documented rule, not automated.
 - Readability (expected coverage, ADR 0001) and room are separate limits: room counts appearances, not how well the words are known.

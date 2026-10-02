@@ -20,7 +20,7 @@ import {
 import type { LanguageModel } from "./llm.server";
 import { writeContextCheck, writeWordChecks } from "./writing/checks.server";
 import { writePassage } from "./writing/passage.server";
-import { THEMES } from "./writing/prompts.server";
+import { PROMPT_VERSION, THEMES } from "./writing/prompts.server";
 
 export type Writers = { model: LanguageModel; lexiconFor: LexiconFor };
 
@@ -183,6 +183,13 @@ export async function writeSession(
 				wordChecks,
 				contextCheck,
 				expectedCoverage: written.coverage,
+				theme: themes[i % themes.length],
+				provenance: {
+					model: model.about?.().model ?? "unknown",
+					resolvedModel: model.about?.().resolvedModel ?? null,
+					effort: model.about?.().effort ?? "unknown",
+					promptVersion: PROMPT_VERSION,
+				},
 			};
 		}),
 	);
@@ -195,7 +202,13 @@ export async function writeSession(
 		),
 		db
 			.update(sessions)
-			.set({ status: "ready" })
+			.set({
+				status: "ready",
+				vocabulary: {
+					knownUpToRank: known.knownUpToRank,
+					scheduled: [...known.scheduled],
+				},
+			})
 			.where(eq(sessions.id, sessionId)),
 	]);
 }
@@ -231,6 +244,7 @@ export async function getSession(db: Db, id: string) {
 			content: p.content,
 			outcome: p.outcome,
 			completed: p.completedAt !== null,
+			rating: p.rating,
 		})),
 	};
 }
@@ -290,4 +304,13 @@ export async function recordPassage(
 
 	if (sessionDone) await ensureNextSession(db, now, enqueue);
 	return { graded, sessionDone };
+}
+
+/** The learner's thumbs up or down on a passage; a down makes it an eval case. */
+export async function ratePassage(
+	db: Db,
+	passageId: string,
+	rating: "up" | "down" | null,
+) {
+	await db.update(passages).set({ rating }).where(eq(passages.id, passageId));
 }

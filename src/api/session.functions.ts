@@ -2,7 +2,11 @@ import { notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { platform } from "#/server/platform.server";
-import { getSession, recordPassage } from "#/server/sessions.server";
+import {
+	getSession,
+	ratePassage,
+	recordPassage,
+} from "#/server/sessions.server";
 
 export const getSessionById = createServerFn()
 	.validator(z.object({ id: z.string() }))
@@ -39,4 +43,15 @@ export const recordPassageOutcome = createServerFn({ method: "POST" })
 			enqueue,
 		);
 		return { graded, sessionDone };
+	});
+
+export const ratePassageQuality = createServerFn({ method: "POST" })
+	.validator(
+		z.object({
+			passageId: z.string(),
+			rating: z.enum(["up", "down"]).nullable(),
+		}),
+	)
+	.handler(async ({ data }) => {
+		await ratePassage(platform().db, data.passageId, data.rating);
 	});

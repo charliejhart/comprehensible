@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import type { Db } from "#/db/client.server";
-import { cards, reviews, words } from "#/db/schema";
+import { cards, reviews, sessions, words } from "#/db/schema";
 import { createTestDb } from "#/db/test-db.server";
 import { createLexicon } from "#/domain/lexicon";
 import { State } from "#/domain/scheduling";
@@ -12,6 +12,7 @@ import {
 	ensureNextSession,
 	getSession,
 	prepareSession,
+	ratePassage,
 	recordPassage,
 	type Writers,
 } from "./sessions.server";
@@ -174,6 +175,27 @@ describe("a session", () => {
 
 		expect(themes).toHaveLength(3);
 		expect(new Set(themes).size).toBe(3);
+	});
+
+	it("records what wrote each passage and what the learner knew, so it can be replayed", async () => {
+		const session = await readySession(now);
+		const [stored] = await db.select().from(sessions);
+
+		expect(stored.vocabulary).toEqual({ knownUpToRank: 3, scheduled: [] });
+		for (const passage of session.passages) {
+			expect(passage.content.theme).toBeTruthy();
+			expect(passage.content.provenance?.promptVersion).toMatch(
+				/^[0-9a-f]{8}$/,
+			);
+		}
+	});
+
+	it("keeps the learner's thumbs up or down on a passage", async () => {
+		const session = await readySession(now);
+		await ratePassage(db, session.passages[0].id, "down");
+
+		const [first] = (await getSession(db, session.id))?.passages ?? [];
+		expect(first.rating).toBe("down");
 	});
 
 	it("grades a finished passage, creating cards for the words it met", async () => {

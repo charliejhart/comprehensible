@@ -14,6 +14,8 @@ export interface LanguageModel {
 	generate<T extends z.ZodType>(
 		request: GenerateRequest<T>,
 	): Promise<z.infer<T>>;
+	/** What it is, for recording which configuration wrote a passage. */
+	about?(): { model: string; effort: string; resolvedModel: string | null };
 }
 
 type Effort = "low" | "medium" | "high" | "xhigh";
@@ -32,8 +34,10 @@ export function openAiModel(config: {
 	const client = new OpenAI({ apiKey: config.apiKey });
 	const model = config.model || "gpt-5.6-luna";
 	const effort = (config.effort || "high") as Effort;
+	let resolvedModel: string | null = null;
 
 	return {
+		about: () => ({ model, effort, resolvedModel }),
 		async generate({ name, schema, instructions, input }) {
 			const response = await client.responses.parse({
 				model,
@@ -42,6 +46,7 @@ export function openAiModel(config: {
 				input,
 				text: { format: zodTextFormat(schema, name) },
 			});
+			resolvedModel = response.model;
 			if (!response.output_parsed) {
 				throw new Error(`The model returned no ${name}.`);
 			}

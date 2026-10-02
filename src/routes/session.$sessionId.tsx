@@ -9,6 +9,7 @@ import { homeQuery, sessionQuery } from "#/api/queries";
 import type { SessionView } from "#/api/session.functions";
 import { PrimaryButton, primaryAction } from "#/components/Page";
 import { ContextCheckView } from "#/components/reader/ContextCheckView";
+import { PassageRating } from "#/components/reader/PassageRating";
 import { PassageText } from "#/components/reader/PassageText";
 import { TapSheet } from "#/components/reader/TapSheet";
 import { outcomeOf } from "#/components/WordQuestion";
@@ -117,8 +118,13 @@ function Reading() {
 						tapped={new Set(answers.keys())}
 						onTap={setOpen}
 					/>
+					<PassageRating
+						key={passage.id}
+						passageId={passage.id}
+						rating={passage.rating}
+					/>
 					<PrimaryButton
-						className="mt-6"
+						className="mt-4"
 						onClick={() => (check ? setPhase("check") : finish(null))}
 					>
 						{isLast && !check ? "Finish" : "Next"}

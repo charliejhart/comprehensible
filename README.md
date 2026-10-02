@@ -20,6 +20,22 @@ To try the reader without an API key, `pnpm demo` loads a session Luna wrote in 
 
 Other commands: `pnpm test`, `pnpm typecheck`, `pnpm check` (Biome), `pnpm cf-typegen` after changing `wrangler.jsonc`.
 
+## Evals
+
+Which model, version, effort and prompts write the passages is decided by an eval threshold ([ADR 0002](docs/adr/0002-configurations-chosen-by-eval-threshold.md)): the cheapest configuration that meets it is used. Evals run on demand and need `OPENAI_API_KEY` and, for the judge and solver, `ANTHROPIC_API_KEY` in `.env.local`.
+
+```bash
+mise run eval:generate                       # the generated cases (already committed)
+mise run eval:pull                           # freeze thumbs-down and recent passages as real cases
+mise run eval                                # every case against the current configuration
+mise run eval -- --model gpt-5.6-luna --effort medium --set real
+mise run eval:capacity                       # due words a passage can carry; prints the appearance budget
+mise run eval:calibrate -- export eval/runs/<run>.json   # blind-rate the judge's passages
+mise run eval:calibrate -- score eval/runs/<run>.json    # trust the judge at 80% agreement or more
+```
+
+Each run is saved to `eval/runs/` with its configuration and prompt version, which is also recorded on every production passage. The limits are in `scripts/eval/threshold.ts`. A thumbs down on a passage in the reader marks it for `eval:pull`.
+
 ## Deploying
 
 mise puts the project's own wrangler on your PATH, the same version the Vite plugin uses, so `wrangler` in this directory needs no global install. Once per Cloudflare account:
@@ -39,7 +55,7 @@ The Workers Paid plan ($5 a month) is the realistic choice. Seeding writes about
 
 ## How a session works
 
-1. **Plan** (`domain/session-plan.ts`): words FSRS has due in the next day, plus the next five most frequent words you have not met. New words go in every passage; due words are dealt out once each.
+1. **Plan** (`domain/session-plan.ts`): a session has an appearance budget, the target appearances its passages can carry ([ADR 0003](docs/adr/0003-session-room-from-measured-capacity.md)). Words FSRS has due in the next day take their room first. New words get what is left, at most as many as the first passage can carry at 95% known (3 today), and go in every passage; due words are dealt out once each. Each passage has a different theme.
 2. **Write** (`server/writing/`): everything the learner reads goes through `writeWithin`, which takes an allowed word list and sends back any word outside it until the answer is clean or the revisions run out. Callers choose the list:
 
    | Text | Allowed words |
@@ -50,8 +66,8 @@ The Workers Paid plan ($5 a month) is the realistic choice. Seeding writes about
 
    Rules that aren't about vocabulary, such as each new word appearing twice, are passed in as extra problems and revised in the same loop.
 
-   A passage is also revised until its expected coverage reaches 98%: seeded words count as known, learning words at the 85% target recall, and today's new words are left out ([ADR 0001](docs/adr/0001-measured-expected-coverage.md)).
-3. **Checks**: every distinct word gets a multiple-choice check for when you tap it. One due word per session also gets a context check: a fresh sentence whose context should not give the meaning away. Luna answers it with the word hidden, and if it still guesses right, the sentence is rewritten.
+   A passage is also revised until its expected coverage reaches 98%: seeded words count as known, scheduled words at the 85% desired retention, and today's new words are left out ([ADR 0001](docs/adr/0001-measured-expected-coverage.md)).
+3. **Checks**: every distinct word gets a multiple-choice check for when you tap it. Two due words per session, chosen at random from different passages, also get a context check: a fresh sentence whose context should not give the meaning away. Luna answers it with the word hidden, and if it still guesses right, the sentence is rewritten.
 4. **Read**: tap any word to see its check, then the explanation.
 5. **Grade** (`domain/grading.ts`), one grade per word per passage:
 

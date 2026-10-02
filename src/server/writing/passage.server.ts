@@ -58,7 +58,7 @@ export async function writePassage(input: {
 			input: passageInput({
 				knownUpToRank: vocabulary.knownUpToRank,
 				targets,
-				learning: vocabulary.learning.slice(-100),
+				scheduled: vocabulary.scheduled.slice(-100),
 				theme: input.theme,
 			}),
 		},

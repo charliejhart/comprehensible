@@ -13,7 +13,7 @@ const vocabulary = createVocabulary({
 		["y", 2],
 		["perro", 3],
 	]),
-	// Words the learner is still learning, known only at the target recall.
+	// Scheduled words, known only at the desired retention.
 	cardLemmas: ["lobo", "zorro"],
 	cardRecall: 0.85,
 });

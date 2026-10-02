@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import type { Target } from "#/domain/passage";
 
 const SPAIN = `Write in European Spanish as spoken in Spain: use vosotros, Spain's vocabulary (ordenador, coche, móvil, zumo) and the present perfect for the recent past ("hoy he comido").`;
@@ -19,7 +20,7 @@ ${LEMMAS}`;
 export function passageInput(input: {
 	knownUpToRank: number;
 	targets: Target[];
-	learning: readonly string[];
+	scheduled: readonly string[];
 	theme: string;
 }): string {
 	const fresh = input.targets.filter((t) => t.kind === "new");
@@ -30,8 +31,8 @@ export function passageInput(input: {
 			`New words (at least twice each, meaning clear from context): ${fresh.map((t) => t.lemma).join(", ")}`,
 		due.length > 0 &&
 			`Due words (at least once each, meaning not given away by the sentence): ${due.map((t) => t.lemma).join(", ")}`,
-		input.learning.length > 0 &&
-			`Words the learner is currently learning, which you may also use: ${input.learning.join(", ")}`,
+		input.scheduled.length > 0 &&
+			`Words the learner is currently learning, which you may also use: ${input.scheduled.join(", ")}`,
 		`Theme: ${input.theme}`,
 	]
 		.filter(Boolean)
@@ -128,3 +129,37 @@ export function maskedGuessInput(sentence: string, options: string[]): string {
 		"\n",
 	);
 }
+
+/**
+ * A short fingerprint of every prompt, recorded on each passage so outcomes
+ * can be compared by prompt. It changes whenever any instruction or input
+ * template changes, with nothing to remember to bump.
+ */
+export const PROMPT_VERSION = createHash("sha256")
+	.update(
+		[
+			PASSAGE_INSTRUCTIONS,
+			passageInput({
+				knownUpToRank: 1,
+				targets: [
+					{ lemma: "a", kind: "new" },
+					{ lemma: "b", kind: "due" },
+				],
+				scheduled: ["c"],
+				theme: "d",
+			}),
+			revisionInput("e", { f: 1 }, ["g"]),
+			WORD_CHECK_INSTRUCTIONS,
+			wordChecksInput({
+				knownUpToRank: 1,
+				targets: ["a"],
+				items: [{ lemma: "a", form: "b", sentence: "c" }],
+			}),
+			CONTEXT_CHECK_INSTRUCTIONS,
+			contextCheckInput("a", 1),
+			MASKED_GUESS_INSTRUCTIONS,
+			maskedGuessInput("a", ["b"]),
+		].join("\n"),
+	)
+	.digest("hex")
+	.slice(0, 8);

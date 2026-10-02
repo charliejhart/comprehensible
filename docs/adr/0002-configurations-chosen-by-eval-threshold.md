@@ -17,3 +17,5 @@ The threshold is as objective as possible. Code checks what can be counted: expe
 - Every passage records the model, version, effort and prompt version it was written with, so real outcomes can be compared between configurations.
 - The solver measures use OpenAI's Decisions API once it is generally available, after checking its confidence is calibrated. Answerability is cross-checked against another model family, because the API shares a family with the writer.
 - Evals run on demand. Nothing watches for new models, and nothing requires an eval before a change, while prompts are still changing quickly.
+- The per-measure limits live in `scripts/eval/threshold.ts`. Only the 90% of passages passing every judged point was agreed; the others are starting values to tighten as the eval set grows.
+- Until the Decisions API is generally available, the solver is the same Claude model as the judge, asked for a probability for each option. Those probabilities are self-reported, not calibrated.

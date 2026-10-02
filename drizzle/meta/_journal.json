@@ -15,6 +15,13 @@
       "when": 1790676099590,
       "tag": "0001_forms",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1790959708453,
+      "tag": "0002_ratings_and_snapshots",
+      "breakpoints": true
     }
   ]
 }

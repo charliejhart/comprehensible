@@ -7,6 +7,7 @@ import { join } from "node:path";
 import { config } from "dotenv";
 import { DESIRED_RETENTION } from "#/domain/scheduling";
 import { openAiModel } from "#/server/llm.server";
+import { PROMPT_VERSION } from "#/server/writing/prompts.server";
 import { lexicon, rankedLemmas } from "../data";
 import type { EvalCase } from "./cases";
 import { seeded } from "./cases";
@@ -96,15 +97,20 @@ export async function measureAll(
 export type Run = {
 	label: string;
 	configuration: Configuration;
+	/** The prompts' fingerprint, as recorded on production passages. */
+	promptVersion: string;
 	desiredRetention: number;
 	judged: boolean;
 	results: CaseResult[];
 	verdict: ThresholdVerdict;
 };
 
-export function saveRun(run: Omit<Run, "verdict" | "desiredRetention">): Run {
+export function saveRun(
+	run: Omit<Run, "verdict" | "desiredRetention" | "promptVersion">,
+): Run {
 	const full: Run = {
 		...run,
+		promptVersion: PROMPT_VERSION,
 		desiredRetention: DESIRED_RETENTION,
 		verdict: verdict(run.results),
 	};
