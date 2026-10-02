@@ -20,8 +20,10 @@ import {
  * Stands in for Luna: writes "El gato come. El gato duerme." around each
  * target, and answers checks mechanically.
  */
+const passageRequests: string[] = [];
 const scriptedModel: LanguageModel = {
 	async generate({ name, schema, input }) {
+		if (name === "passage") passageRequests.push(input);
 		return schema.parse(respond(name, input));
 	},
 };
@@ -140,6 +142,7 @@ async function readAll(passageIds: string[], at: Date) {
 
 beforeEach(async () => {
 	written = [];
+	passageRequests.length = 0;
 	db = await createTestDb();
 	await db
 		.insert(words)
@@ -162,6 +165,16 @@ describe("a session", () => {
 			]);
 			expect(Object.keys(passage.content.wordChecks)).toContain("gato");
 		}
+	});
+
+	it("gives each passage of a session a different theme", async () => {
+		await readySession(now);
+		const themes = passageRequests.map(
+			(input) => input.match(/Theme: (.+)/)?.[1],
+		);
+
+		expect(themes).toHaveLength(3);
+		expect(new Set(themes).size).toBe(3);
 	});
 
 	it("grades a finished passage, creating cards for the words it met", async () => {

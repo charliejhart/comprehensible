@@ -4,7 +4,12 @@ import { passages, type SessionStatus, sessions } from "#/db/schema";
 import { gradePassage, type PassageOutcome } from "#/domain/grading";
 import type { LexiconFor } from "#/domain/lexicon";
 import type { PassageContent } from "#/domain/passage";
-import { planSession, SESSION, type SessionPlan } from "#/domain/session-plan";
+import {
+	planSession,
+	SESSION,
+	type SessionPlan,
+	shuffled,
+} from "#/domain/session-plan";
 import {
 	dueLemmas,
 	getLearner,
@@ -15,6 +20,7 @@ import {
 import type { LanguageModel } from "./llm.server";
 import { writeContextCheck, writeWordChecks } from "./writing/checks.server";
 import { writePassage } from "./writing/passage.server";
+import { THEMES } from "./writing/prompts.server";
 
 export type Writers = { model: LanguageModel; lexiconFor: LexiconFor };
 
@@ -136,20 +142,21 @@ export async function writeSession(
 	{ model, lexiconFor }: Writers,
 ) {
 	const known = await vocabulary(db);
+	const themes = shuffled(THEMES, Math.random);
 	const contents = await Promise.all(
-		plan.passages.map(async (targets): Promise<PassageContent> => {
+		plan.passages.map(async (targets, i): Promise<PassageContent> => {
 			const written = await writePassage({
 				model,
 				lexiconFor,
 				vocabulary: known,
 				targets,
+				theme: themes[i % themes.length],
 			});
 			// Checks are for reviews, so only the passage reviewing the word gets it.
-			const checkLemma = targets.some(
-				(t) => t.kind === "due" && t.lemma === plan.contextCheckLemma,
-			)
-				? plan.contextCheckLemma
-				: null;
+			const checkLemma =
+				plan.contextCheckLemmas.find((lemma) =>
+					targets.some((t) => t.kind === "due" && t.lemma === lemma),
+				) ?? null;
 			const [wordChecks, contextCheck] = await Promise.all([
 				writeWordChecks({
 					model,

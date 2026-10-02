@@ -117,7 +117,7 @@ const plan: SessionPlan = {
 			kind: p.contextCheck?.lemma === lemma ? "due" : "new",
 		})),
 	),
-	contextCheckLemma: checked?.lemma ?? null,
+	contextCheckLemmas: checked ? [checked.lemma] : [],
 };
 
 await expireCurrentSession(db);

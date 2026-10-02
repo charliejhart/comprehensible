@@ -9,7 +9,7 @@ import {
 import { SESSION } from "#/domain/session-plan";
 import type { Vocabulary } from "#/domain/vocabulary";
 import type { LanguageModel } from "../llm.server";
-import { PASSAGE_INSTRUCTIONS, passageInput, THEMES } from "./prompts.server";
+import { PASSAGE_INSTRUCTIONS, passageInput } from "./prompts.server";
 import { writeWithin } from "./write-within.server";
 
 const passageSchema = z.object({
@@ -37,7 +37,7 @@ export async function writePassage(input: {
 	lexiconFor: LexiconFor;
 	vocabulary: Vocabulary;
 	targets: Target[];
-	theme?: string;
+	theme: string;
 }): Promise<WrittenPassage> {
 	const { vocabulary, targets } = input;
 	const targetLemmas = new Set(targets.map((t) => t.lemma));
@@ -59,7 +59,7 @@ export async function writePassage(input: {
 				knownUpToRank: vocabulary.knownUpToRank,
 				targets,
 				learning: vocabulary.learning.slice(-100),
-				theme: input.theme ?? THEMES[Math.floor(Math.random() * THEMES.length)],
+				theme: input.theme,
 			}),
 		},
 		texts: (output) => [

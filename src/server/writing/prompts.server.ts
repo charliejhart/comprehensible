@@ -10,7 +10,7 @@ ${SPAIN}
 
 Rules:
 - Use only very common, everyday vocabulary. Every word that is not a target word must be one the learner already knows.
-- Include every target word. New words appear at least twice each, in contexts that make their meaning easy to work out. Due words appear at least once, naturally.
+- Include every target word. New words appear at least twice each, in contexts that make their meaning easy to work out. Due words appear at least once, naturally, in a sentence that does not give their meaning away: the reader should need to know the word, not be able to guess it.
 - Never define, translate, highlight or explain a target word. Let the story carry the meaning.
 - Write one coherent, engaging piece of 120 to 180 words, split into short paragraphs separated by a blank line. Give it a short title.
 
@@ -29,7 +29,7 @@ export function passageInput(input: {
 		fresh.length > 0 &&
 			`New words (at least twice each, meaning clear from context): ${fresh.map((t) => t.lemma).join(", ")}`,
 		due.length > 0 &&
-			`Due words (at least once each): ${due.map((t) => t.lemma).join(", ")}`,
+			`Due words (at least once each, meaning not given away by the sentence): ${due.map((t) => t.lemma).join(", ")}`,
 		input.learning.length > 0 &&
 			`Words the learner is currently learning, which you may also use: ${input.learning.join(", ")}`,
 		`Theme: ${input.theme}`,

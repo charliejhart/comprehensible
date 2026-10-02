@@ -13,6 +13,8 @@ export const SESSION = {
 	staleAfterHours: 48,
 	/** Each new word appears at least this often in every passage. */
 	newWordRepeatsPerPassage: 2,
+	/** Due words tested in a fresh sentence, each in a different passage. */
+	contextChecks: 2,
 	/**
 	 * The expected coverage a passage is revised towards, counting each card
 	 * at FSRS's target recall (docs/adr/0001-measured-expected-coverage.md).
@@ -25,8 +27,11 @@ export const SESSION = {
 
 export type SessionPlan = {
 	passages: Target[][];
-	/** The due word checked at the end of its passage, if any are due. */
-	contextCheckLemma: string | null;
+	/**
+	 * Due words checked at the end of their passage, chosen at random so the
+	 * agreement between lookups and checks is not biased.
+	 */
+	contextCheckLemmas: string[];
 };
 
 /**
@@ -49,8 +54,25 @@ export function planSession(input: {
 		passages[i % SESSION.passages].push({ lemma, kind: "due" });
 	});
 
-	const contextCheckLemma =
-		due.length > 0 ? due[Math.floor(random() * due.length)] : null;
+	// One check per passage at most, so pick passages first, then a word in each.
+	const withDue = shuffled(
+		passages.filter((targets) => targets.some((t) => t.kind === "due")),
+		random,
+	).slice(0, SESSION.contextChecks);
+	const contextCheckLemmas = withDue.map((targets) => {
+		const due = targets.filter((t) => t.kind === "due");
+		return due[Math.floor(random() * due.length)].lemma;
+	});
 
-	return { passages, contextCheckLemma };
+	return { passages, contextCheckLemmas };
+}
+
+/** A shuffled copy (Fisher–Yates). */
+export function shuffled<T>(items: readonly T[], random: () => number): T[] {
+	const copy = [...items];
+	for (let i = copy.length - 1; i > 0; i--) {
+		const j = Math.floor(random() * (i + 1));
+		[copy[i], copy[j]] = [copy[j], copy[i]];
+	}
+	return copy;
 }

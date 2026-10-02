@@ -25,14 +25,26 @@ describe("planSession", () => {
 		]);
 	});
 
-	it("checks one due word, and none when nothing is due", () => {
+	it("checks two due words, each in a different passage", () => {
+		const plan = planSession({
+			dueLemmas: ["a", "b", "c", "d", "e", "f"],
+			newLemmas: [],
+		});
+		const passagesChecked = plan.contextCheckLemmas.map((lemma) =>
+			plan.passages.findIndex((p) => p.some((t) => t.lemma === lemma)),
+		);
+
+		expect(plan.contextCheckLemmas).toHaveLength(2);
+		expect(new Set(passagesChecked).size).toBe(2);
+	});
+
+	it("checks fewer words when fewer passages have due words, and none when nothing is due", () => {
 		expect(
-			planSession({ dueLemmas: ["a", "b"], newLemmas: [], random: () => 0.99 })
-				.contextCheckLemma,
-		).toBe("b");
+			planSession({ dueLemmas: ["a"], newLemmas: [] }).contextCheckLemmas,
+		).toEqual(["a"]);
 		expect(
-			planSession({ dueLemmas: [], newLemmas: ["gato"] }).contextCheckLemma,
-		).toBeNull();
+			planSession({ dueLemmas: [], newLemmas: ["gato"] }).contextCheckLemmas,
+		).toEqual([]);
 	});
 
 	it("caps how many new and due words one session takes on", () => {
