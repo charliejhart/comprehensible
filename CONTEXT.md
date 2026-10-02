@@ -22,6 +22,14 @@ _Avoid_: Unknown word
 A word spaced repetition says should be met again now, appearing once in a passage.
 _Avoid_: Review card
 
+**Target appearance**:
+One required occurrence of a target word in a session's passages: a due word needs one, a new word one for each time it is repeated.
+_Avoid_: Slot
+
+**Appearance budget**:
+How many target appearances a session can hold while its passages still read naturally; due words are given room first.
+_Avoid_: Slot budget, capacity
+
 **Lookup**:
 Tapping a word while reading, which opens its multiple-choice check and counts as not knowing it outright.
 _Avoid_: Click, tap-through
@@ -37,13 +45,14 @@ A word within the learner's chosen count of the most common words, assumed known
 **Card**:
 A word spaced repetition is scheduling, created the first time the word is graded.
 
-**Learning word**:
-Any word with a card, whatever its scheduling state; passages may use it as background.
+**Scheduled word**:
+Any word with a card, whatever its FSRS state; passages may use it as background.
+_Avoid_: Learning word (FSRS's Learning is one particular state)
 
-**Target recall**:
-The share of due words the scheduler aims for the learner to still know when they come due; 85%.
-_Avoid_: Retention rate
+**Desired retention**:
+FSRS's term for the share of due words the learner should still know when they come due; 85%.
+_Avoid_: Target recall, retention rate
 
 **Expected coverage**:
-The share of a passage the learner can expect to know, counting seeded words as known, learning words at the target recall, and leaving out new words.
+The share of a passage the learner can expect to know, counting seeded words as known, scheduled words at the desired retention, and leaving out new words.
 _Avoid_: Known-word percentage, comprehension
