@@ -20,3 +20,6 @@ todos.json
 # Cloudflare
 .wrangler
 .dev.vars*
+
+# Eval runs (kept locally; ratings and cases are committed)
+eval/runs

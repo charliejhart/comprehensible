@@ -38,3 +38,19 @@ pnpm db:setup:remote
 [tasks.deploy]
 description = "Build and deploy the Worker"
 run = "pnpm run deploy"
+
+[tasks.eval]
+description = "Run the eval set against a configuration (ADR 0002); add --set, --model, --effort, --no-judge, --limit"
+run = "tsx scripts/eval/run.ts"
+
+[tasks."eval:generate"]
+description = "Write the generated half of the eval set"
+run = "tsx scripts/eval/generate-cases.ts"
+
+[tasks."eval:capacity"]
+description = "Measure how many due words a passage can carry, to set the appearance budget (ADR 0003)"
+run = "tsx scripts/eval/capacity.ts"
+
+[tasks."eval:calibrate"]
+description = "Export a run for blind rating, or score the judge against your ratings"
+run = "tsx scripts/eval/calibrate.ts"
