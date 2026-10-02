@@ -169,9 +169,10 @@ describe("a session", () => {
 
 	it("gives each passage of a session a different theme", async () => {
 		await readySession(now);
-		const themes = passageRequests.map(
-			(input) => input.match(/Theme: (.+)/)?.[1],
-		);
+		// Revision requests repeat the original input, so count first drafts only.
+		const themes = passageRequests
+			.filter((input) => !input.includes("Your previous answer"))
+			.map((input) => input.match(/Theme: (.+)/)?.[1]);
 
 		expect(themes).toHaveLength(3);
 		expect(new Set(themes).size).toBe(3);
